@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum GeopoliticalZone {
+  NORTH_CENTRAL
+  NORTH_EAST
+  NORTH_WEST
+  SOUTH_EAST
+  SOUTH_SOUTH
+  SOUTH_WEST
+}
+
+enum ResourceType {
+  MINERAL
+  AGRICULTURAL
+  OTHER
+}
+
+model State {
+  id               String           @id
+  name             String           @unique
+  capital          String
+  geopoliticalZone GeopoliticalZone
+  dateCreated      String
+  population       Int
+  landAreaKm2      Float
+
+  governorName    String?
+  governorProfile String? @db.Text
+  history         String? @db.Text
+
+  contactAddress String?
+  contactPhone   String?
+  contactEmail   String?
+
+  tourismOverview    String?  @db.Text
+  touristAttractions String[]
+
+  agricultureOverview String?  @db.Text
+  mainCrops           String[]
+
+  investmentOverview String?  @db.Text
+  keySectors         String[]
+
+  infrastructureOverview String? @db.Text
+
+  notableInstitutions String[]
+
+  resources Resource[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("states")
+}
+
+model Resource {
+  id                  Int          @id @default(autoincrement())
+  stateId             String
+  state               State        @relation(fields: [stateId], references: [id])
+  name                String
+  type                ResourceType
+  description         String?      @db.Text
+  discoveryHistory    String?      @db.Text
+  economicImportance  String?      @db.Text
+  industrialUses      String?      @db.Text
+  locationWithinState String?
+
+  @@map("resources")
+}
