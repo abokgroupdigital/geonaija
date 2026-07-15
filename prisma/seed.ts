@@ -118,7 +118,96 @@ const states = [
       },
     ],
   },
+{
+    id: "NG-KD",
+    name: "Kaduna",
+    capital: "Kaduna",
+    geopoliticalZone: "NORTH_WEST" as const,
+    dateCreated: "May 27, 1967",
+    population: 6113503,
+    landAreaKm2: 46053,
+    governorName: "Uba Sani",
+    governorProfile:
+      "Sen. Uba Sani, CON (born 31 December 1970 in Zaria) has served as Governor of Kaduna State since 2023. A former Senator representing Kaduna Central, he headed the Senate Committee on Banking, Insurance and Other Financial Institutions and previously served as Special Assistant to President Olusegun Obasanjo on Public Affairs.",
+    history:
+      "Kaduna traces to 1917, when the colonial capital of the Northern Provinces moved there under Lord Lugard. It became Kaduna State in 1976, renamed from the North Central State created in 1967. In 1987, its northern half was carved off to form Katsina State. The state is also home to the Nok archaeological site, evidence of one of Africa's earliest known civilisations, dating back roughly 2,500 years. Its official 2006 census population was 6,113,503; more recent unofficial estimates run higher.",
+    contactAddress: "Kaduna State Government House, Kaduna",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Home to one of Africa's most significant archaeological sites, alongside colonial-era architecture and the ancient city of Zaria.",
+    touristAttractions: [
+      "Nok Village archaeological site",
+      "National Museum, Kaduna",
+      "Lugard Hall",
+      "Ancient city of Zaria",
+    ],
+    agricultureOverview:
+      "A major agricultural collection point in the north, historically trading cotton, peanuts, shea nuts, and hides and skins.",
+    mainCrops: ["Cotton", "Peanuts", "Shea nuts", "Maize"],
+    investmentOverview:
+      "One of northern Nigeria's largest industrial centres, historically Nigeria's largest textile-manufacturing hub, with steel, aluminium, cement, and petrochemical industries.",
+    keySectors: ["Manufacturing", "Textiles", "Steel & aluminium", "Petrochemicals", "Agro-processing"],
+    infrastructureOverview:
+      "Served by Kaduna International Airport, a major rail junction connecting Lagos, Port Harcourt, and northern routes, and the completed Abuja-Kaduna standard-gauge railway.",
+    notableInstitutions: ["Ahmadu Bello University (Zaria)", "Nigerian Defence Academy", "Nuhu Bamali Polytechnic"],
+    resources: [
+      {
+        name: "Tin and tantalite",
+        type: "MINERAL" as const,
+        description: "Mined near Kafanchan on the western edge of the Jos Plateau.",
+        economicImportance: "Supports local mining activity and export earnings.",
+        industrialUses: "Electronics and alloy manufacturing.",
+        locationWithinState: "Kafanchan area.",
+      },
+    ],
+  },
+  {
+    id: "NG-KT",
+    name: "Katsina",
+    capital: "Katsina",
+    geopoliticalZone: "NORTH_WEST" as const,
+    dateCreated: "September 23, 1987",
+    population: 5801584,
+    landAreaKm2: 24192,
+    governorName: "Dikko Umaru Radda",
+    governorProfile:
+      "Dikko Umaru Radda, Ph.D, CON (born 1969) has served as Governor of Katsina State since 2023, and secured the APC ticket for a second term in May 2026. He has emphasized data-driven governance, directing state agencies to align planning with current population and demographic data.",
+    history:
+      "Katsina State was created on 23 September 1987 from the former Kaduna State. Katsina city itself is far older: a historic Hausa kingdom and emirate believed founded in the 10th or 11th century, it became a major trans-Saharan trading centre after Islam's introduction in the 1450s. Two of Nigeria's former presidents, Umaru Musa Yar'Adua and Muhammadu Buhari, hail from Katsina State. Its official 2006 census population was 5,801,584.",
+    contactAddress: "Katsina State Government House, Muhammadu Buhari House, Katsina",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview: "One of the oldest Hausa city-states, with monuments spanning nearly a thousand years of history.",
+    touristAttractions: ["Gobaru Minaret", "National Museum, Katsina", "Kusugu Well, Daura"],
+    agricultureOverview: "Over 80% of residents engage in agriculture, primarily subsistence farming and livestock rearing.",
+    mainCrops: ["Millet", "Sorghum", "Maize", "Cotton", "Groundnuts"],
+    investmentOverview:
+      "State investment priorities include rice and wheat processing, sugar production, tanneries, tomato processing, fertilizer blending, and solid minerals exploration.",
+    keySectors: ["Agro-processing", "Solid minerals", "Livestock & meat processing", "Textiles"],
+    infrastructureOverview: "Served by Katsina Airport, with regular flights to Abuja and Lagos.",
+    notableInstitutions: ["Umaru Musa Yar'adua University", "Federal University, Dutsin-Ma", "Katsina Islamic University"],
+    resources: [
+      {
+        name: "Kaolin",
+        type: "MINERAL" as const,
+        description: "Industrial clay mineral found widely across the state.",
+        economicImportance: "Input for ceramics, paper, and pharmaceutical industries.",
+        industrialUses: "Ceramics whitening, paper coating.",
+        locationWithinState: "Widespread deposits across the state.",
+      },
+      {
+        name: "Gold",
+        type: "MINERAL" as const,
+        description: "Gold deposits identified across parts of the state, alongside manganese, uranium, and nickel.",
+        economicImportance: "Potential for future solid minerals investment, a stated state government priority.",
+        industrialUses: "Jewelry, electronics, investment.",
+        locationWithinState: "Various LGAs, not yet fully commercially exploited.",
+      },
+    ],
+  },
 ];
+
 
 async function main() {
   for (const { resources, ...state } of states) {
@@ -152,3 +241,4 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
+ 
