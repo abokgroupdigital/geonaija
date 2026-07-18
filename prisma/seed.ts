@@ -118,7 +118,7 @@ const states = [
       },
     ],
   },
-{
+  {
     id: "NG-KD",
     name: "Kaduna",
     capital: "Kaduna",
@@ -206,8 +206,234 @@ const states = [
       },
     ],
   },
+  {
+    id: "NG-SO",
+    name: "Sokoto",
+    capital: "Sokoto",
+    geopoliticalZone: "NORTH_WEST" as const,
+    dateCreated: "March 1976",
+    population: 3702676,
+    landAreaKm2: 25972,
+    governorName: "Ahmed Aliyu",
+    governorProfile:
+      "Dr. Ahmed Aliyu Sokoto (born 1 January 1970) has served as Governor of Sokoto State since 2023. He previously served as Deputy Governor of Sokoto State from 2015 until his resignation in 2018, and worked for years in state finance and audit roles before entering elective politics.",
+    history:
+      "Sokoto State was created in 1976 from the division of the North Western State into Sokoto and Niger States; Kebbi State later split off in 1991, and Zamfara in 1996. The city of Sokoto has a far older significance as the historic seat of the Sokoto Caliphate, founded by Usman dan Fodio in 1809, once the largest state in West Africa. Its Sultan remains a leading figure in Nigerian Islam today. Its official 2006 census population was 3,702,676.",
+    contactAddress: "Sokoto State Government House, Sokoto",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Known as the 'Seat of the Caliphate,' with deep Islamic historical and religious significance dating to the 19th century.",
+    touristAttractions: ["Sultan of Sokoto's Palace", "Sokoto Central Market", "Hubbare (Usman dan Fodio's tomb)"],
+    agricultureOverview:
+      "Agriculture and livestock rearing employ over 80% of residents; historically a major centre for horse breeding and cattle raising, with rice and cotton cultivation.",
+    mainCrops: ["Rice", "Cotton", "Millet", "Sorghum"],
+    investmentOverview:
+      "A 2026 budget of over ₦758 billion emphasizes capital projects (72% of spend), with Wamako LGA as an industrial hub, home to a major BUA Cement plant.",
+    keySectors: ["Cement & construction materials", "Agriculture", "Trans-Saharan trade", "Livestock"],
+    infrastructureOverview:
+      "Served by Sadiq Abubakar III International Airport; the state government's 2026 'Smart Agenda' targets modernizing township roads across the capital and major LGA headquarters.",
+    notableInstitutions: ["Usmanu Danfodiyo University", "Sokoto State University"],
+    resources: [],
+  },
+  {
+    id: "NG-JI",
+    name: "Jigawa",
+    capital: "Dutse",
+    geopoliticalZone: "NORTH_WEST" as const,
+    dateCreated: "August 27, 1991",
+    population: 4361002,
+    landAreaKm2: 22410,
+    governorName: "Umar A. Namadi",
+    governorProfile:
+      "Malam Umar A. Namadi (APC) has served as Governor of Jigawa State since May 2023, having previously served as Deputy Governor from 2019 and Commissioner of Finance and Economic Planning from 2015-2019. His administration runs a '12-Point Greater Jigawa Agenda,' focused on agricultural mechanization and investment promotion.",
+    history:
+      "Jigawa State was created on 27 August 1991 from the northeastern portion of the former Kano State, under the military administration of General Ibrahim Babangida. It is organized around five historic emirates: Hadejia, Kazaure, Gumel, Ringim, and Dutse. Its official 2006 census population was 4,361,002; the state government's own 2023 estimate places the population closer to 7.7 million.",
+    contactAddress: "Government House, Dutse, Jigawa State",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "A historically underdeveloped tourism sector the state is now promoting alongside its agriculture and renewable energy investment push.",
+    touristAttractions: ["Dutse Rock (Dutse Mountains)", "Kafin Hausa historic emirate sites"],
+    agricultureOverview:
+      "Nigeria's leading producer of sesame and hibiscus, and among the top producers of wheat, rice, sorghum, millet, and tomatoes, aided by over 411,000 hectares of Fadama wetlands suitable for year-round farming.",
+    mainCrops: ["Sesame", "Hibiscus", "Wheat", "Rice", "Sorghum", "Millet"],
+    investmentOverview:
+      "Ranked the 2nd easiest place to do business in Nigeria (PEBEC Sub-national Ease of Doing Business Survey). Priority sectors include agriculture, solid minerals, manufacturing, and renewable energy, anchored by the Maigatari Border Free Zone bordering Niger, Chad, and Cameroon.",
+    keySectors: ["Agriculture & agro-processing", "Solid minerals", "Renewable energy", "Cross-border trade"],
+    infrastructureOverview:
+      "Over 3,600 km of paved roads connecting major towns; a 1GW solar plant is planned for Gwiwa LGA, and Gagarawa Industrial Park is under development as a regional manufacturing and trade hub.",
+    notableInstitutions: ["Federal University, Dutse"],
+    resources: [
+      {
+        name: "Solid minerals",
+        type: "MINERAL" as const,
+        description: "Deposits of more than ten different mineral types spread across the Chad Formation and Basement Complex geological formations.",
+        economicImportance: "A stated state government priority for future mining and export investment.",
+        industrialUses: "Mining and export, not yet fully commercially developed.",
+        locationWithinState: "Spread across multiple LGAs.",
+      },
+    ],
+  },
+  {
+    id: "NG-KE",
+    name: "Kebbi",
+    capital: "Birnin Kebbi",
+    geopoliticalZone: "NORTH_WEST" as const,
+    dateCreated: "August 27, 1991",
+    population: 3256541,
+    landAreaKm2: 36985,
+    governorName: "Nasir Idris",
+    governorProfile:
+      "Comrade Dr. Nasir Idris (Kauran Gwandu) is the 9th Governor of Kebbi State, in office since 29 May 2023. A former national president of the Nigeria Union of Teachers (NUT), his administration runs an economic blueprint nicknamed 'Kauranomics,' focused on social inclusion, agricultural advancement, and fiscal responsibility.",
+    history:
+      "Kebbi State, nicknamed the 'Land of Equity,' was created on 27 August 1991 from the former Sokoto State. The area became part of the Songhai Empire in the 15th century and later resisted the Fulani jihad before largely converting to Islam through peaceful means later in the 19th century. Its official 2006 census population was 3,256,541.",
+    contactAddress: "Kebbi State Government House, Birnin Kebbi",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Best known internationally for the Argungu International Fishing and Cultural Festival, one of Nigeria's most famous cultural events.",
+    touristAttractions: [
+      "Argungu International Fishing and Cultural Festival",
+      "Kanta Museum, Argungu",
+      "Hubbare (tomb of Sheikh Abdullahi Dan Fodio), Gwandu",
+      "Girmache Shrine, Zuru",
+    ],
+    agricultureOverview:
+      "One of Nigeria's leading rice-producing states, home to the WACOT rice farm and the CBN Anchor Borrowers rice and wheat program, alongside millet, groundnuts, onions, and cotton.",
+    mainCrops: ["Rice", "Millet", "Wheat", "Guinea corn", "Onion", "Groundnut", "Cotton"],
+    investmentOverview:
+      "A pioneer state in the Presidential Artisanal Gold Mining Development Initiative (PAGMI), formalizing artisanal gold mining. The 2026 budget of ₦642.9 billion allocates 75% to capital expenditure.",
+    keySectors: ["Agriculture & agro-processing", "Solid minerals", "Fishing", "Livestock"],
+    infrastructureOverview:
+      "Served by road links to Sokoto, Niger State, and the Republic of Benin; ongoing dualization of roads linking Birnin Kebbi and Jega to international trade routes.",
+    notableInstitutions: ["Waziri Umaru Federal Polytechnic, Birnin Kebbi"],
+    resources: [
+      {
+        name: "Gold",
+        type: "MINERAL" as const,
+        description: "Artisanal gold mining formalized under the federal PAGMI initiative, with Kebbi among the pioneer states.",
+        economicImportance: "Provides income and formal employment for thousands of registered artisanal miners.",
+        industrialUses: "Jewelry, export, investment.",
+        locationWithinState: "Yauri and other LGAs.",
+      },
+      {
+        name: "Kaolin, gypsum and marble",
+        type: "MINERAL" as const,
+        description: "Industrial minerals found across the state alongside salt and glassware-grade deposits.",
+        economicImportance: "Potential input for construction and ceramics industries.",
+        industrialUses: "Construction materials, ceramics.",
+        locationWithinState: "Various LGAs.",
+      },
+    ],
+  },
+  {
+    id: "NG-ZA",
+    name: "Zamfara",
+    capital: "Gusau",
+    geopoliticalZone: "NORTH_WEST" as const,
+    dateCreated: "October 1, 1996",
+    population: 3278873,
+    landAreaKm2: 38418,
+    governorName: "Dauda Lawal",
+    governorProfile:
+      "Dr. Dauda Lawal has served as Governor of Zamfara State since 2023, elected under the Peoples Democratic Party (PDP). His administration runs a 'Six-Point Rescue Agenda' focused on security, agriculture, healthcare, education, infrastructure, and social empowerment, backed by an ₦861 billion 2026 budget.",
+    history:
+      "Zamfara State was created on 1 October 1996 from Sokoto State under the military regime of General Sani Abacha. The Zamfara Kingdom traces back to the 11th century, one of the historic Hausa city-states. The state gained particular national attention in 2000 when then-Governor Ahmad Sani Yerima made it the first Nigerian state to adopt Sharia law in full. Its official 2006 census population was 3,278,873; the governor cited a 2026 population estimate of around 5.3 million.",
+    contactAddress: "Zamfara State Government House, Gusau",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview: "Home to sites of historical and religious significance tied to the old Zamfara Kingdom.",
+    touristAttractions: ["Jata ancient settlement"],
+    agricultureOverview:
+      "Agriculture-driven economy, with roughly 82% of the population depending on farming; the state government is moving its informal solid minerals mining sector toward formal regulation.",
+    mainCrops: ["Millet", "Sorghum", "Rice", "Groundnut"],
+    investmentOverview:
+      "Priority sectors include mechanized agriculture, agro-processing, and solid minerals, backed by partnerships with the Ministry of Finance Incorporated (MoFI) and the African Development Bank. A new Zamfara Institute of Information Technology (ZIIT) opened in 2026 to train residents in cybersecurity, AI, and data science.",
+    keySectors: ["Agriculture & agro-processing", "Solid minerals", "Technology & skills training"],
+    infrastructureOverview:
+      "A new Gusau International Airport is under construction as a state investment priority, alongside a ₦25 billion water expansion project linking Gusau, Talata Mafara, Tsafe, and Kaura Namoda.",
+    notableInstitutions: ["Zamfara Institute of Information Technology (ZIIT)"],
+    resources: [],
+  },
+  {
+    id: "NG-OG",
+    name: "Ogun",
+    capital: "Abeokuta",
+    geopoliticalZone: "SOUTH_WEST" as const,
+    dateCreated: "February 3, 1976",
+    population: 3728098,
+    landAreaKm2: 16980,
+    governorName: "Dapo Abiodun",
+    governorProfile:
+      "Prince Dapo Abiodun (APC) has served as the fifth Governor of Ogun State since 29 May 2019. A businessman before entering politics, his administration has emphasized industrialization, public-private partnerships, and infrastructure, including the new Gateway International Airport, which took its first commercial flight in October 2025.",
+    history:
+      "Ogun State was created on 3 February 1976 from the former Western State under General Murtala Muhammed. Its capital, Abeokuta, was founded around 1830 by Sodeke, a hunter who led Egba refugees to settle beneath Olumo Rock, which sheltered the Egba people during 19th-century wars. Ogun State turned 50 in 2026. Its official 2006 census-era population is 3,728,098; more recent estimates put it closer to 6.4 million.",
+    contactAddress: "Ogun State Secretariat, Oke Mosan, Abeokuta",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Anchored by Olumo Rock in Abeokuta and the globally recognised Ojude Oba Festival in Ijebu-Ode, one of Yorubaland's most celebrated cultural events.",
+    touristAttractions: ["Olumo Rock", "Ojude Oba Festival, Ijebu-Ode", "Lisabi sacred forest", "Bilikisu Sungbo shrine", "Ebute Oni beach"],
+    agricultureOverview:
+      "Cassava, cocoa, kola nut, and rice are grown across the state, supporting rural livelihoods alongside its dense industrial base.",
+    mainCrops: ["Cassava", "Cocoa", "Kola nut", "Rice"],
+    investmentOverview:
+      "One of Nigeria's most industrialised states, with the highest number of registered universities in the country (9). Home to the Dangote Cement plant (Ibese), Procter & Gamble (Agbara), and major cement production at Ewekoro and Sagamu, favoured by its position on the Lagos industrial corridor.",
+    keySectors: ["Manufacturing", "Cement production", "Agro-processing", "Logistics"],
+    infrastructureOverview:
+      "Served by the new Gateway International Airport (Ilishan-Remo) and dense road links to Lagos; the 2026 budget includes 450km of new urban and rural roads.",
+    notableInstitutions: ["Federal University of Agriculture, Abeokuta", "Olabisi Onabanjo University", "Covenant University", "Babcock University"],
+    resources: [
+      {
+        name: "Limestone",
+        type: "MINERAL" as const,
+        description: "Major limestone deposits supporting large-scale cement production.",
+        economicImportance: "Feeds Dangote Cement's Ibese plant, among the largest in West Africa.",
+        industrialUses: "Cement manufacturing.",
+        locationWithinState: "Ewekoro and Ibese areas.",
+      },
+      {
+        name: "Bitumen",
+        type: "MINERAL" as const,
+        description: "Part of Nigeria's southwestern bitumen belt, alongside kaolin, phosphate, and gypsum deposits.",
+        economicImportance: "Long-term potential for road construction material production, not yet fully commercially exploited.",
+        industrialUses: "Road construction materials.",
+        locationWithinState: "Southeastern parts of the state.",
+      },
+    ],
+  },
+  {
+    id: "NG-OY",
+    name: "Oyo",
+    capital: "Ibadan",
+    geopoliticalZone: "SOUTH_WEST" as const,
+    dateCreated: "February 3, 1976",
+    population: 5580894,
+    landAreaKm2: 28453,
+    governorName: "Seyi Makinde",
+    governorProfile:
+      "Engr. Seyi Makinde (PDP) has served as Governor of Oyo State since 2019. Under his 'Roadmap for Accelerated Development,' the state's economy has grown substantially, and his administration has pushed a major diversification into tourism, launching a 25-year Tourism Master Plan in 2026.",
+    history:
+      "Oyo State was created on 3 February 1976 from the former Western State, one of three states (with Ogun and Ondo) carved from it. Osun State was later split from its eastern portion in 1991. The state sits on territory once ruled by the powerful Oyo Empire, dominant in West Africa from the 14th to 19th centuries. Its capital, Ibadan, is the largest city in West Africa by landmass and home to the University of Ibadan, Nigeria's first university. Its official 2006 census population was 5,580,894.",
+    contactAddress: "Oyo State Secretariat, Agodi, Ibadan",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Nicknamed the 'Pace Setter State,' now pursuing an aggressive 25-year Tourism Master Plan targeting over 30 tourism sites, from suspended lakes to film villages.",
+    touristAttractions: ["Cultural Landscape of Old Oyo", "Iyake Suspended Lake", "KAP Film Village, Igbojaiye", "World Twins Festival, Igbo-Ora"],
+    agricultureOverview:
+      "Rainforest in the south transitions to guinea savannah in the north, supporting maize, yam, cassava, millet, rice, cocoa, oil palm, and cashew cultivation.",
+    mainCrops: ["Maize", "Yam", "Cassava", "Cocoa", "Oil palm", "Cashew"],
+    investmentOverview:
+      "State GDP grew from ₦2.75 trillion (2019) to ₦4.05 trillion (Q3 2022). Attracted Shell Nigeria Gas Limited's first gas project in the state, alongside growing agribusiness and solid minerals investment interest.",
+    keySectors: ["Agribusiness", "Solid minerals", "Creative economy & tourism", "Sustainable energy"],
+    infrastructureOverview:
+      "Connected to Lagos via the Lagos-Ibadan Standard Gauge Railway and Expressway; served by Ibadan Airport (Samuel Ladoke Akintola International).",
+    notableInstitutions: ["University of Ibadan", "Ladoke Akintola University of Technology, Ogbomoso"],
+    resources: [],
+  },
 ];
-
 
 async function main() {
   for (const { resources, ...state } of states) {
@@ -241,4 +467,3 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
- 

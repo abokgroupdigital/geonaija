@@ -1,29 +1,23 @@
 import type { Metadata } from "next";
-import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  weight: ["500", "600"],
+  variable: "--font-jakarta",
+  weight: ["600", "700"],
 });
 
-const plexSans = IBM_Plex_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-plex-sans",
-  weight: ["400", "500"],
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  variable: "--font-plex-mono",
+  variable: "--font-inter",
   weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
-  title: "GeoNaija — An interactive atlas of Nigeria's states",
+  title: "GeoNaija — Explore Nigeria, State by State",
   description:
-    "Explore all 36 states and the FCT: governance, resources, tourism, agriculture, and investment opportunities.",
+    "The interactive platform for Nigerian states: governance, resources, tourism, agriculture, and investment data for all 36 states and the FCT.",
 };
 
 export default function RootLayout({
@@ -31,9 +25,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body
-        className={`${fraunces.variable} ${plexSans.variable} ${plexMono.variable} antialiased`}
-      >
+      <body className={`${jakarta.variable} ${inter.variable} antialiased`}>
         {children}
       </body>
     </html>
