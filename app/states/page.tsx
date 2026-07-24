@@ -1,5 +1,5 @@
 import { getStateDetailsByName } from "../actions";
-import StateProfileClient from "../../components/StateProfileClient";
+import StateProfileClient from "../components/StateProfileClient";
 
 export default async function StateProfilePage({
   params,
