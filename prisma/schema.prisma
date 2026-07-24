@@ -33,6 +33,8 @@ model State {
 
   governorName    String?
   governorProfile String? @db.Text
+  governorPhotoUrl    String?
+  governorPhotoCredit String?
   history         String? @db.Text
 
   contactAddress String?
@@ -71,6 +73,7 @@ model Resource {
   economicImportance  String?      @db.Text
   industrialUses      String?      @db.Text
   locationWithinState String?
-
+  imageUrl            String?
+  imageCredit         String?
   @@map("resources")
 }

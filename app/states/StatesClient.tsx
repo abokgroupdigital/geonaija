@@ -59,7 +59,7 @@ export default function StatesClient({ profiledNames }: { profiledNames: string[
         {filtered.map((s) => {
           const isProfiled = profiledSet.has(s.name);
           return (
-            <Link key={s.name} href={isProfiled ? `/?state=${encodeURIComponent(s.name)}` : "#"} className={`rounded-lg border border-border bg-white p-3 ${isProfiled ? "cursor-pointer hover:border-primary" : "pointer-events-none opacity-60"}`}>
+            <Link key={s.name} href={isProfiled ? `/states/${encodeURIComponent(s.name)}` : "#"} className={`rounded-lg border border-border bg-white p-3 ${isProfiled ? "cursor-pointer hover:border-primary" : "pointer-events-none opacity-60"}`}>
               <div className="flex items-center gap-1.5">
                 <span className="inline-block h-2 w-2 rounded-full" style={{ background: ZONE_COLORS[s.zone] }} />
                 <span className="text-[10px] text-muted">{ZONE_LABELS[s.zone]}</span>

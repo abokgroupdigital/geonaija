@@ -1,7 +1,29 @@
-import { getAllStatesLite } from "../actions";
-import StatesClient from "./StatesClient";
+import { getStateDetailsByName } from "../actions";
+import StateProfileClient from "../../components/StateProfileClient";
 
-export default async function StatesPage() {
-  const profiled = await getAllStatesLite();
-  return <StatesClient profiledNames={profiled.map((s) => s.name)} />;
+export default async function StateProfilePage({
+  params,
+}: {
+  params: Promise<{ name: string }>;
+}) {
+  const { name } = await params;
+  const state = await getStateDetailsByName(decodeURIComponent(name));
+
+  if (!state) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-page px-6 text-center">
+        <div>
+          <h1 className="font-display text-xl font-bold text-ink">
+            No profile yet for {decodeURIComponent(name)}
+          </h1>
+          <p className="mt-2 text-sm text-muted">More states are being added zone by zone.</p>
+          <a href="/states" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">
+            ← Back to all states
+          </a>
+        </div>
+      </main>
+    );
+  }
+
+  return <StateProfileClient state={state} />;
 }

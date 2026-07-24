@@ -60,7 +60,7 @@ export default function ResourcesClient({ resources }: { resources: ResourceWith
 
       <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:p-6 md:grid-cols-3">
         {filtered.map((r) => (
-          <Link key={r.id} href={`/?state=${encodeURIComponent(r.state.name)}`} className="rounded-lg border border-border bg-white p-3.5 hover:border-primary">
+          <Link key={r.id} href={`/states/${encodeURIComponent(r.state.name)}`} className="rounded-lg border border-border bg-white p-3.5 hover:border-primary">
             <span className="inline-block rounded-full px-2 py-0.5 text-[9px] font-medium text-white" style={{ background: TYPE_COLORS[r.type] }}>{TYPE_LABELS[r.type]}</span>
             <div className="mt-1.5 font-display text-sm font-semibold text-ink">{r.name}</div>
             <div className="text-[11px] text-muted">{r.state.name} · {titleCase(r.state.geopoliticalZone)}</div>
