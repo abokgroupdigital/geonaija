@@ -8,7 +8,7 @@ import { Search, Bell, Menu, X } from "lucide-react";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "States", href: "/states" },
-  { label: "Resources", href: "/resources" },
+  { label: "Natural Resources", href: "/resources" },
   { label: "Compare", href: "/compare" },
   { label: "AI Assistant", href: "/#ai-assistant", comingSoon: true },
 ];

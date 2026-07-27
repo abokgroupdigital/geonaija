@@ -33,13 +33,13 @@ export default function ResourcesClient({ resources }: { resources: ResourceWith
         <div className="hidden gap-4 sm:flex">
           <Link href="/" className="text-xs font-medium text-white/70 hover:text-white">Map</Link>
           <Link href="/states" className="text-xs font-medium text-white/70 hover:text-white">States</Link>
-          <Link href="/resources" className="border-b-2 border-gold pb-0.5 text-xs font-medium text-white">Resources</Link>
+          <Link href="/resources" className="border-b-2 border-gold pb-0.5 text-xs font-medium text-white">Natural Resources</Link>
           <Link href="/compare" className="text-xs font-medium text-white/70 hover:text-white">Compare</Link>
         </div>
       </nav>
 
       <div className="border-b border-border bg-white px-5 py-3.5 sm:px-8">
-        <div className="font-display text-base font-bold text-ink">Resource Explorer</div>
+       <div className="font-display text-base font-bold text-ink">Natural Resources</div>
         <div className="mt-0.5 text-[11px] text-muted">{resources.length} resources catalogued so far, across profiled states</div>
       </div>
 

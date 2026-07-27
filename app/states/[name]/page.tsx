@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getStateDetailsByName } from "../../actions";
 import StateProfileClient from "./StateProfileClient";
 
@@ -17,9 +18,9 @@ export default async function StateProfilePage({
             No profile yet for {decodeURIComponent(name)}
           </h1>
           <p className="mt-2 text-sm text-muted">More states are being added zone by zone.</p>
-          <a href="/states" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">
+          <Link href="/states" className="mt-4 inline-block text-sm font-medium text-primary hover:underline">
             ← Back to all states
-          </a>
+          </Link>
         </div>
       </main>
     );

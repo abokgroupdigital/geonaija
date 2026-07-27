@@ -1,19 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useState } from "react";
-import type { ReactNode } from "react";
 import Link from "next/link";
-import type { getStateDetailsByName } from "../actions";
+import type { getStateDetailsByName } from "../../actions";
 
-type StateData = NonNullable<Awaited<ReturnType<typeof getStateDetailsByName>>> & {
-  governorPhotoUrl?: string | null;
-  resources: Array<
-    NonNullable<Awaited<ReturnType<typeof getStateDetailsByName>>>["resources"][number] & {
-      imageUrl?: string | null;
-    }
-  >;
-};
+type StateData = NonNullable<Awaited<ReturnType<typeof getStateDetailsByName>>>;
 
 function titleCase(s: string) {
   return s.toLowerCase().split("_").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
@@ -31,7 +22,7 @@ export default function StateProfileClient({ state }: { state: StateData }) {
         <div className="hidden gap-4 sm:flex">
           <Link href="/" className="text-xs font-medium text-white/70 hover:text-white">Home</Link>
           <Link href="/states" className="text-xs font-medium text-white/70 hover:text-white">States</Link>
-          <Link href="/resources" className="text-xs font-medium text-white/70 hover:text-white">Resources</Link>
+          <Link href="/resources" className="text-xs font-medium text-white/70 hover:text-white">Natural Resources</Link>
           <Link href="/compare" className="text-xs font-medium text-white/70 hover:text-white">Compare</Link>
         </div>
       </nav>
@@ -42,15 +33,10 @@ export default function StateProfileClient({ state }: { state: StateData }) {
 
       <div className="mx-auto max-w-3xl p-5 sm:p-8">
         <div className="flex items-start gap-4">
-          {state.governorPhotoUrl ? (
-            <Image
-              src={state.governorPhotoUrl}
-              alt={state.governorName ?? "Governor"}
-              width={64}
-              height={64}
-              unoptimized
-              className="h-16 w-16 shrink-0 rounded-full object-cover"
-            />
+          {state.governorName ? (
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-mint text-2xl text-primary">
+              👤
+            </div>
           ) : (
             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-mint text-2xl text-primary">
               👤
@@ -91,24 +77,13 @@ export default function StateProfileClient({ state }: { state: StateData }) {
         )}
 
         {state.resources.length > 0 && (
-          <Section title="Resources">
+          <Section title="Natural Resources">
             <div className="grid gap-3 sm:grid-cols-2">
-              {state.resources.map((r: StateData["resources"][number]) => (
+              {state.resources.map((r) => (
                 <div key={r.id} className="flex gap-2 rounded-md border border-border p-3">
-                  {r.imageUrl ? (
-                    <Image
-                      src={r.imageUrl}
-                      alt={r.name}
-                      width={40}
-                      height={40}
-                      unoptimized
-                      className="h-10 w-10 shrink-0 rounded object-cover"
-                    />
-                  ) : (
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-mint text-lg">
-                      {r.type === "MINERAL" ? "⛏️" : "🌾"}
-                    </span>
-                  )}
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded bg-mint text-lg">
+                    {r.type === "MINERAL" ? "⛏️" : "🌾"}
+                  </span>
                   <div>
                     <p className="text-sm font-medium text-ink">{r.name}</p>
                     {r.description && <p className="mt-0.5 text-xs text-muted">{r.description}</p>}
@@ -165,7 +140,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mt-5 border-t border-border pt-4">
       <h2 className="text-xs font-semibold uppercase tracking-wide text-primary">{title}</h2>
