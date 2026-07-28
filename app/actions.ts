@@ -34,3 +34,121 @@ export async function getAllResources() {
     orderBy: { name: "asc" },
   });
 }
+export type QuizQuestion = {
+  id: string;
+  category: string;
+  stateName: string;
+  question: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+};
+
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickWrongOptions<T>(correct: T, pool: T[], count: number): T[] {
+  const unique = [...new Set(pool)].filter((x) => x !== correct);
+  return shuffle(unique).slice(0, count);
+}
+
+export async function getQuizQuestions(count: number = 10): Promise<QuizQuestion[]> {
+  const states = await prisma.state.findMany({ include: { resources: true } });
+  if (states.length < 4) return [];
+
+  const zoneLabels: Record<string, string> = {
+    NORTH_CENTRAL: "North Central",
+    NORTH_EAST: "North East",
+    NORTH_WEST: "North West",
+    SOUTH_EAST: "South East",
+    SOUTH_SOUTH: "South South",
+    SOUTH_WEST: "South West",
+  };
+
+  const builders: Array<(s: (typeof states)[number]) => QuizQuestion | null> = [
+    (s) => ({
+      id: `${s.id}-capital`,
+      category: "Capitals",
+      stateName: s.name,
+      question: `What is the capital of ${s.name} State?`,
+      correctAnswer: s.capital,
+      options: shuffle([s.capital, ...pickWrongOptions(s.capital, states.map((x) => x.capital), 3)]),
+      explanation: `${s.capital} is the capital of ${s.name} State.`,
+    }),
+    (s) =>
+      s.governorName
+        ? {
+            id: `${s.id}-governor`,
+            category: "Government",
+            stateName: s.name,
+            question: `Who is the Governor of ${s.name} State?`,
+            correctAnswer: s.governorName,
+            options: shuffle([
+              s.governorName,
+              ...pickWrongOptions(
+                s.governorName,
+                states.map((x) => x.governorName).filter((g): g is string => !!g),
+                3
+              ),
+            ]),
+            explanation: `${s.governorName} is the Governor of ${s.name} State.`,
+          }
+        : null,
+    (s) => ({
+      id: `${s.id}-zone`,
+      category: "Geography",
+      stateName: s.name,
+      question: `Which geopolitical zone is ${s.name} State in?`,
+      correctAnswer: zoneLabels[s.geopoliticalZone],
+      options: shuffle([
+        zoneLabels[s.geopoliticalZone],
+        ...pickWrongOptions(zoneLabels[s.geopoliticalZone], Object.values(zoneLabels), 3),
+      ]),
+      explanation: `${s.name} State is in the ${zoneLabels[s.geopoliticalZone]} geopolitical zone.`,
+    }),
+    (s) =>
+      s.resources.length > 0
+        ? {
+            id: `${s.id}-resource`,
+            category: "Natural Resources",
+            stateName: s.name,
+            question: `Which of these natural resources is found in ${s.name} State?`,
+            correctAnswer: s.resources[0].name,
+            options: shuffle([
+              s.resources[0].name,
+              ...pickWrongOptions(
+                s.resources[0].name,
+                states.flatMap((x) => x.resources.map((r) => r.name)),
+                3
+              ),
+            ]),
+            explanation: `${s.resources[0].name} is one of ${s.name} State's natural resources.`,
+          }
+        : null,
+    (s) => ({
+      id: `${s.id}-created`,
+      category: "History",
+      stateName: s.name,
+      question: `When was ${s.name} State created?`,
+      correctAnswer: s.dateCreated,
+      options: shuffle([s.dateCreated, ...pickWrongOptions(s.dateCreated, states.map((x) => x.dateCreated), 3)]),
+      explanation: `${s.name} State was created on ${s.dateCreated}.`,
+    }),
+  ];
+
+  const pool: QuizQuestion[] = [];
+  for (const s of states) {
+    for (const build of builders) {
+      const q = build(s);
+      if (q && q.options.length === 4) pool.push(q);
+    }
+  }
+
+  return shuffle(pool).slice(0, count);
+}

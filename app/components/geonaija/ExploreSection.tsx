@@ -8,7 +8,7 @@ import {
   Mountain,
   Users,
   Building2,
-  LayoutGrid,
+  Compass,
   LucideIcon,
 } from "lucide-react";
 
@@ -51,9 +51,10 @@ const features: Feature[] = [
     href: "/",
   },
   {
-    Icon: LayoutGrid,
-    title: "More Features",
-    description: "New tools and datasets are added regularly as GeoNaija keeps growing.",
+    Icon: Compass,
+    title: "Quiz",
+    description: "Test your knowledge of Nigeria's states, governors, and resources — built from real, verified data.",
+    href: "/quiz",
   },
 ];
 
@@ -95,8 +96,8 @@ export default function ExploreSection() {
                 </motion.div>
               );
 
-              // Cards with a destination become real links; "More Features"
-              // has nothing to point to yet, so it stays a static card.
+              // Every card here now has a real destination, so every card
+              // renders as an actual link.
               return href ? (
                 <Link
                   key={title}
