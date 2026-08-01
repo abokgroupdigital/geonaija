@@ -55,11 +55,12 @@ export default function QuizClient({ initialQuestions }: { initialQuestions: Qui
           Geo<span className="text-gold">Naija</span>
         </Link>
         <div className="hidden gap-4 sm:flex">
-          <Link href="/" className="text-xs font-medium text-white/70 hover:text-white">Home</Link>
+          <Link href="/" className="text-xs font-medium text-white/70 hover:text-white">Map</Link>
           <Link href="/states" className="text-xs font-medium text-white/70 hover:text-white">States</Link>
           <Link href="/resources" className="text-xs font-medium text-white/70 hover:text-white">Natural Resources</Link>
           <Link href="/compare" className="text-xs font-medium text-white/70 hover:text-white">Compare</Link>
           <Link href="/quiz" className="border-b-2 border-gold pb-0.5 text-xs font-medium text-white">Quiz</Link>
+          <Link href="/game" className="text-xs font-medium text-white/70 hover:text-white">Game</Link>
         </div>
       </nav>
 
@@ -130,6 +131,14 @@ export default function QuizClient({ initialQuestions }: { initialQuestions: Qui
           </div>
         )}
       </div>
+
+      <footer className="border-t border-border bg-white px-5 py-4 text-center sm:px-8">
+        <div className="flex justify-center gap-4 text-xs text-muted">
+          <Link href="/about" className="hover:text-primary">About</Link>
+          <Link href="/support" className="hover:text-primary">Support</Link>
+          <Link href="/contact" className="hover:text-primary">Contact</Link>
+        </div>
+      </footer>
     </main>
   );
 }

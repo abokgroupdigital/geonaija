@@ -53,8 +53,10 @@ export default function CompareClient({
         <div className="hidden gap-4 sm:flex">
           <Link href="/" className="text-xs font-medium text-white/70 hover:text-white">Map</Link>
           <Link href="/states" className="text-xs font-medium text-white/70 hover:text-white">States</Link>
-          <Link href="/resources" className="text-xs font-medium text-white/70 hover:text-white">Resources</Link>
+          <Link href="/resources" className="text-xs font-medium text-white/70 hover:text-white">Natural Resources</Link>
           <Link href="/compare" className="border-b-2 border-gold pb-0.5 text-xs font-medium text-white">Compare</Link>
+          <Link href="/quiz" className="text-xs font-medium text-white/70 hover:text-white">Quiz</Link>
+          <Link href="/game" className="text-xs font-medium text-white/70 hover:text-white">Game</Link>
         </div>
       </nav>
 
@@ -82,6 +84,14 @@ export default function CompareClient({
           One or both selected states don&apos;t have data yet — pick two profiled states to compare.
         </p>
       )}
+
+      <footer className="border-t border-border bg-white px-5 py-4 text-center sm:px-8">
+        <div className="flex justify-center gap-4 text-xs text-muted">
+          <Link href="/about" className="hover:text-primary">About</Link>
+          <Link href="/support" className="hover:text-primary">Support</Link>
+          <Link href="/contact" className="hover:text-primary">Contact</Link>
+        </div>
+      </footer>
     </main>
   );
 }
@@ -135,9 +145,9 @@ function CompareTable({ a, b }: { a: NonNullable<StateData>; b: NonNullable<Stat
       <NumberRow label="Land Area (km²)" a={a.landAreaKm2} b={b.landAreaKm2} format={(n) => n.toLocaleString()} />
       <TextRow label="Date Created" a={a.dateCreated} b={b.dateCreated} />
 
-      <SectionLabel text="⛏️ Resources" />
-      <NumberRow label="Resource count" a={a.resources.length} b={b.resources.length} format={(n) => String(n)} />
-      <PillRow label="Key resources" a={a.resources.map((r) => r.name)} b={b.resources.map((r) => r.name)} />
+      <SectionLabel text="⛏️ Natural Resources" />
+      <NumberRow label="Natural resource count" a={a.resources.length} b={b.resources.length} format={(n) => String(n)} />
+      <PillRow label="Key natural resources" a={a.resources.map((r) => r.name)} b={b.resources.map((r) => r.name)} />
 
       <SectionLabel text="🏗️ Infrastructure" />
       <NumberRow label="Institutions" a={a.notableInstitutions.length} b={b.notableInstitutions.length} format={(n) => String(n)} />

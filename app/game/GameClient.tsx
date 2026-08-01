@@ -12,6 +12,12 @@ const GameMap = dynamic(() => import("./GameMap"), {
 const ROUND_SECONDS = 15;
 const STARTING_LIVES = 3;
 
+type GeoJsonFeature = {
+  properties: {
+    shapeName?: string | null;
+  };
+};
+
 export default function GameClient() {
   const [allNames, setAllNames] = useState<string[]>([]);
   const [phase, setPhase] = useState<"idle" | "playing" | "over">("idle");
@@ -25,19 +31,13 @@ export default function GameClient() {
   const targetRef = useRef("");
 
   useEffect(() => {
-    type GeoJsonFeature = {
-      properties?: {
-        shapeName?: string | null;
-      };
-    };
-
     fetch("/data/nigeria-states.geojson")
       .then((res) => res.json())
-      .then((data: { features?: GeoJsonFeature[] }) => {
+      .then((data: { features: GeoJsonFeature[] }) => {
         const names: string[] = Array.from(
           new Set(
-            (data.features ?? [])
-              .map((feature) => feature.properties?.shapeName)
+            data.features
+              .map((feature) => feature.properties.shapeName)
               .filter((name): name is string => typeof name === "string" && name.length > 0)
           )
         );
@@ -93,12 +93,14 @@ export default function GameClient() {
 
   useEffect(() => {
     if (phase !== "playing" || feedback) return;
-
     if (timeLeft <= 0) {
-      const id = setTimeout(() => endRound(false), 0);
+      const id = setTimeout(() => {
+        if (phase === "playing" && !feedback) {
+          endRound(false);
+        }
+      }, 0);
       return () => clearTimeout(id);
     }
-
     const id = setTimeout(() => setTimeLeft((t) => t - 1), 1000);
     return () => clearTimeout(id);
   }, [phase, feedback, timeLeft, endRound]);
@@ -111,6 +113,9 @@ export default function GameClient() {
         </Link>
         <div className="hidden gap-4 sm:flex">
           <Link href="/" className="text-xs font-medium text-white/70 hover:text-white">Home</Link>
+          <Link href="/states" className="text-xs font-medium text-white/70 hover:text-white">States</Link>
+          <Link href="/resources" className="text-xs font-medium text-white/70 hover:text-white">Natural Resources</Link>
+          <Link href="/compare" className="text-xs font-medium text-white/70 hover:text-white">Compare</Link>
           <Link href="/quiz" className="text-xs font-medium text-white/70 hover:text-white">Quiz</Link>
           <Link href="/game" className="border-b-2 border-gold pb-0.5 text-xs font-medium text-white">Game</Link>
         </div>
@@ -180,6 +185,14 @@ export default function GameClient() {
           </>
         )}
       </div>
+
+      <footer className="border-t border-border bg-white px-5 py-4 text-center sm:px-8">
+        <div className="flex justify-center gap-4 text-xs text-muted">
+          <Link href="/about" className="hover:text-primary">About</Link>
+          <Link href="/support" className="hover:text-primary">Support</Link>
+          <Link href="/contact" className="hover:text-primary">Contact</Link>
+        </div>
+      </footer>
     </main>
   );
 }

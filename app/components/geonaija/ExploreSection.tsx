@@ -9,6 +9,7 @@ import {
   Users,
   Building2,
   Compass,
+  Gamepad2,
   LucideIcon,
 } from "lucide-react";
 
@@ -55,6 +56,12 @@ const features: Feature[] = [
     title: "Quiz",
     description: "Test your knowledge of Nigeria's states, governors, and resources — built from real, verified data.",
     href: "/quiz",
+  },
+  {
+    Icon: Gamepad2,
+    title: "Find the State",
+    description: "Race the clock to click the right state on the map — all 37, no login needed.",
+    href: "/game",
   },
 ];
 

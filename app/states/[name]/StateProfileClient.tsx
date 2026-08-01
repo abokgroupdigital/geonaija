@@ -24,6 +24,8 @@ export default function StateProfileClient({ state }: { state: StateData }) {
           <Link href="/states" className="text-xs font-medium text-white/70 hover:text-white">States</Link>
           <Link href="/resources" className="text-xs font-medium text-white/70 hover:text-white">Natural Resources</Link>
           <Link href="/compare" className="text-xs font-medium text-white/70 hover:text-white">Compare</Link>
+          <Link href="/quiz" className="text-xs font-medium text-white/70 hover:text-white">Quiz</Link>
+          <Link href="/game" className="text-xs font-medium text-white/70 hover:text-white">Game</Link>
         </div>
       </nav>
 
@@ -33,15 +35,9 @@ export default function StateProfileClient({ state }: { state: StateData }) {
 
       <div className="mx-auto max-w-3xl p-5 sm:p-8">
         <div className="flex items-start gap-4">
-          {state.governorName ? (
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-mint text-2xl text-primary">
-              👤
-            </div>
-          ) : (
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-mint text-2xl text-primary">
-              👤
-            </div>
-          )}
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-mint text-xl font-semibold text-primary">
+            {state.governorName ? state.governorName.charAt(0).toUpperCase() : "👤"}
+          </div>
           <div>
             <p className="text-xs font-medium uppercase tracking-wide text-muted">
               {titleCase(state.geopoliticalZone)} · Capital: {state.capital}
@@ -127,6 +123,14 @@ export default function StateProfileClient({ state }: { state: StateData }) {
 
         {state.contactAddress && <Section title="Government contact">{state.contactAddress}</Section>}
       </div>
+
+      <footer className="border-t border-border bg-white px-5 py-4 text-center sm:px-8">
+        <div className="flex justify-center gap-4 text-xs text-muted">
+          <Link href="/about" className="hover:text-primary">About</Link>
+          <Link href="/support" className="hover:text-primary">Support</Link>
+          <Link href="/contact" className="hover:text-primary">Contact</Link>
+        </div>
+      </footer>
     </main>
   );
 }

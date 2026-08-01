@@ -35,18 +35,25 @@ export default function ResourcesClient({ resources }: { resources: ResourceWith
           <Link href="/states" className="text-xs font-medium text-white/70 hover:text-white">States</Link>
           <Link href="/resources" className="border-b-2 border-gold pb-0.5 text-xs font-medium text-white">Natural Resources</Link>
           <Link href="/compare" className="text-xs font-medium text-white/70 hover:text-white">Compare</Link>
+          <Link href="/quiz" className="text-xs font-medium text-white/70 hover:text-white">Quiz</Link>
+          <Link href="/game" className="text-xs font-medium text-white/70 hover:text-white">Game</Link>
         </div>
       </nav>
 
       <div className="border-b border-border bg-white px-5 py-3.5 sm:px-8">
-       <div className="font-display text-base font-bold text-ink">Natural Resources</div>
-        <div className="mt-0.5 text-[11px] text-muted">{resources.length} resources catalogued so far, across profiled states</div>
+        <div className="font-display text-base font-bold text-ink">Natural Resources</div>
+        <div className="mt-0.5 text-[11px] text-muted">{resources.length} natural resources catalogued so far, across profiled states</div>
       </div>
 
       <div className="flex flex-wrap items-center gap-2 border-b border-border bg-white px-5 py-3 sm:px-8">
         <div className="flex h-8 max-w-xs flex-1 items-center gap-1.5 rounded-md border border-border px-2.5">
           <span className="text-xs text-muted">🔍</span>
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search resources or states…" className="w-full bg-transparent text-xs text-body outline-none placeholder:text-faint" />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search natural resources or states…"
+            className="w-full bg-transparent text-xs text-body outline-none placeholder:text-faint"
+          />
         </div>
         <select value={typeFilter} onChange={(e) => setTypeFilter(e.target.value as typeof typeFilter)} className="h-8 rounded-md border border-border bg-white px-2 text-xs text-body">
           <option value="ALL">All types</option>
@@ -56,7 +63,7 @@ export default function ResourcesClient({ resources }: { resources: ResourceWith
         </select>
       </div>
 
-      {filtered.length === 0 && <p className="p-8 text-center text-sm text-muted">No resources match that search.</p>}
+      {filtered.length === 0 && <p className="p-8 text-center text-sm text-muted">No natural resources match that search.</p>}
 
       <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-2 sm:p-6 md:grid-cols-3">
         {filtered.map((r) => (
@@ -68,6 +75,14 @@ export default function ResourcesClient({ resources }: { resources: ResourceWith
           </Link>
         ))}
       </div>
+
+      <footer className="border-t border-border bg-white px-5 py-4 text-center sm:px-8">
+        <div className="flex justify-center gap-4 text-xs text-muted">
+          <Link href="/about" className="hover:text-primary">About</Link>
+          <Link href="/support" className="hover:text-primary">Support</Link>
+          <Link href="/contact" className="hover:text-primary">Contact</Link>
+        </div>
+      </footer>
     </main>
   );
 }
