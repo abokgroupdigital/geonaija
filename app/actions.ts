@@ -152,3 +152,25 @@ export async function getQuizQuestions(count: number = 10): Promise<QuizQuestion
 
   return shuffle(pool).slice(0, count);
 }
+
+export async function submitContactMessage(data: {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}) {
+  type ContactMessageModel = {
+    create: (args: { data: typeof data }) => Promise<unknown>;
+  };
+
+  const contactMessageModel = (
+    prisma as typeof prisma & { contactMessage?: ContactMessageModel }
+  ).contactMessage;
+
+  if (!contactMessageModel?.create) {
+    return { success: false, message: "Contact form storage is not configured for this project." };
+  }
+
+  await contactMessageModel.create({ data });
+  return { success: true };
+}
