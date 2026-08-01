@@ -865,6 +865,561 @@ const states = [
       },
     ],
   },
+
+  // ---------------- NORTH CENTRAL ----------------
+  {
+    id: "NG-BE",
+    name: "Benue",
+    capital: "Makurdi",
+    geopoliticalZone: "NORTH_CENTRAL" as const,
+    dateCreated: "February 3, 1976",
+    population: 4253641,
+    landAreaKm2: 34059,
+    governorName: "Hyacinth Alia",
+    governorProfile:
+      "Rev. Fr. Dr. Hyacinth Iormem Alia (APC, born 15 May 1966 in Vandeikya LGA) has served as Governor of Benue State since 29 May 2023. A Roman Catholic priest holding a doctorate in Biomedical Ethics from Duquesne University, he is only the second Catholic priest to lead the state. In early 2026 he signed a ₦695 billion 'Budget of Rural Development, Livelihood Support, and Sustained Growth,' prioritizing feeder roads and rural electrification.",
+    history:
+      "Benue State was created on 3 February 1976 from the former Benue-Plateau State, one of seven states formed that year. It takes its name from the Benue River, Nigeria's second-largest, whose Tiv-language name 'Ber-nor' (river of hippopotamus) was anglicized by colonial administrators. In 1991, its Igala-speaking areas were carved off, along with parts of Kwara State, to help form Kogi State. Its official 2006 census population was 4,253,641.",
+    contactAddress: "Benue State Government House, Makurdi",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Known as the 'Food Basket of the Nation' and the 'Heartbeat of the Middle Belt,' with Otukpo serving as the traditional and administrative capital of the Idoma people.",
+    touristAttractions: ["Benue River waterfront, Makurdi", "Ikpayongo Fish Festival grounds", "Kwande hills"],
+    agricultureOverview:
+      "One of Nigeria's leading agricultural states, cultivating yam, soybeans, rice, sesame, and citrus at scale, and often cited as the country's largest yam producer.",
+    mainCrops: ["Yam", "Soybean", "Rice", "Cassava", "Citrus", "Sesame"],
+    investmentOverview:
+      "A 2026 budget of ₦695 billion emphasizes rural transformation, climate-smart agricultural infrastructure, and urban renewal in Makurdi, including drainage and housing improvements.",
+    keySectors: ["Agriculture & agro-processing", "Solid minerals", "Entertainment"],
+    infrastructureOverview:
+      "The Makurdi Rail Bridge (1932) carries the Eastern rail line across the Benue River; Federal Highways A3 and A4 connect the state to the north, northeast, and southeast.",
+    notableInstitutions: ["Benue State University", "Joseph Sarwuan Tarka University, Makurdi"],
+    resources: [
+      {
+        name: "Limestone",
+        type: "MINERAL" as const,
+        description: "Significant limestone deposits found across several LGAs.",
+        economicImportance: "Supports local cement production potential.",
+        industrialUses: "Cement manufacturing.",
+        locationWithinState: "Various LGAs.",
+      },
+    ],
+  },
+  {
+    id: "NG-KO",
+    name: "Kogi",
+    capital: "Lokoja",
+    geopoliticalZone: "NORTH_CENTRAL" as const,
+    dateCreated: "August 27, 1991",
+    population: 3278487,
+    landAreaKm2: 29833,
+    governorName: "Ahmed Usman Ododo",
+    governorProfile:
+      "Alhaji Ahmed Usman Ododo (APC, born 1 January 1978 in Okene) has served as Governor of Kogi State since 27 January 2024, succeeding Yahaya Bello. A trained accountant and former state Auditor-General for Local Government, his 2026 'Kogi Rebrand' initiative emphasizes transparency and positioning the state as an investment destination.",
+    history:
+      "Kogi State was created on 27 August 1991 from parts of the former Kwara and Benue States. Its capital, Lokoja, sits at the confluence of the Niger and Benue rivers and served as Nigeria's first colonial capital under Frederick Lugard. The state shares borders with nine other states, more than any other in Nigeria.",
+    contactAddress: "Kogi State Government House, Lokoja",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Centred on the historic Niger-Benue confluence at Lokoja and colonial-era landmarks tied to Nigeria's founding administration.",
+    touristAttractions: ["Niger-Benue confluence, Lokoja", "Lord Lugard's House", "Mount Patti"],
+    agricultureOverview:
+      "A major agrarian state producing cassava, yam, rice, and oil palm, supporting a large share of rural livelihoods.",
+    mainCrops: ["Cassava", "Yam", "Rice", "Oil palm", "Sesame"],
+    investmentOverview:
+      "Home to the Ajaokuta Steel Company, Nigeria's flagship integrated steel plant, and the Obajana Cement Factory, one of Africa's largest cement plants.",
+    keySectors: ["Steel & solid minerals", "Cement", "Agriculture", "River transport"],
+    infrastructureOverview:
+      "Served by the Niger and Benue river ports and major federal highways linking the north, southwest, and southeast through Lokoja's confluence position.",
+    notableInstitutions: ["Kogi State University", "Federal University, Lokoja"],
+    resources: [
+      {
+        name: "Iron ore",
+        type: "MINERAL" as const,
+        description: "Reserves feeding the Ajaokuta Steel Company, Nigeria's largest integrated steel complex.",
+        economicImportance: "Central to Nigeria's long-standing steel industrialization ambitions.",
+        industrialUses: "Steel and metal manufacturing.",
+        locationWithinState: "Ajaokuta area.",
+      },
+      {
+        name: "Limestone",
+        type: "MINERAL" as const,
+        description: "Extensive deposits feeding the Obajana Cement Factory, among Africa's largest cement plants.",
+        economicImportance: "A major contributor to state revenue and employment.",
+        industrialUses: "Cement manufacturing.",
+        locationWithinState: "Obajana area, Lokoja LGA.",
+      },
+    ],
+  },
+  {
+    id: "NG-KW",
+    name: "Kwara",
+    capital: "Ilorin",
+    geopoliticalZone: "NORTH_CENTRAL" as const,
+    dateCreated: "May 27, 1967",
+    population: 2371089,
+    landAreaKm2: 36825,
+    governorName: "AbdulRahman AbdulRazaq",
+    governorProfile:
+      "Mallam AbdulRahman AbdulRazaq (APC, born 5 February 1960 in Zaria) has served as Governor of Kwara State since 29 May 2019, re-elected in 2023. An entrepreneur who founded NOPA Oil Services, Nigeria's first indigenous crude-oil trading company, he currently chairs the Nigeria Governors' Forum and has prioritized infrastructure, education, and healthcare reform.",
+    history:
+      "Kwara State was created on 27 May 1967 as the West Central State, one of the original 12 states, and was renamed Kwara in 1976. Ilorin, its capital, was historically both a Yoruba town and, after 1817, seat of a Fulani emirate within the Sokoto Caliphate, giving the state a distinct blend of Yoruba and Hausa-Fulani heritage often summarized in its 'State of Harmony' nickname.",
+    contactAddress: "Kwara State Government House, Ilorin",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Known as the 'State of Harmony' for its blend of Yoruba and Hausa-Fulani cultures, anchored by the historic Ilorin Emirate.",
+    touristAttractions: ["Emir of Ilorin's Palace", "Owu Waterfalls", "Esie Museum (stone carvings)"],
+    agricultureOverview:
+      "A significant middle-belt agricultural producer of grains, cassava, and livestock, supported by the Ifelodun and Edu farming belts.",
+    mainCrops: ["Maize", "Rice", "Cassava", "Yam", "Guinea corn"],
+    investmentOverview:
+      "Home to a growing agribusiness and logistics sector benefiting from its position linking the north and southwest along major federal highways.",
+    keySectors: ["Agriculture & agro-processing", "Education", "Manufacturing", "Solid minerals"],
+    infrastructureOverview:
+      "Served by Ilorin International Airport and the Lagos-Kano rail corridor passing through the state.",
+    notableInstitutions: ["University of Ilorin", "Kwara State University"],
+    resources: [
+      {
+        name: "Marble and clay",
+        type: "MINERAL" as const,
+        description: "Solid mineral deposits found across several LGAs.",
+        economicImportance: "Potential input for local construction and ceramics industries.",
+        industrialUses: "Construction materials, ceramics.",
+        locationWithinState: "Various LGAs.",
+      },
+    ],
+  },
+  {
+    id: "NG-NA",
+    name: "Nasarawa",
+    capital: "Lafia",
+    geopoliticalZone: "NORTH_CENTRAL" as const,
+    dateCreated: "October 1, 1996",
+    population: 1826883,
+    landAreaKm2: 27117,
+    governorName: "Abdullahi Sule",
+    governorProfile:
+      "Engr. Abdullahi Audu Sule (APC, born 26 December 1959 in Akwanga) has served as Governor of Nasarawa State since 29 May 2019, re-elected in 2023. A former Managing Director of Dangote Sugar Refinery, his administration's 2026 'Budget of Strategic Consolidation' (₦545.2 billion) focuses on industrialization, having attracted $2.3 billion in investment since 2022 through its biennial Investment Summit.",
+    history:
+      "Nasarawa State was created on 1 October 1996 from the former Plateau State, under the military regime of General Sani Abacha. Its name derives from the town of Nasarawa, founded in 1835. Bordering the FCT directly, the state's Karu LGA has become a major dormitory community for Abuja workers.",
+    contactAddress: "Nasarawa State Government House, Lafia",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Its proximity to Abuja and natural landscape, including the Farin Ruwa Falls, position it as a growing weekend-getaway destination for the capital.",
+    touristAttractions: ["Farin Ruwa Falls", "Wasa Tunnel", "Keana salt lake"],
+    agricultureOverview:
+      "Cattle rearing, poultry, and salt production are historic mainstays, alongside grain and root crop farming across its Middle Belt terrain.",
+    mainCrops: ["Yam", "Rice", "Guinea corn", "Sesame", "Soybean"],
+    investmentOverview:
+      "Home to the Nasara Beef Processing Company at Masaka-Karu, positioned to serve the nearby Abuja market, alongside reforms in land governance and green industrialization.",
+    keySectors: ["Solid minerals ('Home of Solid Minerals')", "Agro-processing", "Livestock", "Logistics (Abuja-adjacent)"],
+    infrastructureOverview:
+      "Karu LGA serves as the primary gateway to the FCT, hosting Mararaba and Nyanya, major residential hubs for Abuja-based workers.",
+    notableInstitutions: ["Federal University of Lafia", "Nasarawa State University, Keffi"],
+    resources: [
+      {
+        name: "Barytes, salt and tin",
+        type: "MINERAL" as const,
+        description: "Nasarawa hosts a wide range of solid minerals, giving it the nickname 'Home of Solid Minerals.'",
+        economicImportance: "A stated priority for state investment and diversification.",
+        industrialUses: "Drilling fluids, food processing, alloys.",
+        locationWithinState: "Various LGAs including Keana.",
+      },
+    ],
+  },
+  {
+    id: "NG-NI",
+    name: "Niger",
+    capital: "Minna",
+    geopoliticalZone: "NORTH_CENTRAL" as const,
+    dateCreated: "May 27, 1967",
+    population: 3954772,
+    landAreaKm2: 76363,
+    governorName: "Mohammed Umar Bago",
+    governorProfile:
+      "Mohammed Umar Bago (APC, born 22 February 1974 in Minna) has served as Governor of Niger State since 29 May 2023. A banker and former House of Representatives member for Chanchaga, he succeeded Abubakar Sani Bello, who was term-limited after two terms.",
+    history:
+      "Niger State was created on 27 May 1967 from the former Northern Region, one of the original 12 states. It is Nigeria's largest state by land area, hosting the Kainji and Shiroro hydroelectric dams on the Niger River, from which it takes its name.",
+    contactAddress: "Niger State Government House, Minna",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Home to Kainji Lake National Park, Nigeria's oldest and one of its largest, alongside the historic Gurara Falls.",
+    touristAttractions: ["Gurara Falls", "Kainji Lake National Park", "Zuma Rock (near the Niger-FCT boundary)"],
+    agricultureOverview:
+      "Nigeria's largest state by land area supports extensive rice, sugarcane, and livestock farming, aided by irrigation from the Kainji and Shiroro dams.",
+    mainCrops: ["Rice", "Sugarcane", "Yam", "Guinea corn", "Groundnut"],
+    investmentOverview:
+      "Hosts the Kainji and Shiroro hydroelectric dams, together supplying a significant share of Nigeria's grid power, alongside growing agro-industrial investment.",
+    keySectors: ["Hydroelectric power", "Agriculture & agro-processing", "Solid minerals", "Tourism"],
+    infrastructureOverview:
+      "Served by Minna Airport and the Kainji and Shiroro power stations; the state borders the FCT directly to its southeast.",
+    notableInstitutions: ["Federal University of Technology, Minna", "Ibrahim Badamasi Babangida University"],
+    resources: [
+      {
+        name: "Gold and other solid minerals",
+        type: "MINERAL" as const,
+        description: "Deposits identified across several LGAs alongside talc and marble.",
+        economicImportance: "A priority area for future state investment.",
+        industrialUses: "Jewelry, construction materials.",
+        locationWithinState: "Various LGAs.",
+      },
+    ],
+  },
+  {
+    id: "NG-PL",
+    name: "Plateau",
+    capital: "Jos",
+    geopoliticalZone: "NORTH_CENTRAL" as const,
+    dateCreated: "February 3, 1976",
+    population: 3206531,
+    landAreaKm2: 30913,
+    governorName: "Caleb Mutfwang",
+    governorProfile:
+      "Barr. Caleb Manasseh Mutfwang (born 12 March 1965) has served as Governor of Plateau State since 29 May 2023, elected on the PDP platform before joining the APC in January 2026. A lawyer and former Chairman of Mangu LGA, his 2026 'Budget of Consolidation and Sustainability 2.0' totals ₦914.8 billion.",
+    history:
+      "Plateau State was created on 3 February 1976 from the former Benue-Plateau State. Its capital, Jos, sits on the cool Jos Plateau at roughly 1,200 metres elevation, historically a major British colonial tin-mining centre, giving the state its 'Home of Peace and Tourism' nickname.",
+    contactAddress: "Plateau State Government House, Jos",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Nigeria's premier highland tourism destination, with a temperate climate and scenic rock formations around Jos, though the state has also faced periodic communal tensions.",
+    touristAttractions: ["Shere Hills", "Riyom Rock", "Wildlife Park, Jos", "Assop Falls"],
+    agricultureOverview:
+      "Cool highland climate supports temperate crops uncommon elsewhere in Nigeria, including Irish potatoes, alongside the tin-mining legacy that shaped much of Jos's development.",
+    mainCrops: ["Irish potato", "Maize", "Acha (fonio)", "Yam", "Tomato"],
+    investmentOverview:
+      "The 2026 budget of ₦914.8 billion continues infrastructure work across Jos North and Bassa LGAs, alongside a historic tin and columbite mining legacy the state is working to formalize.",
+    keySectors: ["Solid minerals (tin & columbite)", "Agriculture", "Tourism", "Manufacturing"],
+    infrastructureOverview: "Served by Yakubu Gowon Airport, Jos; ongoing road completion projects in Bassa and Jos North LGAs.",
+    notableInstitutions: ["University of Jos", "Plateau State University"],
+    resources: [
+      {
+        name: "Tin and columbite",
+        type: "MINERAL" as const,
+        description: "Historic colonial-era mining resource that shaped Jos's growth as a British tin-mining hub.",
+        discoveryHistory: "Large-scale tin mining began in the early 20th century under British colonial administration.",
+        economicImportance: "Historically central to the state's economy, with renewed formalization efforts underway.",
+        industrialUses: "Electronics, alloys, tin plating.",
+        locationWithinState: "Jos Plateau area.",
+      },
+    ],
+  },
+  {
+    id: "NG-FC",
+    name: "Federal Capital Territory",
+    capital: "Abuja",
+    geopoliticalZone: "NORTH_CENTRAL" as const,
+    dateCreated: "February 3, 1976",
+    population: 1406239,
+    landAreaKm2: 7315,
+    governorName: "Nyesom Wike",
+    governorProfile:
+      "Barrister Ezenwo Nyesom Wike has served as Minister of the Federal Capital Territory since August 2023. Unlike the 36 states, the FCT is administered by a minister appointed by the President rather than an elected governor; Wike, a former Governor of Rivers State, has overseen extensive infrastructure and road projects across Abuja since taking office.",
+    history:
+      "The Federal Capital Territory was created on 3 February 1976 from portions of Niger, Kogi, and Nasarawa States, chosen for its central location, moderate climate, and low population density at the time. Abuja formally replaced Lagos as Nigeria's federal capital in 1991. Its official 2006 census population was 1,406,239, though the territory has since grown rapidly as one of Africa's fastest-expanding capital cities.",
+    contactAddress: "Federal Capital Territory Administration, Area 11, Garki, Abuja",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Home to Nigeria's most recognisable modern landmark, Aso Rock, alongside the National Mosque, National Christian Centre, and Millennium Park.",
+    touristAttractions: ["Aso Rock", "Zuma Rock", "Nigerian National Mosque", "Millennium Park", "Jabi Lake"],
+    agricultureOverview:
+      "A minor part of the FCT economy relative to administration and services, with farming concentrated in outlying area councils.",
+    mainCrops: ["Maize", "Cassava", "Guinea corn", "Vegetables"],
+    investmentOverview:
+      "As the seat of the federal government, the FCT anchors a services-driven economy centred on public administration, real estate, and diplomacy, hosting most foreign embassies and federal agency headquarters.",
+    keySectors: ["Public administration", "Real estate & construction", "Diplomacy", "Hospitality"],
+    infrastructureOverview:
+      "Served by the Nnamdi Azikiwe International Airport and the Abuja Light Rail; the territory is organized into six Area Councils rather than local governments.",
+    notableInstitutions: ["University of Abuja", "Nile University of Nigeria"],
+    resources: [],
+  },
+
+  // ---------------- NORTH EAST ----------------
+  {
+    id: "NG-AD",
+    name: "Adamawa",
+    capital: "Yola",
+    geopoliticalZone: "NORTH_EAST" as const,
+    dateCreated: "August 27, 1991",
+    population: 3178950,
+    landAreaKm2: 36917,
+    governorName: "Ahmadu Umaru Fintiri",
+    governorProfile:
+      "Rt. Hon. Ahmadu Umaru Fintiri (born 27 October 1967) has served as Governor of Adamawa State since 29 May 2019, re-elected in 2023 and defecting from the PDP to the APC in February 2026. A former Speaker of the Adamawa State House of Assembly, he twice served as acting governor before his own election.",
+    history:
+      "Adamawa State was created on 27 August 1991 from the former Gongola State, under the military government of General Ibrahim Babangida. Its capital, Yola, was historically the seat of the Adamawa Emirate, part of the Sokoto Caliphate, and the state's eastern border forms part of Nigeria's frontier with Cameroon.",
+    contactAddress: "Adamawa State Government House, Yola",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Home to Sukur, Nigeria's only UNESCO World Heritage Site recognised for its ancient cultural landscape, and Nigeria's largest game reserve.",
+    touristAttractions: ["Sukur Cultural Landscape (UNESCO World Heritage Site)", "Kiri Dam", "Gashaka-Gumti National Park (shared with Taraba)"],
+    agricultureOverview:
+      "Agriculture and livestock rearing dominate the state economy, with cotton, groundnut, and maize as leading crops, alongside significant cattle and goat herding.",
+    mainCrops: ["Cotton", "Groundnut", "Maize", "Guinea corn", "Rice"],
+    investmentOverview:
+      "Priority sectors include agro-processing and small-scale enterprise support, backed by a 2024 empowerment cash support scheme for entrepreneurs launched by the state government.",
+    keySectors: ["Agriculture & agro-processing", "Livestock", "Trade with Cameroon"],
+    infrastructureOverview: "Served by Yola Airport and cross-border trade routes into Cameroon and Chad.",
+    notableInstitutions: ["Modibbo Adama University, Yola", "American University of Nigeria"],
+    resources: [],
+  },
+  {
+    id: "NG-BC",
+    name: "Bauchi",
+    capital: "Bauchi",
+    geopoliticalZone: "NORTH_EAST" as const,
+    dateCreated: "February 3, 1976",
+    population: 4653066,
+    landAreaKm2: 45837,
+    governorName: "Bala Mohammed",
+    governorProfile:
+      "Sen. Bala Abdulkadir Mohammed (PDP, born 3 October 1958) has served as Governor of Bauchi State since 29 May 2019, re-elected in 2023. A former journalist, Senator for Bauchi South, and Minister of the Federal Capital Territory, he holds degrees from the University of Maiduguri.",
+    history:
+      "Bauchi State was created on 3 February 1976 from the former North-Eastern State. The Bauchi Emirate, established in the early 19th century as part of the Sokoto Caliphate, gives the state much of its Hausa-Fulani cultural character. Its territory once extended further east before Gombe State was carved off in 1996.",
+    contactAddress: "Bauchi State Government House, Bauchi",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Home to Yankari National Park, one of Nigeria's most visited game reserves, and its associated Wikki Warm Springs.",
+    touristAttractions: ["Yankari National Park", "Wikki Warm Springs", "Emir of Bauchi's Palace"],
+    agricultureOverview:
+      "A major grain- and livestock-producing state, with groundnut, guinea corn, and millet as staple crops supporting a largely agrarian population.",
+    mainCrops: ["Groundnut", "Guinea corn", "Millet", "Maize", "Cotton"],
+    investmentOverview:
+      "Priority sectors include agro-processing, ecotourism around Yankari, and solid minerals exploration across the state's varied geology.",
+    keySectors: ["Agriculture & agro-processing", "Ecotourism", "Solid minerals", "Livestock"],
+    infrastructureOverview: "Served by Sir Abubakar Tafawa Balewa Airport, Bauchi, and federal highways linking Jos, Gombe, and Kano.",
+    notableInstitutions: ["Abubakar Tafawa Balewa University", "Bauchi State University, Gadau"],
+    resources: [
+      {
+        name: "Tin, columbite and coal",
+        type: "MINERAL" as const,
+        description: "Solid mineral deposits found across the state's southern LGAs bordering the Jos Plateau.",
+        economicImportance: "A stated priority for solid minerals investment.",
+        industrialUses: "Electronics, power generation, alloys.",
+        locationWithinState: "Southern LGAs.",
+      },
+    ],
+  },
+  {
+    id: "NG-BO",
+    name: "Borno",
+    capital: "Maiduguri",
+    geopoliticalZone: "NORTH_EAST" as const,
+    dateCreated: "May 27, 1967",
+    population: 4171104,
+    landAreaKm2: 70898,
+    governorName: "Babagana Zulum",
+    governorProfile:
+      "Prof. Babagana Umara Zulum (APC, born 25 August 1969 in Mafa) has served as Governor of Borno State since 29 May 2019, re-elected in 2023. An agricultural engineering professor and former state Commissioner for Reconstruction, Rehabilitation and Resettlement, his administration has focused heavily on resettling communities displaced by the Boko Haram and ISWAP insurgencies.",
+    history:
+      "Borno State was created on 27 May 1967, one of the original 12 states, taking its name from the historic Kanem-Bornu Empire, one of Africa's oldest and longest-lasting states, dating back over a thousand years. Its capital, Maiduguri, has been the emirate seat of the Shehu of Borno since the 19th century.",
+    contactAddress: "Borno State Government House, Maiduguri",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Home to the historic Kanem-Bornu Empire heritage and the Shehu of Borno's palace, though tourism has been constrained by the security situation in parts of the state.",
+    touristAttractions: ["Shehu of Borno's Palace", "Sambisa Forest (historical site)", "Lake Chad shoreline"],
+    agricultureOverview:
+      "Historically a major producer of gum arabic, millet, and livestock, with the shrinking Lake Chad basin remaining an important fishing and irrigation resource in the state's northeast.",
+    mainCrops: ["Millet", "Sorghum", "Gum arabic", "Cowpea"],
+    investmentOverview:
+      "The 2026 ₦892.4 billion Appropriation Bill emphasizes reconstruction and resettlement of communities affected by over a decade of insurgency, alongside agricultural revival programs.",
+    keySectors: ["Agriculture & livestock", "Reconstruction & resettlement", "Fishing (Lake Chad)"],
+    infrastructureOverview: "Served by Maiduguri International Airport; extensive reconstruction of roads and public buildings continues in formerly insurgency-affected LGAs.",
+    notableInstitutions: ["University of Maiduguri"],
+    resources: [],
+  },
+  {
+    id: "NG-GO",
+    name: "Gombe",
+    capital: "Gombe",
+    geopoliticalZone: "NORTH_EAST" as const,
+    dateCreated: "October 1, 1996",
+    population: 2365040,
+    landAreaKm2: 18768,
+    governorName: "Muhammadu Inuwa Yahaya",
+    governorProfile:
+      "Alhaji Muhammadu Inuwa Yahaya (APC) has served as Governor of Gombe State since 29 May 2019, re-elected in 2023. A retired banker before entering politics, his administration has emphasized education and civil service reform under the state's 'Gombe Goes Green' and infrastructure renewal programs.",
+    history:
+      "Gombe State was created on 1 October 1996 from the former Bauchi State, under the military regime of General Sani Abacha. Nicknamed the 'Jewel in the Savannah,' its capital city of Gombe was the seat of the historic Gombe Emirate.",
+    contactAddress: "Gombe State Government House, Gombe",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview: "A compact northeastern state known for its savannah landscape and the historic Gombe Emirate.",
+    touristAttractions: ["Emir of Gombe's Palace", "Tangale Hills", "Dadin Kowa Dam"],
+    agricultureOverview: "Groundnut, cotton, and millet farming support a largely rural population across the state's savannah terrain.",
+    mainCrops: ["Groundnut", "Cotton", "Millet", "Guinea corn"],
+    investmentOverview: "Priority sectors include agro-processing and renewable energy, with the Dadin Kowa Dam supplying both irrigation and hydroelectric potential.",
+    keySectors: ["Agriculture & agro-processing", "Hydropower potential", "Education"],
+    infrastructureOverview: "Served by Malam Sidi Airport, Gombe, and federal highways linking Bauchi, Yola, and Damaturu.",
+    notableInstitutions: ["Gombe State University", "Federal University Kashere"],
+    resources: [],
+  },
+  {
+    id: "NG-TA",
+    name: "Taraba",
+    capital: "Jalingo",
+    geopoliticalZone: "NORTH_EAST" as const,
+    dateCreated: "August 27, 1991",
+    population: 2294800,
+    landAreaKm2: 54473,
+    governorName: "Agbu Kefas",
+    governorProfile:
+      "Dr. Agbu Kefas (APC) has served as Governor of Taraba State since 29 May 2023. His administration has focused on security stabilization and agricultural revival in a state long known for herder-farmer tensions, alongside infrastructure development in the capital, Jalingo.",
+    history:
+      "Taraba State was created on 27 August 1991 from the former Gongola State (split alongside Adamawa State), under the military government of General Ibrahim Babangida. Nicknamed the 'Nature's Gift to the Nation,' it hosts Chappal Waddi, Nigeria's highest peak, and shares Gashaka-Gumti National Park with Adamawa.",
+    contactAddress: "Taraba State Government House, Jalingo",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview:
+      "Home to Chappal Waddi (Nigeria's highest point) and Gashaka-Gumti National Park, one of Africa's most biodiverse protected forests.",
+    touristAttractions: ["Chappal Waddi", "Gashaka-Gumti National Park", "Mambilla Plateau"],
+    agricultureOverview:
+      "The cool, high-altitude Mambilla Plateau supports tea plantations rare elsewhere in Nigeria, alongside extensive cattle rearing and grain farming in the lowlands.",
+    mainCrops: ["Tea (Mambilla Plateau)", "Rice", "Maize", "Guinea corn", "Groundnut"],
+    investmentOverview:
+      "The proposed 3,050MW Mambilla Hydroelectric Power Project, one of Nigeria's largest planned infrastructure investments, is sited on the Mambilla Plateau.",
+    keySectors: ["Agriculture (incl. tea)", "Hydropower potential", "Livestock", "Tourism & ecotourism"],
+    infrastructureOverview: "Served by Jalingo Airport; the long-planned Mambilla Hydroelectric Power Project remains a major state and federal infrastructure priority.",
+    notableInstitutions: ["Taraba State University", "Federal University Wukari"],
+    resources: [],
+  },
+  {
+    id: "NG-YO",
+    name: "Yobe",
+    capital: "Damaturu",
+    geopoliticalZone: "NORTH_EAST" as const,
+    dateCreated: "August 27, 1991",
+    population: 2321339,
+    landAreaKm2: 45502,
+    governorName: "Mai Mala Buni",
+    governorProfile:
+      "Mai Mala Buni (APC) has served as Governor of Yobe State since 29 May 2019, re-elected in 2023. He previously served as national Secretary to the APC and, controversially, as the party's Caretaker/Extraordinary Convention Planning Committee chairman from 2020 to 2021 while sitting as governor.",
+    history:
+      "Yobe State was created on 27 August 1991 from the former Borno State, under the military government of General Ibrahim Babangida. Its northern reaches border Niger and Chad along the shrinking shores of Lake Chad, and the state has, like neighbouring Borno, faced periodic insurgency-related disruption.",
+    contactAddress: "Yobe State Government House, Damaturu",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview: "A sparsely populated Sahelian state along the Lake Chad basin, with limited formal tourism infrastructure.",
+    touristAttractions: ["Lake Chad shoreline", "Bade dune landscapes"],
+    agricultureOverview: "Millet, cowpea, and groundnut farming dominate, supported by irrigation from the Komadugu Yobe River system.",
+    mainCrops: ["Millet", "Cowpea", "Groundnut", "Gum arabic"],
+    investmentOverview: "Priority areas include agro-processing and irrigation expansion along the Komadugu Yobe basin, alongside post-insurgency reconstruction.",
+    keySectors: ["Agriculture", "Livestock", "Reconstruction"],
+    infrastructureOverview: "Served by Damaturu Airport and federal highways linking Maiduguri, Potiskum, and Kano.",
+    notableInstitutions: ["Yobe State University"],
+    resources: [],
+  },
+
+  // ---------------- SOUTH EAST ----------------
+  {
+    id: "NG-AB",
+    name: "Abia",
+    capital: "Umuahia",
+    geopoliticalZone: "SOUTH_EAST" as const,
+    dateCreated: "August 27, 1991",
+    population: 2845380,
+    landAreaKm2: 6320,
+    governorName: "Alex Otti",
+    governorProfile:
+      "Dr. Alex Chioma Otti (Labour Party) has served as Governor of Abia State since 29 May 2023, the only Labour Party governor in Nigeria. A former Group Managing Director of Diamond Bank, his administration has campaigned on fiscal transparency and rebuilding Aba's commercial infrastructure.",
+    history:
+      "Abia State was created on 27 August 1991 from the former Imo State, under the military government of General Ibrahim Babangida. Nicknamed 'God's Own State,' its commercial hub of Aba is one of West Africa's largest informal manufacturing and trading centres, particularly for leather goods and garments.",
+    contactAddress: "Abia State Government House, Umuahia",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview: "Centred on Aba's famed markets and the National War Museum in Umuahia, a relic of the Nigerian Civil War.",
+    touristAttractions: ["National War Museum, Umuahia", "Ariaria International Market, Aba"],
+    agricultureOverview: "Cassava, palm oil, and yam farming support rural livelihoods alongside the state's dominant informal manufacturing sector.",
+    mainCrops: ["Cassava", "Oil palm", "Yam", "Rice"],
+    investmentOverview:
+      "Aba is renowned across West Africa for indigenous shoe, garment, and leather manufacturing; state investment priorities include formalizing and modernizing this informal industrial base.",
+    keySectors: ["Leather & garment manufacturing", "Agro-processing", "Trade & commerce"],
+    infrastructureOverview: "Served by road links through the Enugu-Port Harcourt corridor; Aba's industrial cluster remains the state's economic engine.",
+    notableInstitutions: ["Abia State University", "Michael Okpara University of Agriculture, Umudike"],
+    resources: [],
+  },
+  {
+    id: "NG-EB",
+    name: "Ebonyi",
+    capital: "Abakaliki",
+    geopoliticalZone: "SOUTH_EAST" as const,
+    dateCreated: "October 1, 1996",
+    population: 2176947,
+    landAreaKm2: 5935,
+    governorName: "Francis Nwifuru",
+    governorProfile:
+      "Barr. Francis Ogbonnia Nwifuru (APC) has served as Governor of Ebonyi State since 29 May 2023, succeeding Dave Umahi (who joined the Federal Executive Council as Minister of Works). A former Speaker of the Ebonyi State House of Assembly, his administration has continued the state's focus on road infrastructure and rice production.",
+    history:
+      "Ebonyi State was created on 1 October 1996 from parts of the former Abia and Enugu States, under the military regime of General Sani Abacha. Nicknamed the 'Salt of the Nation,' it takes its name from the Aboine (Ebonyi) River. The state's capital, Abakaliki, has historically been one of Nigeria's leading rice-producing centres.",
+    contactAddress: "Ebonyi State Government House, Abakaliki",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview: "Known primarily for its agricultural landscape and salt lake heritage rather than large-scale tourist infrastructure.",
+    touristAttractions: ["Ebonyi salt lake, Uburu", "Ntezi caves"],
+    agricultureOverview:
+      "One of Nigeria's leading rice-producing states, supporting the Abakaliki rice milling cluster alongside cassava, yam, and palm oil production.",
+    mainCrops: ["Rice", "Cassava", "Yam", "Oil palm"],
+    investmentOverview:
+      "Rice milling and processing remain the state's dominant agro-industrial activity, alongside solid minerals including lead-zinc deposits identified in several LGAs.",
+    keySectors: ["Rice production & milling", "Agro-processing", "Solid minerals"],
+    infrastructureOverview: "Served by an emerging state airport project and federal roads linking Enugu, Abia, and Cross River.",
+    notableInstitutions: ["Ebonyi State University", "Alex Ekwueme Federal University, Ndufu-Alike"],
+    resources: [
+      {
+        name: "Lead-zinc",
+        type: "MINERAL" as const,
+        description: "Deposits identified in several LGAs, part of the state's broader solid minerals potential.",
+        economicImportance: "A stated priority for future mining investment.",
+        industrialUses: "Batteries, alloys, construction materials.",
+        locationWithinState: "Various LGAs.",
+      },
+    ],
+  },
+  {
+    id: "NG-IM",
+    name: "Imo",
+    capital: "Owerri",
+    geopoliticalZone: "SOUTH_EAST" as const,
+    dateCreated: "February 3, 1976",
+    population: 3934899,
+    landAreaKm2: 5530,
+    governorName: "Hope Uzodimma",
+    governorProfile:
+      "Sen. Hope Odidika Uzodimma (APC) has served as Governor of Imo State since January 2020, re-elected in 2023. A businessman and former Senator for Imo West, he currently chairs the Progressive Governors' Forum and has pursued a large-scale road and urban renewal program across Owerri.",
+    history:
+      "Imo State was created on 3 February 1976 from the former East Central State. Its capital, Owerri, is nicknamed the 'Eastern Heartland,' and the state's Oguta Lake and Rojenny Tourist Complex reflect a long-standing state push to diversify beyond its oil and gas base into hospitality.",
+    contactAddress: "Imo State Government House, Owerri",
+    contactPhone: null,
+    contactEmail: null,
+    tourismOverview: "Anchored by Oguta Lake, one of Nigeria's most scenic natural lakes, and various government-developed tourist complexes around Owerri.",
+    touristAttractions: ["Oguta Lake", "Rojenny Tourist Complex", "Nekede Zoo"],
+    agricultureOverview: "Cassava, oil palm, and cocoyam farming remain significant despite the state's dense urbanization and oil economy.",
+    mainCrops: ["Cassava", "Oil palm", "Cocoyam", "Rice"],
+    investmentOverview:
+      "A moderate oil- and gas-producing state, with growing investment in road infrastructure and urban renewal across Owerri under a large capital-projects push.",
+    keySectors: ["Oil & gas", "Trade & commerce", "Agro-processing", "Tourism"],
+    infrastructureOverview: "Served by Sam Mbakwe International Cargo Airport, Owerri, and an extensive urban road-dualization program.",
+    notableInstitutions: ["Federal University of Technology, Owerri", "Imo State University"],
+    resources: [
+      {
+        name: "Crude oil and natural gas",
+        type: "MINERAL" as const,
+        description: "Moderate reserves located in the state's southern LGAs.",
+        economicImportance: "Contributes to state derivation revenue alongside its dominant trade and services economy.",
+        industrialUses: "Refining, export.",
+        locationWithinState: "Southern LGAs.",
+      },
+    ],
+  },
 ];
 
 async function main() {
