@@ -29,7 +29,6 @@ export default function RootLayout({
       <body className={`${jakarta.variable} ${inter.variable} antialiased`}>
         {children}
         <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID!} />
-        <GoogleAnalytics gaId="G-S0YBMQGYJW" />
       </body>
     </html>
   );
