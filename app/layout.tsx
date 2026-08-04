@@ -1,35 +1,55 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
-import "./globals.css";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-jakarta",
-  weight: ["600", "700"],
-});
+import type { Metadata }            from 'next'
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
+import Script                       from 'next/script'
+import './globals.css'
 
 const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  weight: ["400", "500"],
-});
+  subsets:  ['latin'],
+  variable: '--font-inter',
+  display:  'swap',
+})
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets:  ['latin'],
+  variable: '--font-jakarta',
+  display:  'swap',
+})
 
 export const metadata: Metadata = {
-  title: "GeoNaija — Explore Nigeria, State by State",
+  title: {
+    default:  'GeoNaija — Explore Nigeria, Understand Nigeria',
+    template: '%s | GeoNaija',
+  },
   description:
-    "The interactive platform for Nigerian states: governance, resources, tourism, agriculture, and investment data for all 36 states and the FCT.",
-};
+    'The most comprehensive interactive platform for Nigerian states, resources, governors, and investment opportunities.',
+  keywords: ['Nigeria', 'states', 'resources', 'minerals', 'investment', 'governors'],
+}
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: {
+  children: React.ReactNode
+}) {
   return (
-    <html lang="en">
-      <body className={`${jakarta.variable} ${inter.variable} antialiased`}>
+    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+      <head>
+        {/* Google Analytics */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-S0YBMQGYJW"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-S0YBMQGYJW');
+          `}
+        </Script>
+      </head>
+      <body className="antialiased">
         {children}
-        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID!} />
       </body>
     </html>
-  );
+  )
 }
