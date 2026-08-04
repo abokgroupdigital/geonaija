@@ -10,6 +10,7 @@ import {
   Building2,
   Compass,
   Gamepad2,
+  Puzzle,
   LucideIcon,
 } from "lucide-react";
 
@@ -26,6 +27,12 @@ const features: Feature[] = [
     title: "Interactive Map",
     description: "Tap into any state and see its borders, terrain, and neighbors come alive.",
     href: "/",
+  },
+  {
+    Icon: Puzzle,
+    title: "Map Puzzle",
+    description: "Piece together the map of Nigeria, state by state — no timer, just get all 37 right.",
+    href: "/puzzle",
   },
   {
     Icon: Landmark,

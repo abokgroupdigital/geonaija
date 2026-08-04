@@ -1,0 +1,29 @@
+[1mdiff --git a/lib/prisma.ts b/lib/prisma.ts[m
+[1mindex 1ae6aad..f904214 100644[m
+[1m--- a/lib/prisma.ts[m
+[1m+++ b/lib/prisma.ts[m
+[36m@@ -1,11 +1,19 @@[m
+ import { PrismaClient } from "../generated/prisma/client";[m
+ import { PrismaPg } from "@prisma/adapter-pg";[m
+ [m
+[31m-const globalForPrisma = global as unknown as { prisma: PrismaClient };[m
+[32m+[m[32m// Prevents exhausting DB connections in dev due to Next.js hot-reloading[m
+[32m+[m[32m// creating a new PrismaClient on every file change.[m
+[32m+[m[32mconst globalForPrisma = globalThis as unknown as {[m
+[32m+[m[32m  prisma: PrismaClient | undefined;[m
+[32m+[m[32m};[m
+ [m
+ const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });[m
+[31m-const prisma = globalForPrisma.prisma || new PrismaClient({ adapter });[m
+ [m
+[31m-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;[m
+[32m+[m[32mexport const prisma =[m
+[32m+[m[32m  globalForPrisma.prisma ?? new PrismaClient({ adapter });[m
+ [m
+[31m-export default prisma;[m
+\ No newline at end of file[m
+[32m+[m[32mif (process.env.NODE_ENV !== "production") {[m
+[32m+[m[32m  globalForPrisma.prisma = prisma;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mexport default prisma;[m

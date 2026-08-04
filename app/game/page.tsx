@@ -1,6 +1,4 @@
-function GameClient() {
-  return <div>Game</div>;
-}
+import GameClient from "./GameClient";
 
 export default function GamePage() {
   return <GameClient />;

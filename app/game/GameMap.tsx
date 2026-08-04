@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
-import type { Path } from "leaflet";
+import type { Path, PathOptions } from "leaflet";
 import "leaflet/dist/leaflet.css";
 
 type GameMapProps = {
@@ -10,37 +10,37 @@ type GameMapProps = {
   onGuess: (name: string, correct: boolean) => void;
 };
 
-type StateFeature = {
-  properties?: {
-    shapeName?: string;
-  };
-};
-
-type StatesGeoJSON = {
-  type: "FeatureCollection";
-  features: StateFeature[];
-};
-
-type StateLayer = Path;
+type StateFeature = GeoJSON.Feature<GeoJSON.Geometry, { shapeName?: string }>;
+type StatesData = GeoJSON.FeatureCollection<GeoJSON.Geometry, { shapeName?: string }>;
 
 export default function GameMap({ target, onGuess }: GameMapProps) {
-  const [statesData, setStatesData] = useState<StatesGeoJSON | null>(null);
+  const [statesData, setStatesData] = useState<StatesData | null>(null);
 
   useEffect(() => {
     fetch("/data/nigeria-states.geojson")
       .then((res) => res.json())
-      .then(setStatesData)
+      .then((data: StatesData) => setStatesData(data))
       .catch((err) => console.error("Failed to load state boundaries:", err));
   }, []);
 
   const onEachFeature = useCallback(
-    (feature: StateFeature, layer: StateLayer) => {
-      const name = feature.properties?.shapeName ?? "";
-      layer.setStyle({ fillColor: "#0A5C36", fillOpacity: 0.55, color: "#ffffff", weight: 1 });
+    (feature: StateFeature, layer: Path) => {
+      const name = typeof feature.properties?.shapeName === "string" ? feature.properties.shapeName : "";
+      const baseStyle: PathOptions = {
+        fillColor: "#0A5C36",
+        fillOpacity: 0.55,
+        color: "#ffffff",
+        weight: 1,
+      };
+
+      layer.setStyle(baseStyle);
       layer.on({
         click: () => {
           const correct = name === target;
-          layer.setStyle({ fillColor: correct ? "#22C55E" : "#DC2626", fillOpacity: 0.9 });
+          layer.setStyle({
+            fillColor: correct ? "#22C55E" : "#DC2626",
+            fillOpacity: 0.9,
+          });
           onGuess(name, correct);
         },
       });
