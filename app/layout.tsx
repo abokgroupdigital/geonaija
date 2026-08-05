@@ -1,6 +1,7 @@
 import type { Metadata }            from 'next'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import Script                       from 'next/script'
+import { Analytics }                from '@vercel/analytics/next'
 import './globals.css'
 
 const inter = Inter({
@@ -43,7 +44,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
       <head>
-        {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-S0YBMQGYJW"
           strategy="afterInteractive"
@@ -58,6 +58,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body className="antialiased">
+        <Analytics />
         {children}
       </body>
     </html>
