@@ -8,9 +8,7 @@ import {
   Mountain,
   Users,
   Building2,
-  Compass,
   Gamepad2,
-  Puzzle,
   LucideIcon,
 } from "lucide-react";
 
@@ -28,12 +26,7 @@ const features: Feature[] = [
     description: "Tap into any state and see its borders, terrain, and neighbors come alive.",
     href: "/",
   },
-  {
-    Icon: Puzzle,
-    title: "Map Puzzle",
-    description: "Piece together the map of Nigeria, state by state — no timer, just get all 37 right.",
-    href: "/puzzle",
-  },
+ 
   {
     Icon: Landmark,
     title: "State Capitals",
@@ -58,18 +51,13 @@ const features: Feature[] = [
     description: "Governors, local government structures, and how each state is run.",
     href: "/",
   },
-  {
-    Icon: Compass,
-    title: "Quiz",
-    description: "Test your knowledge of Nigeria's states, governors, and resources — built from real, verified data.",
-    href: "/quiz",
-  },
-  {
+ {
     Icon: Gamepad2,
-    title: "Find the State",
-    description: "Race the clock to click the right state on the map — all 37, no login needed.",
-    href: "/game",
+    title: "Games",
+    description: "Quiz, map puzzle, and a race-the-clock state finder — three ways to learn Nigeria's geography.",
+    href: "/games",
   },
+
 ];
 
 export default function ExploreSection() {
