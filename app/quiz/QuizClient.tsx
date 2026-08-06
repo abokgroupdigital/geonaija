@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { getQuizQuestions, type QuizQuestion } from "../actions";
-
+import SiteNav from "../components/geonaija/SiteNav";
+import SiteFooter from "../components/geonaija/SiteFooter";
 export default function QuizClient({ initialQuestions }: { initialQuestions: QuizQuestion[] }) {
   const [questions, setQuestions] = useState(initialQuestions);
   const [index, setIndex] = useState(0);
@@ -50,43 +51,46 @@ export default function QuizClient({ initialQuestions }: { initialQuestions: Qui
 
   return (
     <main className="min-h-screen bg-page">
-      <nav className="flex h-11 items-center justify-between bg-primary px-5 sm:px-8">
-        <Link href="/" className="font-display text-base font-bold text-white">
-          Geo<span className="text-gold">Naija</span>
-        </Link>
-        <div className="hidden gap-4 sm:flex">
-          <Link href="/" className="text-xs font-medium text-white/70 hover:text-white">Map</Link>
-          <Link href="/states" className="text-xs font-medium text-white/70 hover:text-white">States</Link>
-          <Link href="/resources" className="text-xs font-medium text-white/70 hover:text-white">Natural Resources</Link>
-          <Link href="/compare" className="text-xs font-medium text-white/70 hover:text-white">Compare</Link>
-          <Link href="/quiz" className="border-b-2 border-gold pb-0.5 text-xs font-medium text-white">Quiz</Link>
-          <Link href="/game" className="text-xs font-medium text-white/70 hover:text-white">Game</Link>
-        </div>
-      </nav>
+      <SiteNav active="/games" />
 
-      <div className="mx-auto max-w-xl p-5 sm:p-8">
+      <div className="mx-auto max-w-xl p-4 sm:p-8">
+        <div className="mb-4 flex items-center justify-between">
+          <h1 className="font-display text-lg font-bold text-ink">State Quiz</h1>
+          <Link href="/games" className="text-xs font-medium text-muted hover:text-primary">
+            ← Back to Games
+          </Link>
+        </div>
+
         {loading ? (
           <p className="p-8 text-center text-sm text-muted">Loading a fresh set…</p>
         ) : finished ? (
-          <div className="rounded-lg border border-border bg-white p-6 text-center">
-            <h1 className="font-display text-xl font-bold text-ink">Quiz complete!</h1>
+          <div className="rounded-xl border border-border bg-white p-6 text-center shadow-sm">
+            <h2 className="font-display text-xl font-bold text-ink">Quiz complete!</h2>
             <p className="mt-2 text-3xl font-bold text-primary">{score} / {questions.length}</p>
             <p className="mt-1 text-sm text-muted">
               {score === questions.length
                 ? "Perfect score!"
                 : "Every question here was pulled straight from our real, verified state data."}
             </p>
-            <button
-              onClick={handleRestart}
-              className="mt-4 rounded-lg bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-dark"
-            >
-              Play again
-            </button>
+            <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
+              <button
+                onClick={handleRestart}
+                className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark"
+              >
+                Play again
+              </button>
+              <Link
+                href="/games"
+                className="rounded-lg border border-primary px-5 py-2.5 text-sm font-semibold text-primary hover:bg-mint"
+              >
+                Back to Games
+              </Link>
+            </div>
           </div>
         ) : (
-          <div className="rounded-lg border border-border bg-white p-5">
+          <div className="rounded-xl border border-border bg-white p-5 shadow-sm">
             <div className="flex items-center justify-between">
-              <span className="rounded-full bg-mint px-2 py-0.5 text-[10px] font-medium text-primary">
+              <span className="rounded-full bg-mint px-2.5 py-1 text-[10px] font-medium text-primary">
                 {current.category}
               </span>
               <span className="text-xs text-muted">
@@ -94,13 +98,13 @@ export default function QuizClient({ initialQuestions }: { initialQuestions: Qui
               </span>
             </div>
 
-            <h2 className="mt-3 font-display text-lg font-semibold text-ink">{current.question}</h2>
+            <h2 className="mt-4 font-display text-lg font-semibold leading-snug text-ink">{current.question}</h2>
 
-            <div className="mt-4 flex flex-col gap-2">
+            <div className="mt-5 flex flex-col gap-2.5">
               {current.options.map((opt) => {
                 const isCorrect = opt === current.correctAnswer;
                 const isSelected = opt === selected;
-                let style = "border-border bg-white text-body hover:border-primary";
+                let style = "border-border bg-white text-body hover:border-primary hover:bg-mint/40";
                 if (selected) {
                   if (isCorrect) style = "border-primary bg-mint text-primary font-medium";
                   else if (isSelected) style = "border-red-300 bg-red-50 text-red-700";
@@ -110,7 +114,7 @@ export default function QuizClient({ initialQuestions }: { initialQuestions: Qui
                     key={opt}
                     onClick={() => handleAnswer(opt)}
                     disabled={!!selected}
-                    className={`rounded-md border px-4 py-2.5 text-left text-sm transition-colors ${style}`}
+                    className={`rounded-lg border px-4 py-3 text-left text-sm transition-colors ${style}`}
                   >
                     {opt}
                   </button>
@@ -118,27 +122,28 @@ export default function QuizClient({ initialQuestions }: { initialQuestions: Qui
               })}
             </div>
 
-            {selected && <div className="mt-4 rounded-md bg-page p-3 text-xs text-body">{current.explanation}</div>}
+            {selected && (
+              <div className="mt-4 rounded-lg bg-page p-3 text-xs leading-relaxed text-body">
+                <span className={`mr-1.5 font-semibold ${selected === current.correctAnswer ? "text-primary" : "text-red-600"}`}>
+                  {selected === current.correctAnswer ? "Correct!" : "Not quite —"}
+                </span>
+                {current.explanation}
+              </div>
+            )}
 
             {selected && (
               <button
                 onClick={handleNext}
                 className="mt-4 w-full rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-dark"
               >
-                {index + 1 >= questions.length ? "See results" : "Next question"}
+                {index + 1 >= questions.length ? "See results" : "Next Question"}
               </button>
             )}
           </div>
         )}
       </div>
 
-      <footer className="border-t border-border bg-white px-5 py-4 text-center sm:px-8">
-        <div className="flex justify-center gap-4 text-xs text-muted">
-          <Link href="/about" className="hover:text-primary">About</Link>
-          <Link href="/support" className="hover:text-primary">Support</Link>
-          <Link href="/contact" className="hover:text-primary">Contact</Link>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

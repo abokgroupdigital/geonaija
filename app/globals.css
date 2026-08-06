@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-:root {
+@theme inline {
   --font-display: var(--font-jakarta);
   --font-sans: var(--font-inter);
 
