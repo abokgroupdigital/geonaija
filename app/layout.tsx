@@ -1,6 +1,7 @@
 import type { Metadata }            from 'next'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import Script                       from 'next/script'
+import { SpeedInsights }           from '@vercel/speed-insights/next'
 import './globals.css'
 
 const inter = Inter({
@@ -51,6 +52,7 @@ export default function RootLayout({
             gtag('config', 'G-S0YBMQGYJW');
           `}
         </Script>
+        <SpeedInsights />
       </head>
       <body>
         {children}
