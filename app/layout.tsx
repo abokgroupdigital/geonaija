@@ -52,10 +52,10 @@ export default function RootLayout({
             gtag('config', 'G-S0YBMQGYJW');
           `}
         </Script>
-        <SpeedInsights />
       </head>
       <body>
         {children}
+        <SpeedInsights />
       </body>
     </html>
   )
