@@ -24,10 +24,6 @@ export const metadata: Metadata = {
   description:
     'The most comprehensive interactive platform for Nigerian states, resources, governors, and investment opportunities.',
   keywords: ['Nigeria', 'states', 'resources', 'minerals', 'investment', 'governors'],
-  icons: {
-    icon:   '/favicon.svg',
-    apple:  '/favicon.svg',
-  },
   openGraph: {
     type:        'website',
     title:       'GeoNaija — Explore Nigeria, Understand Nigeria',
