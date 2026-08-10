@@ -84,4 +84,33 @@ model Resource {
   message   String   @db.Text
   createdAt DateTime @default(now())
 }
+enum CurriculumLevel {
+  JSS1
+  JSS2
+  JSS3
+  SS1
+  SS2
+  SS3
+}
+
+enum CurriculumTerm {
+  FIRST
+  SECOND
+  THIRD
+}
+
+model CurriculumTopic {
+  id      String          @id @default(cuid())
+  subject String
+  level   CurriculumLevel
+  term    CurriculumTerm
+  week    String
+  title   String
+  content String          @db.Text
+  source  String          @default("NERDC Scheme of Work, 2025")
+
+  createdAt DateTime @default(now())
+
+  @@unique([subject, level, term, week])
+}
 }
