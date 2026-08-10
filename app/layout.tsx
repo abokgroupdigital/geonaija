@@ -54,23 +54,18 @@ export default function RootLayout({
       <body>
         {children}
 
-        {/* Google Analytics */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-S0YBMQGYJW"
-          strategy="afterInteractive"
-        />
-
         <Script
           id="google-analytics"
           strategy="afterInteractive"
-        >
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){window.dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-S0YBMQGYJW');
-          `}
-        </Script>
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){window.dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', 'G-S0YBMQGYJW');
+            `,
+          }}
+        />
 
         {/* Vercel Web Analytics */}
         <Analytics />
