@@ -174,3 +174,48 @@ export async function submitContactMessage(data: {
   await contactMessageModel.create({ data });
   return { success: true };
 }
+
+export async function getCurriculumOverview() {
+  type CurriculumTopicModel = {
+    findMany: (args: { select: { subject: true; level: true } }) => Promise<Array<{ subject: string; level: string }>>;
+  };
+
+  const curriculumTopicModel = (
+    prisma as typeof prisma & { curriculumTopic?: CurriculumTopicModel }
+  ).curriculumTopic;
+
+  if (!curriculumTopicModel?.findMany) {
+    return [];
+  }
+
+  const topics = await curriculumTopicModel.findMany({ select: { subject: true, level: true } });
+  const map = new Map<string, { subject: string; level: string; count: number }>();
+  for (const t of topics) {
+    const key = `${t.level}::${t.subject}`;
+    if (!map.has(key)) map.set(key, { subject: t.subject, level: t.level, count: 0 });
+    map.get(key)!.count++;
+  }
+  return Array.from(map.values());
+}
+
+export async function getCurriculumTopics(level: string, subject: string) {
+  type CurriculumTopicModel = {
+    findMany: (args: { where: { level: string; subject: string } }) => Promise<Array<{ term: string; week: string }>>;
+  };
+
+  const curriculumTopicModel = (
+    prisma as typeof prisma & { curriculumTopic?: CurriculumTopicModel }
+  ).curriculumTopic;
+
+  if (!curriculumTopicModel?.findMany) {
+    return [];
+  }
+
+  const topics = await curriculumTopicModel.findMany({ where: { level: level as string, subject } });
+  const termOrder: Record<string, number> = { FIRST: 0, SECOND: 1, THIRD: 2 };
+  return topics.sort((a: { term: string; week: string }, b: { term: string; week: string }) => {
+    if (a.term !== b.term) return termOrder[a.term] - termOrder[b.term];
+    return parseInt(a.week) - parseInt(b.week);
+  });
+
+}
