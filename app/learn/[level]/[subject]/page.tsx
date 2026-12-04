@@ -1,4 +1,7 @@
+import { notFound } from "next/navigation";
 import { getCurriculumTopics } from "../../../actions";
+
+const LEVELS = ["JSS1", "JSS2", "JSS3", "SS1", "SS2", "SS3"];
 
 type CurriculumTopic = {
   id?: string | number;
@@ -46,7 +49,9 @@ export default async function SubjectPage({
   params: Promise<{ level: string; subject: string }>;
 }) {
   const { level, subject } = await params;
-  const decodedSubject = decodeURIComponent(subject);
+  if (!LEVELS.includes(level)) notFound(); // an unknown level used to reach the database and return a 500
+  let decodedSubject: string;
+  try { decodedSubject = decodeURIComponent(subject); } catch { notFound(); }
   const topics = await getCurriculumTopics(level, decodedSubject);
   return <TopicListClient level={level} subject={decodedSubject} topics={topics} />;
 }

@@ -9,6 +9,8 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    // Prisma CLI commands (migrate, etc.) need a session/direct connection. If DIRECT_URL is set it is
+    // used for the CLI; the running app always uses DATABASE_URL (e.g. Supabase's pooled URL).
+    url: process.env["DIRECT_URL"] || process.env["DATABASE_URL"],
   },
 });

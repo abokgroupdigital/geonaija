@@ -28,3 +28,161 @@ export const ResourceType = {
 } as const
 
 export type ResourceType = (typeof ResourceType)[keyof typeof ResourceType]
+
+
+export const ImageStatus = {
+  NONE: 'NONE',
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ImageStatus = (typeof ImageStatus)[keyof typeof ImageStatus]
+
+
+export const PlaceKind = {
+  ATTRACTION: 'ATTRACTION',
+  UNIVERSITY: 'UNIVERSITY',
+  FESTIVAL: 'FESTIVAL',
+  INDUSTRY: 'INDUSTRY'
+} as const
+
+export type PlaceKind = (typeof PlaceKind)[keyof typeof PlaceKind]
+
+
+export const CurriculumLevel = {
+  JSS1: 'JSS1',
+  JSS2: 'JSS2',
+  JSS3: 'JSS3',
+  SS1: 'SS1',
+  SS2: 'SS2',
+  SS3: 'SS3'
+} as const
+
+export type CurriculumLevel = (typeof CurriculumLevel)[keyof typeof CurriculumLevel]
+
+
+export const CurriculumTerm = {
+  FIRST: 'FIRST',
+  SECOND: 'SECOND',
+  THIRD: 'THIRD'
+} as const
+
+export type CurriculumTerm = (typeof CurriculumTerm)[keyof typeof CurriculumTerm]
+
+
+export const UserRole = {
+  STUDENT: 'STUDENT',
+  TEACHER: 'TEACHER',
+  RESEARCHER: 'RESEARCHER',
+  INSTITUTION: 'INSTITUTION',
+  ADMIN: 'ADMIN'
+} as const
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+
+
+export const AiRequestStatus = {
+  OK: 'OK',
+  FALLBACK_OK: 'FALLBACK_OK',
+  FAILED: 'FAILED',
+  UNCERTAIN: 'UNCERTAIN'
+} as const
+
+export type AiRequestStatus = (typeof AiRequestStatus)[keyof typeof AiRequestStatus]
+
+
+export const KnowledgeKind = {
+  USER_DOCUMENT: 'USER_DOCUMENT',
+  CURRICULUM: 'CURRICULUM',
+  ACADEMIC: 'ACADEMIC',
+  EXTERNAL: 'EXTERNAL'
+} as const
+
+export type KnowledgeKind = (typeof KnowledgeKind)[keyof typeof KnowledgeKind]
+
+
+export const ProjectStatus = {
+  DRAFT: 'DRAFT',
+  ANALYZED: 'ANALYZED',
+  OUTLINED: 'OUTLINED',
+  REVIEW: 'REVIEW',
+  EXPORTED: 'EXPORTED'
+} as const
+
+export type ProjectStatus = (typeof ProjectStatus)[keyof typeof ProjectStatus]
+
+
+export const SourceType = {
+  API: 'API',
+  JSON: 'JSON',
+  RSS: 'RSS',
+  HTML: 'HTML',
+  DOCUMENT: 'DOCUMENT',
+  DATASET: 'DATASET'
+} as const
+
+export type SourceType = (typeof SourceType)[keyof typeof SourceType]
+
+
+export const AuthorityLevel = {
+  OFFICIAL_GOVERNMENT: 'OFFICIAL_GOVERNMENT',
+  OFFICIAL_INSTITUTION: 'OFFICIAL_INSTITUTION',
+  INTERNATIONAL_DATASET: 'INTERNATIONAL_DATASET',
+  APPROVED_OTHER: 'APPROVED_OTHER'
+} as const
+
+export type AuthorityLevel = (typeof AuthorityLevel)[keyof typeof AuthorityLevel]
+
+
+export const UpdateCycleStatus = {
+  PENDING: 'PENDING',
+  RUNNING: 'RUNNING',
+  PAUSED: 'PAUSED',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type UpdateCycleStatus = (typeof UpdateCycleStatus)[keyof typeof UpdateCycleStatus]
+
+
+export const UpdateTrigger = {
+  SCHEDULED: 'SCHEDULED',
+  MANUAL: 'MANUAL'
+} as const
+
+export type UpdateTrigger = (typeof UpdateTrigger)[keyof typeof UpdateTrigger]
+
+
+export const ChangeStatus = {
+  PENDING_VERIFICATION: 'PENDING_VERIFICATION',
+  AUTO_APPROVED: 'AUTO_APPROVED',
+  NEEDS_HUMAN_REVIEW: 'NEEDS_HUMAN_REVIEW',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  APPLIED: 'APPLIED',
+  DRY_RUN: 'DRY_RUN',
+  ROLLED_BACK: 'ROLLED_BACK'
+} as const
+
+export type ChangeStatus = (typeof ChangeStatus)[keyof typeof ChangeStatus]
+
+
+export const Sensitivity = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH'
+} as const
+
+export type Sensitivity = (typeof Sensitivity)[keyof typeof Sensitivity]
+
+
+export const HomepageCategory = {
+  ATLAS: 'ATLAS',
+  RESOURCES: 'RESOURCES',
+  UNIVERSITIES: 'UNIVERSITIES',
+  TOURISM: 'TOURISM'
+} as const
+
+export type HomepageCategory = (typeof HomepageCategory)[keyof typeof HomepageCategory]

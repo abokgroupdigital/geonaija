@@ -44,6 +44,11 @@ export type ResourceMinAggregateOutputType = {
   economicImportance: string | null
   industrialUses: string | null
   locationWithinState: string | null
+  imageUrl: string | null
+  imageCredit: string | null
+  imageLicense: string | null
+  imageSourceUrl: string | null
+  imageAlt: string | null
 }
 
 export type ResourceMaxAggregateOutputType = {
@@ -56,6 +61,11 @@ export type ResourceMaxAggregateOutputType = {
   economicImportance: string | null
   industrialUses: string | null
   locationWithinState: string | null
+  imageUrl: string | null
+  imageCredit: string | null
+  imageLicense: string | null
+  imageSourceUrl: string | null
+  imageAlt: string | null
 }
 
 export type ResourceCountAggregateOutputType = {
@@ -68,6 +78,11 @@ export type ResourceCountAggregateOutputType = {
   economicImportance: number
   industrialUses: number
   locationWithinState: number
+  imageUrl: number
+  imageCredit: number
+  imageLicense: number
+  imageSourceUrl: number
+  imageAlt: number
   _all: number
 }
 
@@ -90,6 +105,11 @@ export type ResourceMinAggregateInputType = {
   economicImportance?: true
   industrialUses?: true
   locationWithinState?: true
+  imageUrl?: true
+  imageCredit?: true
+  imageLicense?: true
+  imageSourceUrl?: true
+  imageAlt?: true
 }
 
 export type ResourceMaxAggregateInputType = {
@@ -102,6 +122,11 @@ export type ResourceMaxAggregateInputType = {
   economicImportance?: true
   industrialUses?: true
   locationWithinState?: true
+  imageUrl?: true
+  imageCredit?: true
+  imageLicense?: true
+  imageSourceUrl?: true
+  imageAlt?: true
 }
 
 export type ResourceCountAggregateInputType = {
@@ -114,6 +139,11 @@ export type ResourceCountAggregateInputType = {
   economicImportance?: true
   industrialUses?: true
   locationWithinState?: true
+  imageUrl?: true
+  imageCredit?: true
+  imageLicense?: true
+  imageSourceUrl?: true
+  imageAlt?: true
   _all?: true
 }
 
@@ -213,6 +243,11 @@ export type ResourceGroupByOutputType = {
   economicImportance: string | null
   industrialUses: string | null
   locationWithinState: string | null
+  imageUrl: string | null
+  imageCredit: string | null
+  imageLicense: string | null
+  imageSourceUrl: string | null
+  imageAlt: string | null
   _count: ResourceCountAggregateOutputType | null
   _avg: ResourceAvgAggregateOutputType | null
   _sum: ResourceSumAggregateOutputType | null
@@ -248,6 +283,11 @@ export type ResourceWhereInput = {
   economicImportance?: Prisma.StringNullableFilter<"Resource"> | string | null
   industrialUses?: Prisma.StringNullableFilter<"Resource"> | string | null
   locationWithinState?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageUrl?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageCredit?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageLicense?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageSourceUrl?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageAlt?: Prisma.StringNullableFilter<"Resource"> | string | null
   state?: Prisma.XOR<Prisma.StateScalarRelationFilter, Prisma.StateWhereInput>
 }
 
@@ -261,6 +301,11 @@ export type ResourceOrderByWithRelationInput = {
   economicImportance?: Prisma.SortOrderInput | Prisma.SortOrder
   industrialUses?: Prisma.SortOrderInput | Prisma.SortOrder
   locationWithinState?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageCredit?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageLicense?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageSourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
   state?: Prisma.StateOrderByWithRelationInput
 }
 
@@ -277,6 +322,11 @@ export type ResourceWhereUniqueInput = Prisma.AtLeast<{
   economicImportance?: Prisma.StringNullableFilter<"Resource"> | string | null
   industrialUses?: Prisma.StringNullableFilter<"Resource"> | string | null
   locationWithinState?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageUrl?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageCredit?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageLicense?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageSourceUrl?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageAlt?: Prisma.StringNullableFilter<"Resource"> | string | null
   state?: Prisma.XOR<Prisma.StateScalarRelationFilter, Prisma.StateWhereInput>
 }, "id">
 
@@ -290,6 +340,11 @@ export type ResourceOrderByWithAggregationInput = {
   economicImportance?: Prisma.SortOrderInput | Prisma.SortOrder
   industrialUses?: Prisma.SortOrderInput | Prisma.SortOrder
   locationWithinState?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageCredit?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageLicense?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageSourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ResourceCountOrderByAggregateInput
   _avg?: Prisma.ResourceAvgOrderByAggregateInput
   _max?: Prisma.ResourceMaxOrderByAggregateInput
@@ -310,6 +365,11 @@ export type ResourceScalarWhereWithAggregatesInput = {
   economicImportance?: Prisma.StringNullableWithAggregatesFilter<"Resource"> | string | null
   industrialUses?: Prisma.StringNullableWithAggregatesFilter<"Resource"> | string | null
   locationWithinState?: Prisma.StringNullableWithAggregatesFilter<"Resource"> | string | null
+  imageUrl?: Prisma.StringNullableWithAggregatesFilter<"Resource"> | string | null
+  imageCredit?: Prisma.StringNullableWithAggregatesFilter<"Resource"> | string | null
+  imageLicense?: Prisma.StringNullableWithAggregatesFilter<"Resource"> | string | null
+  imageSourceUrl?: Prisma.StringNullableWithAggregatesFilter<"Resource"> | string | null
+  imageAlt?: Prisma.StringNullableWithAggregatesFilter<"Resource"> | string | null
 }
 
 export type ResourceCreateInput = {
@@ -320,6 +380,11 @@ export type ResourceCreateInput = {
   economicImportance?: string | null
   industrialUses?: string | null
   locationWithinState?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageAlt?: string | null
   state: Prisma.StateCreateNestedOneWithoutResourcesInput
 }
 
@@ -333,6 +398,11 @@ export type ResourceUncheckedCreateInput = {
   economicImportance?: string | null
   industrialUses?: string | null
   locationWithinState?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageAlt?: string | null
 }
 
 export type ResourceUpdateInput = {
@@ -343,6 +413,11 @@ export type ResourceUpdateInput = {
   economicImportance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industrialUses?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationWithinState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   state?: Prisma.StateUpdateOneRequiredWithoutResourcesNestedInput
 }
 
@@ -356,6 +431,11 @@ export type ResourceUncheckedUpdateInput = {
   economicImportance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industrialUses?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationWithinState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ResourceCreateManyInput = {
@@ -368,6 +448,11 @@ export type ResourceCreateManyInput = {
   economicImportance?: string | null
   industrialUses?: string | null
   locationWithinState?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageAlt?: string | null
 }
 
 export type ResourceUpdateManyMutationInput = {
@@ -378,6 +463,11 @@ export type ResourceUpdateManyMutationInput = {
   economicImportance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industrialUses?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationWithinState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ResourceUncheckedUpdateManyInput = {
@@ -390,6 +480,11 @@ export type ResourceUncheckedUpdateManyInput = {
   economicImportance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industrialUses?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationWithinState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ResourceListRelationFilter = {
@@ -412,6 +507,11 @@ export type ResourceCountOrderByAggregateInput = {
   economicImportance?: Prisma.SortOrder
   industrialUses?: Prisma.SortOrder
   locationWithinState?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  imageCredit?: Prisma.SortOrder
+  imageLicense?: Prisma.SortOrder
+  imageSourceUrl?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrder
 }
 
 export type ResourceAvgOrderByAggregateInput = {
@@ -428,6 +528,11 @@ export type ResourceMaxOrderByAggregateInput = {
   economicImportance?: Prisma.SortOrder
   industrialUses?: Prisma.SortOrder
   locationWithinState?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  imageCredit?: Prisma.SortOrder
+  imageLicense?: Prisma.SortOrder
+  imageSourceUrl?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrder
 }
 
 export type ResourceMinOrderByAggregateInput = {
@@ -440,6 +545,11 @@ export type ResourceMinOrderByAggregateInput = {
   economicImportance?: Prisma.SortOrder
   industrialUses?: Prisma.SortOrder
   locationWithinState?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  imageCredit?: Prisma.SortOrder
+  imageLicense?: Prisma.SortOrder
+  imageSourceUrl?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrder
 }
 
 export type ResourceSumOrderByAggregateInput = {
@@ -500,6 +610,11 @@ export type ResourceCreateWithoutStateInput = {
   economicImportance?: string | null
   industrialUses?: string | null
   locationWithinState?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageAlt?: string | null
 }
 
 export type ResourceUncheckedCreateWithoutStateInput = {
@@ -511,6 +626,11 @@ export type ResourceUncheckedCreateWithoutStateInput = {
   economicImportance?: string | null
   industrialUses?: string | null
   locationWithinState?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageAlt?: string | null
 }
 
 export type ResourceCreateOrConnectWithoutStateInput = {
@@ -552,6 +672,11 @@ export type ResourceScalarWhereInput = {
   economicImportance?: Prisma.StringNullableFilter<"Resource"> | string | null
   industrialUses?: Prisma.StringNullableFilter<"Resource"> | string | null
   locationWithinState?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageUrl?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageCredit?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageLicense?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageSourceUrl?: Prisma.StringNullableFilter<"Resource"> | string | null
+  imageAlt?: Prisma.StringNullableFilter<"Resource"> | string | null
 }
 
 export type ResourceCreateManyStateInput = {
@@ -563,6 +688,11 @@ export type ResourceCreateManyStateInput = {
   economicImportance?: string | null
   industrialUses?: string | null
   locationWithinState?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageAlt?: string | null
 }
 
 export type ResourceUpdateWithoutStateInput = {
@@ -573,6 +703,11 @@ export type ResourceUpdateWithoutStateInput = {
   economicImportance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industrialUses?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationWithinState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ResourceUncheckedUpdateWithoutStateInput = {
@@ -584,6 +719,11 @@ export type ResourceUncheckedUpdateWithoutStateInput = {
   economicImportance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industrialUses?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationWithinState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type ResourceUncheckedUpdateManyWithoutStateInput = {
@@ -595,6 +735,11 @@ export type ResourceUncheckedUpdateManyWithoutStateInput = {
   economicImportance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   industrialUses?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   locationWithinState?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -609,6 +754,11 @@ export type ResourceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   economicImportance?: boolean
   industrialUses?: boolean
   locationWithinState?: boolean
+  imageUrl?: boolean
+  imageCredit?: boolean
+  imageLicense?: boolean
+  imageSourceUrl?: boolean
+  imageAlt?: boolean
   state?: boolean | Prisma.StateDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["resource"]>
 
@@ -622,6 +772,11 @@ export type ResourceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   economicImportance?: boolean
   industrialUses?: boolean
   locationWithinState?: boolean
+  imageUrl?: boolean
+  imageCredit?: boolean
+  imageLicense?: boolean
+  imageSourceUrl?: boolean
+  imageAlt?: boolean
   state?: boolean | Prisma.StateDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["resource"]>
 
@@ -635,6 +790,11 @@ export type ResourceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   economicImportance?: boolean
   industrialUses?: boolean
   locationWithinState?: boolean
+  imageUrl?: boolean
+  imageCredit?: boolean
+  imageLicense?: boolean
+  imageSourceUrl?: boolean
+  imageAlt?: boolean
   state?: boolean | Prisma.StateDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["resource"]>
 
@@ -648,9 +808,14 @@ export type ResourceSelectScalar = {
   economicImportance?: boolean
   industrialUses?: boolean
   locationWithinState?: boolean
+  imageUrl?: boolean
+  imageCredit?: boolean
+  imageLicense?: boolean
+  imageSourceUrl?: boolean
+  imageAlt?: boolean
 }
 
-export type ResourceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "stateId" | "name" | "type" | "description" | "discoveryHistory" | "economicImportance" | "industrialUses" | "locationWithinState", ExtArgs["result"]["resource"]>
+export type ResourceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "stateId" | "name" | "type" | "description" | "discoveryHistory" | "economicImportance" | "industrialUses" | "locationWithinState" | "imageUrl" | "imageCredit" | "imageLicense" | "imageSourceUrl" | "imageAlt", ExtArgs["result"]["resource"]>
 export type ResourceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   state?: boolean | Prisma.StateDefaultArgs<ExtArgs>
 }
@@ -676,6 +841,11 @@ export type $ResourcePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     economicImportance: string | null
     industrialUses: string | null
     locationWithinState: string | null
+    imageUrl: string | null
+    imageCredit: string | null
+    imageLicense: string | null
+    imageSourceUrl: string | null
+    imageAlt: string | null
   }, ExtArgs["result"]["resource"]>
   composites: {}
 }
@@ -1109,6 +1279,11 @@ export interface ResourceFieldRefs {
   readonly economicImportance: Prisma.FieldRef<"Resource", 'String'>
   readonly industrialUses: Prisma.FieldRef<"Resource", 'String'>
   readonly locationWithinState: Prisma.FieldRef<"Resource", 'String'>
+  readonly imageUrl: Prisma.FieldRef<"Resource", 'String'>
+  readonly imageCredit: Prisma.FieldRef<"Resource", 'String'>
+  readonly imageLicense: Prisma.FieldRef<"Resource", 'String'>
+  readonly imageSourceUrl: Prisma.FieldRef<"Resource", 'String'>
+  readonly imageAlt: Prisma.FieldRef<"Resource", 'String'>
 }
     
 

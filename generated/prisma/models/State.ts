@@ -29,11 +29,15 @@ export type AggregateState = {
 export type StateAvgAggregateOutputType = {
   population: number | null
   landAreaKm2: number | null
+  lgaCount: number | null
+  senatorialDistricts: number | null
 }
 
 export type StateSumAggregateOutputType = {
   population: number | null
   landAreaKm2: number | null
+  lgaCount: number | null
+  senatorialDistricts: number | null
 }
 
 export type StateMinAggregateOutputType = {
@@ -45,7 +49,17 @@ export type StateMinAggregateOutputType = {
   population: number | null
   landAreaKm2: number | null
   governorName: string | null
+  governorTitle: string | null
+  deputyGovernorName: string | null
   governorProfile: string | null
+  governorParty: string | null
+  governorAssumedOffice: Date | null
+  governorPhotoUrl: string | null
+  governorPhotoCredit: string | null
+  governorPhotoLicense: string | null
+  governorPhotoSourceUrl: string | null
+  governorPhotoStatus: $Enums.ImageStatus | null
+  governorPhotoFor: string | null
   history: string | null
   contactAddress: string | null
   contactPhone: string | null
@@ -54,6 +68,16 @@ export type StateMinAggregateOutputType = {
   agricultureOverview: string | null
   investmentOverview: string | null
   infrastructureOverview: string | null
+  slogan: string | null
+  lgaCount: number | null
+  senatorialDistricts: number | null
+  officialWebsite: string | null
+  imageAlt: string | null
+  imageUrl: string | null
+  imageCredit: string | null
+  imageLicense: string | null
+  imageSourceUrl: string | null
+  imageStatus: $Enums.ImageStatus | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -67,7 +91,17 @@ export type StateMaxAggregateOutputType = {
   population: number | null
   landAreaKm2: number | null
   governorName: string | null
+  governorTitle: string | null
+  deputyGovernorName: string | null
   governorProfile: string | null
+  governorParty: string | null
+  governorAssumedOffice: Date | null
+  governorPhotoUrl: string | null
+  governorPhotoCredit: string | null
+  governorPhotoLicense: string | null
+  governorPhotoSourceUrl: string | null
+  governorPhotoStatus: $Enums.ImageStatus | null
+  governorPhotoFor: string | null
   history: string | null
   contactAddress: string | null
   contactPhone: string | null
@@ -76,6 +110,16 @@ export type StateMaxAggregateOutputType = {
   agricultureOverview: string | null
   investmentOverview: string | null
   infrastructureOverview: string | null
+  slogan: string | null
+  lgaCount: number | null
+  senatorialDistricts: number | null
+  officialWebsite: string | null
+  imageAlt: string | null
+  imageUrl: string | null
+  imageCredit: string | null
+  imageLicense: string | null
+  imageSourceUrl: string | null
+  imageStatus: $Enums.ImageStatus | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -89,7 +133,17 @@ export type StateCountAggregateOutputType = {
   population: number
   landAreaKm2: number
   governorName: number
+  governorTitle: number
+  deputyGovernorName: number
   governorProfile: number
+  governorParty: number
+  governorAssumedOffice: number
+  governorPhotoUrl: number
+  governorPhotoCredit: number
+  governorPhotoLicense: number
+  governorPhotoSourceUrl: number
+  governorPhotoStatus: number
+  governorPhotoFor: number
   history: number
   contactAddress: number
   contactPhone: number
@@ -102,6 +156,22 @@ export type StateCountAggregateOutputType = {
   keySectors: number
   infrastructureOverview: number
   notableInstitutions: number
+  slogan: number
+  lgaCount: number
+  senatorialDistricts: number
+  officialWebsite: number
+  industries: number
+  majorRoads: number
+  airports: number
+  railways: number
+  waterways: number
+  governmentOffices: number
+  imageAlt: number
+  imageUrl: number
+  imageCredit: number
+  imageLicense: number
+  imageSourceUrl: number
+  imageStatus: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -111,11 +181,15 @@ export type StateCountAggregateOutputType = {
 export type StateAvgAggregateInputType = {
   population?: true
   landAreaKm2?: true
+  lgaCount?: true
+  senatorialDistricts?: true
 }
 
 export type StateSumAggregateInputType = {
   population?: true
   landAreaKm2?: true
+  lgaCount?: true
+  senatorialDistricts?: true
 }
 
 export type StateMinAggregateInputType = {
@@ -127,7 +201,17 @@ export type StateMinAggregateInputType = {
   population?: true
   landAreaKm2?: true
   governorName?: true
+  governorTitle?: true
+  deputyGovernorName?: true
   governorProfile?: true
+  governorParty?: true
+  governorAssumedOffice?: true
+  governorPhotoUrl?: true
+  governorPhotoCredit?: true
+  governorPhotoLicense?: true
+  governorPhotoSourceUrl?: true
+  governorPhotoStatus?: true
+  governorPhotoFor?: true
   history?: true
   contactAddress?: true
   contactPhone?: true
@@ -136,6 +220,16 @@ export type StateMinAggregateInputType = {
   agricultureOverview?: true
   investmentOverview?: true
   infrastructureOverview?: true
+  slogan?: true
+  lgaCount?: true
+  senatorialDistricts?: true
+  officialWebsite?: true
+  imageAlt?: true
+  imageUrl?: true
+  imageCredit?: true
+  imageLicense?: true
+  imageSourceUrl?: true
+  imageStatus?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -149,7 +243,17 @@ export type StateMaxAggregateInputType = {
   population?: true
   landAreaKm2?: true
   governorName?: true
+  governorTitle?: true
+  deputyGovernorName?: true
   governorProfile?: true
+  governorParty?: true
+  governorAssumedOffice?: true
+  governorPhotoUrl?: true
+  governorPhotoCredit?: true
+  governorPhotoLicense?: true
+  governorPhotoSourceUrl?: true
+  governorPhotoStatus?: true
+  governorPhotoFor?: true
   history?: true
   contactAddress?: true
   contactPhone?: true
@@ -158,6 +262,16 @@ export type StateMaxAggregateInputType = {
   agricultureOverview?: true
   investmentOverview?: true
   infrastructureOverview?: true
+  slogan?: true
+  lgaCount?: true
+  senatorialDistricts?: true
+  officialWebsite?: true
+  imageAlt?: true
+  imageUrl?: true
+  imageCredit?: true
+  imageLicense?: true
+  imageSourceUrl?: true
+  imageStatus?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -171,7 +285,17 @@ export type StateCountAggregateInputType = {
   population?: true
   landAreaKm2?: true
   governorName?: true
+  governorTitle?: true
+  deputyGovernorName?: true
   governorProfile?: true
+  governorParty?: true
+  governorAssumedOffice?: true
+  governorPhotoUrl?: true
+  governorPhotoCredit?: true
+  governorPhotoLicense?: true
+  governorPhotoSourceUrl?: true
+  governorPhotoStatus?: true
+  governorPhotoFor?: true
   history?: true
   contactAddress?: true
   contactPhone?: true
@@ -184,6 +308,22 @@ export type StateCountAggregateInputType = {
   keySectors?: true
   infrastructureOverview?: true
   notableInstitutions?: true
+  slogan?: true
+  lgaCount?: true
+  senatorialDistricts?: true
+  officialWebsite?: true
+  industries?: true
+  majorRoads?: true
+  airports?: true
+  railways?: true
+  waterways?: true
+  governmentOffices?: true
+  imageAlt?: true
+  imageUrl?: true
+  imageCredit?: true
+  imageLicense?: true
+  imageSourceUrl?: true
+  imageStatus?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -284,7 +424,17 @@ export type StateGroupByOutputType = {
   population: number
   landAreaKm2: number
   governorName: string | null
+  governorTitle: string | null
+  deputyGovernorName: string | null
   governorProfile: string | null
+  governorParty: string | null
+  governorAssumedOffice: Date | null
+  governorPhotoUrl: string | null
+  governorPhotoCredit: string | null
+  governorPhotoLicense: string | null
+  governorPhotoSourceUrl: string | null
+  governorPhotoStatus: $Enums.ImageStatus
+  governorPhotoFor: string | null
   history: string | null
   contactAddress: string | null
   contactPhone: string | null
@@ -297,6 +447,22 @@ export type StateGroupByOutputType = {
   keySectors: string[]
   infrastructureOverview: string | null
   notableInstitutions: string[]
+  slogan: string | null
+  lgaCount: number | null
+  senatorialDistricts: number | null
+  officialWebsite: string | null
+  industries: string[]
+  majorRoads: string[]
+  airports: string[]
+  railways: string[]
+  waterways: string[]
+  governmentOffices: string[]
+  imageAlt: string | null
+  imageUrl: string | null
+  imageCredit: string | null
+  imageLicense: string | null
+  imageSourceUrl: string | null
+  imageStatus: $Enums.ImageStatus
   createdAt: Date
   updatedAt: Date
   _count: StateCountAggregateOutputType | null
@@ -333,7 +499,17 @@ export type StateWhereInput = {
   population?: Prisma.IntFilter<"State"> | number
   landAreaKm2?: Prisma.FloatFilter<"State"> | number
   governorName?: Prisma.StringNullableFilter<"State"> | string | null
+  governorTitle?: Prisma.StringNullableFilter<"State"> | string | null
+  deputyGovernorName?: Prisma.StringNullableFilter<"State"> | string | null
   governorProfile?: Prisma.StringNullableFilter<"State"> | string | null
+  governorParty?: Prisma.StringNullableFilter<"State"> | string | null
+  governorAssumedOffice?: Prisma.DateTimeNullableFilter<"State"> | Date | string | null
+  governorPhotoUrl?: Prisma.StringNullableFilter<"State"> | string | null
+  governorPhotoCredit?: Prisma.StringNullableFilter<"State"> | string | null
+  governorPhotoLicense?: Prisma.StringNullableFilter<"State"> | string | null
+  governorPhotoSourceUrl?: Prisma.StringNullableFilter<"State"> | string | null
+  governorPhotoStatus?: Prisma.EnumImageStatusFilter<"State"> | $Enums.ImageStatus
+  governorPhotoFor?: Prisma.StringNullableFilter<"State"> | string | null
   history?: Prisma.StringNullableFilter<"State"> | string | null
   contactAddress?: Prisma.StringNullableFilter<"State"> | string | null
   contactPhone?: Prisma.StringNullableFilter<"State"> | string | null
@@ -346,9 +522,26 @@ export type StateWhereInput = {
   keySectors?: Prisma.StringNullableListFilter<"State">
   infrastructureOverview?: Prisma.StringNullableFilter<"State"> | string | null
   notableInstitutions?: Prisma.StringNullableListFilter<"State">
+  slogan?: Prisma.StringNullableFilter<"State"> | string | null
+  lgaCount?: Prisma.IntNullableFilter<"State"> | number | null
+  senatorialDistricts?: Prisma.IntNullableFilter<"State"> | number | null
+  officialWebsite?: Prisma.StringNullableFilter<"State"> | string | null
+  industries?: Prisma.StringNullableListFilter<"State">
+  majorRoads?: Prisma.StringNullableListFilter<"State">
+  airports?: Prisma.StringNullableListFilter<"State">
+  railways?: Prisma.StringNullableListFilter<"State">
+  waterways?: Prisma.StringNullableListFilter<"State">
+  governmentOffices?: Prisma.StringNullableListFilter<"State">
+  imageAlt?: Prisma.StringNullableFilter<"State"> | string | null
+  imageUrl?: Prisma.StringNullableFilter<"State"> | string | null
+  imageCredit?: Prisma.StringNullableFilter<"State"> | string | null
+  imageLicense?: Prisma.StringNullableFilter<"State"> | string | null
+  imageSourceUrl?: Prisma.StringNullableFilter<"State"> | string | null
+  imageStatus?: Prisma.EnumImageStatusFilter<"State"> | $Enums.ImageStatus
   createdAt?: Prisma.DateTimeFilter<"State"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"State"> | Date | string
   resources?: Prisma.ResourceListRelationFilter
+  places?: Prisma.PlaceListRelationFilter
 }
 
 export type StateOrderByWithRelationInput = {
@@ -360,7 +553,17 @@ export type StateOrderByWithRelationInput = {
   population?: Prisma.SortOrder
   landAreaKm2?: Prisma.SortOrder
   governorName?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  deputyGovernorName?: Prisma.SortOrderInput | Prisma.SortOrder
   governorProfile?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorParty?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorAssumedOffice?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorPhotoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorPhotoCredit?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorPhotoLicense?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorPhotoSourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorPhotoStatus?: Prisma.SortOrder
+  governorPhotoFor?: Prisma.SortOrderInput | Prisma.SortOrder
   history?: Prisma.SortOrderInput | Prisma.SortOrder
   contactAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   contactPhone?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -373,9 +576,26 @@ export type StateOrderByWithRelationInput = {
   keySectors?: Prisma.SortOrder
   infrastructureOverview?: Prisma.SortOrderInput | Prisma.SortOrder
   notableInstitutions?: Prisma.SortOrder
+  slogan?: Prisma.SortOrderInput | Prisma.SortOrder
+  lgaCount?: Prisma.SortOrderInput | Prisma.SortOrder
+  senatorialDistricts?: Prisma.SortOrderInput | Prisma.SortOrder
+  officialWebsite?: Prisma.SortOrderInput | Prisma.SortOrder
+  industries?: Prisma.SortOrder
+  majorRoads?: Prisma.SortOrder
+  airports?: Prisma.SortOrder
+  railways?: Prisma.SortOrder
+  waterways?: Prisma.SortOrder
+  governmentOffices?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageCredit?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageLicense?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageSourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   resources?: Prisma.ResourceOrderByRelationAggregateInput
+  places?: Prisma.PlaceOrderByRelationAggregateInput
 }
 
 export type StateWhereUniqueInput = Prisma.AtLeast<{
@@ -390,7 +610,17 @@ export type StateWhereUniqueInput = Prisma.AtLeast<{
   population?: Prisma.IntFilter<"State"> | number
   landAreaKm2?: Prisma.FloatFilter<"State"> | number
   governorName?: Prisma.StringNullableFilter<"State"> | string | null
+  governorTitle?: Prisma.StringNullableFilter<"State"> | string | null
+  deputyGovernorName?: Prisma.StringNullableFilter<"State"> | string | null
   governorProfile?: Prisma.StringNullableFilter<"State"> | string | null
+  governorParty?: Prisma.StringNullableFilter<"State"> | string | null
+  governorAssumedOffice?: Prisma.DateTimeNullableFilter<"State"> | Date | string | null
+  governorPhotoUrl?: Prisma.StringNullableFilter<"State"> | string | null
+  governorPhotoCredit?: Prisma.StringNullableFilter<"State"> | string | null
+  governorPhotoLicense?: Prisma.StringNullableFilter<"State"> | string | null
+  governorPhotoSourceUrl?: Prisma.StringNullableFilter<"State"> | string | null
+  governorPhotoStatus?: Prisma.EnumImageStatusFilter<"State"> | $Enums.ImageStatus
+  governorPhotoFor?: Prisma.StringNullableFilter<"State"> | string | null
   history?: Prisma.StringNullableFilter<"State"> | string | null
   contactAddress?: Prisma.StringNullableFilter<"State"> | string | null
   contactPhone?: Prisma.StringNullableFilter<"State"> | string | null
@@ -403,9 +633,26 @@ export type StateWhereUniqueInput = Prisma.AtLeast<{
   keySectors?: Prisma.StringNullableListFilter<"State">
   infrastructureOverview?: Prisma.StringNullableFilter<"State"> | string | null
   notableInstitutions?: Prisma.StringNullableListFilter<"State">
+  slogan?: Prisma.StringNullableFilter<"State"> | string | null
+  lgaCount?: Prisma.IntNullableFilter<"State"> | number | null
+  senatorialDistricts?: Prisma.IntNullableFilter<"State"> | number | null
+  officialWebsite?: Prisma.StringNullableFilter<"State"> | string | null
+  industries?: Prisma.StringNullableListFilter<"State">
+  majorRoads?: Prisma.StringNullableListFilter<"State">
+  airports?: Prisma.StringNullableListFilter<"State">
+  railways?: Prisma.StringNullableListFilter<"State">
+  waterways?: Prisma.StringNullableListFilter<"State">
+  governmentOffices?: Prisma.StringNullableListFilter<"State">
+  imageAlt?: Prisma.StringNullableFilter<"State"> | string | null
+  imageUrl?: Prisma.StringNullableFilter<"State"> | string | null
+  imageCredit?: Prisma.StringNullableFilter<"State"> | string | null
+  imageLicense?: Prisma.StringNullableFilter<"State"> | string | null
+  imageSourceUrl?: Prisma.StringNullableFilter<"State"> | string | null
+  imageStatus?: Prisma.EnumImageStatusFilter<"State"> | $Enums.ImageStatus
   createdAt?: Prisma.DateTimeFilter<"State"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"State"> | Date | string
   resources?: Prisma.ResourceListRelationFilter
+  places?: Prisma.PlaceListRelationFilter
 }, "id" | "name">
 
 export type StateOrderByWithAggregationInput = {
@@ -417,7 +664,17 @@ export type StateOrderByWithAggregationInput = {
   population?: Prisma.SortOrder
   landAreaKm2?: Prisma.SortOrder
   governorName?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorTitle?: Prisma.SortOrderInput | Prisma.SortOrder
+  deputyGovernorName?: Prisma.SortOrderInput | Prisma.SortOrder
   governorProfile?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorParty?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorAssumedOffice?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorPhotoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorPhotoCredit?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorPhotoLicense?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorPhotoSourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  governorPhotoStatus?: Prisma.SortOrder
+  governorPhotoFor?: Prisma.SortOrderInput | Prisma.SortOrder
   history?: Prisma.SortOrderInput | Prisma.SortOrder
   contactAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   contactPhone?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -430,6 +687,22 @@ export type StateOrderByWithAggregationInput = {
   keySectors?: Prisma.SortOrder
   infrastructureOverview?: Prisma.SortOrderInput | Prisma.SortOrder
   notableInstitutions?: Prisma.SortOrder
+  slogan?: Prisma.SortOrderInput | Prisma.SortOrder
+  lgaCount?: Prisma.SortOrderInput | Prisma.SortOrder
+  senatorialDistricts?: Prisma.SortOrderInput | Prisma.SortOrder
+  officialWebsite?: Prisma.SortOrderInput | Prisma.SortOrder
+  industries?: Prisma.SortOrder
+  majorRoads?: Prisma.SortOrder
+  airports?: Prisma.SortOrder
+  railways?: Prisma.SortOrder
+  waterways?: Prisma.SortOrder
+  governmentOffices?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageCredit?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageLicense?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageSourceUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.StateCountOrderByAggregateInput
@@ -451,7 +724,17 @@ export type StateScalarWhereWithAggregatesInput = {
   population?: Prisma.IntWithAggregatesFilter<"State"> | number
   landAreaKm2?: Prisma.FloatWithAggregatesFilter<"State"> | number
   governorName?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  governorTitle?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  deputyGovernorName?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
   governorProfile?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  governorParty?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  governorAssumedOffice?: Prisma.DateTimeNullableWithAggregatesFilter<"State"> | Date | string | null
+  governorPhotoUrl?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  governorPhotoCredit?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  governorPhotoLicense?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  governorPhotoSourceUrl?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  governorPhotoStatus?: Prisma.EnumImageStatusWithAggregatesFilter<"State"> | $Enums.ImageStatus
+  governorPhotoFor?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
   history?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
   contactAddress?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
   contactPhone?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
@@ -464,6 +747,22 @@ export type StateScalarWhereWithAggregatesInput = {
   keySectors?: Prisma.StringNullableListFilter<"State">
   infrastructureOverview?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
   notableInstitutions?: Prisma.StringNullableListFilter<"State">
+  slogan?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  lgaCount?: Prisma.IntNullableWithAggregatesFilter<"State"> | number | null
+  senatorialDistricts?: Prisma.IntNullableWithAggregatesFilter<"State"> | number | null
+  officialWebsite?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  industries?: Prisma.StringNullableListFilter<"State">
+  majorRoads?: Prisma.StringNullableListFilter<"State">
+  airports?: Prisma.StringNullableListFilter<"State">
+  railways?: Prisma.StringNullableListFilter<"State">
+  waterways?: Prisma.StringNullableListFilter<"State">
+  governmentOffices?: Prisma.StringNullableListFilter<"State">
+  imageAlt?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  imageUrl?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  imageCredit?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  imageLicense?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  imageSourceUrl?: Prisma.StringNullableWithAggregatesFilter<"State"> | string | null
+  imageStatus?: Prisma.EnumImageStatusWithAggregatesFilter<"State"> | $Enums.ImageStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"State"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"State"> | Date | string
 }
@@ -477,7 +776,17 @@ export type StateCreateInput = {
   population: number
   landAreaKm2: number
   governorName?: string | null
+  governorTitle?: string | null
+  deputyGovernorName?: string | null
   governorProfile?: string | null
+  governorParty?: string | null
+  governorAssumedOffice?: Date | string | null
+  governorPhotoUrl?: string | null
+  governorPhotoCredit?: string | null
+  governorPhotoLicense?: string | null
+  governorPhotoSourceUrl?: string | null
+  governorPhotoStatus?: $Enums.ImageStatus
+  governorPhotoFor?: string | null
   history?: string | null
   contactAddress?: string | null
   contactPhone?: string | null
@@ -490,9 +799,26 @@ export type StateCreateInput = {
   keySectors?: Prisma.StateCreatekeySectorsInput | string[]
   infrastructureOverview?: string | null
   notableInstitutions?: Prisma.StateCreatenotableInstitutionsInput | string[]
+  slogan?: string | null
+  lgaCount?: number | null
+  senatorialDistricts?: number | null
+  officialWebsite?: string | null
+  industries?: Prisma.StateCreateindustriesInput | string[]
+  majorRoads?: Prisma.StateCreatemajorRoadsInput | string[]
+  airports?: Prisma.StateCreateairportsInput | string[]
+  railways?: Prisma.StateCreaterailwaysInput | string[]
+  waterways?: Prisma.StateCreatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateCreategovernmentOfficesInput | string[]
+  imageAlt?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageStatus?: $Enums.ImageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   resources?: Prisma.ResourceCreateNestedManyWithoutStateInput
+  places?: Prisma.PlaceCreateNestedManyWithoutStateInput
 }
 
 export type StateUncheckedCreateInput = {
@@ -504,7 +830,17 @@ export type StateUncheckedCreateInput = {
   population: number
   landAreaKm2: number
   governorName?: string | null
+  governorTitle?: string | null
+  deputyGovernorName?: string | null
   governorProfile?: string | null
+  governorParty?: string | null
+  governorAssumedOffice?: Date | string | null
+  governorPhotoUrl?: string | null
+  governorPhotoCredit?: string | null
+  governorPhotoLicense?: string | null
+  governorPhotoSourceUrl?: string | null
+  governorPhotoStatus?: $Enums.ImageStatus
+  governorPhotoFor?: string | null
   history?: string | null
   contactAddress?: string | null
   contactPhone?: string | null
@@ -517,9 +853,26 @@ export type StateUncheckedCreateInput = {
   keySectors?: Prisma.StateCreatekeySectorsInput | string[]
   infrastructureOverview?: string | null
   notableInstitutions?: Prisma.StateCreatenotableInstitutionsInput | string[]
+  slogan?: string | null
+  lgaCount?: number | null
+  senatorialDistricts?: number | null
+  officialWebsite?: string | null
+  industries?: Prisma.StateCreateindustriesInput | string[]
+  majorRoads?: Prisma.StateCreatemajorRoadsInput | string[]
+  airports?: Prisma.StateCreateairportsInput | string[]
+  railways?: Prisma.StateCreaterailwaysInput | string[]
+  waterways?: Prisma.StateCreatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateCreategovernmentOfficesInput | string[]
+  imageAlt?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageStatus?: $Enums.ImageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   resources?: Prisma.ResourceUncheckedCreateNestedManyWithoutStateInput
+  places?: Prisma.PlaceUncheckedCreateNestedManyWithoutStateInput
 }
 
 export type StateUpdateInput = {
@@ -531,7 +884,17 @@ export type StateUpdateInput = {
   population?: Prisma.IntFieldUpdateOperationsInput | number
   landAreaKm2?: Prisma.FloatFieldUpdateOperationsInput | number
   governorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deputyGovernorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   governorProfile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorParty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorAssumedOffice?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  governorPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
+  governorPhotoFor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -544,9 +907,26 @@ export type StateUpdateInput = {
   keySectors?: Prisma.StateUpdatekeySectorsInput | string[]
   infrastructureOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notableInstitutions?: Prisma.StateUpdatenotableInstitutionsInput | string[]
+  slogan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lgaCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senatorialDistricts?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  officialWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industries?: Prisma.StateUpdateindustriesInput | string[]
+  majorRoads?: Prisma.StateUpdatemajorRoadsInput | string[]
+  airports?: Prisma.StateUpdateairportsInput | string[]
+  railways?: Prisma.StateUpdaterailwaysInput | string[]
+  waterways?: Prisma.StateUpdatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateUpdategovernmentOfficesInput | string[]
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resources?: Prisma.ResourceUpdateManyWithoutStateNestedInput
+  places?: Prisma.PlaceUpdateManyWithoutStateNestedInput
 }
 
 export type StateUncheckedUpdateInput = {
@@ -558,7 +938,17 @@ export type StateUncheckedUpdateInput = {
   population?: Prisma.IntFieldUpdateOperationsInput | number
   landAreaKm2?: Prisma.FloatFieldUpdateOperationsInput | number
   governorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deputyGovernorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   governorProfile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorParty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorAssumedOffice?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  governorPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
+  governorPhotoFor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -571,9 +961,26 @@ export type StateUncheckedUpdateInput = {
   keySectors?: Prisma.StateUpdatekeySectorsInput | string[]
   infrastructureOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notableInstitutions?: Prisma.StateUpdatenotableInstitutionsInput | string[]
+  slogan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lgaCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senatorialDistricts?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  officialWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industries?: Prisma.StateUpdateindustriesInput | string[]
+  majorRoads?: Prisma.StateUpdatemajorRoadsInput | string[]
+  airports?: Prisma.StateUpdateairportsInput | string[]
+  railways?: Prisma.StateUpdaterailwaysInput | string[]
+  waterways?: Prisma.StateUpdatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateUpdategovernmentOfficesInput | string[]
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resources?: Prisma.ResourceUncheckedUpdateManyWithoutStateNestedInput
+  places?: Prisma.PlaceUncheckedUpdateManyWithoutStateNestedInput
 }
 
 export type StateCreateManyInput = {
@@ -585,7 +992,17 @@ export type StateCreateManyInput = {
   population: number
   landAreaKm2: number
   governorName?: string | null
+  governorTitle?: string | null
+  deputyGovernorName?: string | null
   governorProfile?: string | null
+  governorParty?: string | null
+  governorAssumedOffice?: Date | string | null
+  governorPhotoUrl?: string | null
+  governorPhotoCredit?: string | null
+  governorPhotoLicense?: string | null
+  governorPhotoSourceUrl?: string | null
+  governorPhotoStatus?: $Enums.ImageStatus
+  governorPhotoFor?: string | null
   history?: string | null
   contactAddress?: string | null
   contactPhone?: string | null
@@ -598,6 +1015,22 @@ export type StateCreateManyInput = {
   keySectors?: Prisma.StateCreatekeySectorsInput | string[]
   infrastructureOverview?: string | null
   notableInstitutions?: Prisma.StateCreatenotableInstitutionsInput | string[]
+  slogan?: string | null
+  lgaCount?: number | null
+  senatorialDistricts?: number | null
+  officialWebsite?: string | null
+  industries?: Prisma.StateCreateindustriesInput | string[]
+  majorRoads?: Prisma.StateCreatemajorRoadsInput | string[]
+  airports?: Prisma.StateCreateairportsInput | string[]
+  railways?: Prisma.StateCreaterailwaysInput | string[]
+  waterways?: Prisma.StateCreatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateCreategovernmentOfficesInput | string[]
+  imageAlt?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageStatus?: $Enums.ImageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -611,7 +1044,17 @@ export type StateUpdateManyMutationInput = {
   population?: Prisma.IntFieldUpdateOperationsInput | number
   landAreaKm2?: Prisma.FloatFieldUpdateOperationsInput | number
   governorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deputyGovernorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   governorProfile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorParty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorAssumedOffice?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  governorPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
+  governorPhotoFor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -624,6 +1067,22 @@ export type StateUpdateManyMutationInput = {
   keySectors?: Prisma.StateUpdatekeySectorsInput | string[]
   infrastructureOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notableInstitutions?: Prisma.StateUpdatenotableInstitutionsInput | string[]
+  slogan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lgaCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senatorialDistricts?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  officialWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industries?: Prisma.StateUpdateindustriesInput | string[]
+  majorRoads?: Prisma.StateUpdatemajorRoadsInput | string[]
+  airports?: Prisma.StateUpdateairportsInput | string[]
+  railways?: Prisma.StateUpdaterailwaysInput | string[]
+  waterways?: Prisma.StateUpdatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateUpdategovernmentOfficesInput | string[]
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -637,7 +1096,17 @@ export type StateUncheckedUpdateManyInput = {
   population?: Prisma.IntFieldUpdateOperationsInput | number
   landAreaKm2?: Prisma.FloatFieldUpdateOperationsInput | number
   governorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deputyGovernorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   governorProfile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorParty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorAssumedOffice?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  governorPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
+  governorPhotoFor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -650,6 +1119,22 @@ export type StateUncheckedUpdateManyInput = {
   keySectors?: Prisma.StateUpdatekeySectorsInput | string[]
   infrastructureOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notableInstitutions?: Prisma.StateUpdatenotableInstitutionsInput | string[]
+  slogan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lgaCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senatorialDistricts?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  officialWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industries?: Prisma.StateUpdateindustriesInput | string[]
+  majorRoads?: Prisma.StateUpdatemajorRoadsInput | string[]
+  airports?: Prisma.StateUpdateairportsInput | string[]
+  railways?: Prisma.StateUpdaterailwaysInput | string[]
+  waterways?: Prisma.StateUpdatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateUpdategovernmentOfficesInput | string[]
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -671,7 +1156,17 @@ export type StateCountOrderByAggregateInput = {
   population?: Prisma.SortOrder
   landAreaKm2?: Prisma.SortOrder
   governorName?: Prisma.SortOrder
+  governorTitle?: Prisma.SortOrder
+  deputyGovernorName?: Prisma.SortOrder
   governorProfile?: Prisma.SortOrder
+  governorParty?: Prisma.SortOrder
+  governorAssumedOffice?: Prisma.SortOrder
+  governorPhotoUrl?: Prisma.SortOrder
+  governorPhotoCredit?: Prisma.SortOrder
+  governorPhotoLicense?: Prisma.SortOrder
+  governorPhotoSourceUrl?: Prisma.SortOrder
+  governorPhotoStatus?: Prisma.SortOrder
+  governorPhotoFor?: Prisma.SortOrder
   history?: Prisma.SortOrder
   contactAddress?: Prisma.SortOrder
   contactPhone?: Prisma.SortOrder
@@ -684,6 +1179,22 @@ export type StateCountOrderByAggregateInput = {
   keySectors?: Prisma.SortOrder
   infrastructureOverview?: Prisma.SortOrder
   notableInstitutions?: Prisma.SortOrder
+  slogan?: Prisma.SortOrder
+  lgaCount?: Prisma.SortOrder
+  senatorialDistricts?: Prisma.SortOrder
+  officialWebsite?: Prisma.SortOrder
+  industries?: Prisma.SortOrder
+  majorRoads?: Prisma.SortOrder
+  airports?: Prisma.SortOrder
+  railways?: Prisma.SortOrder
+  waterways?: Prisma.SortOrder
+  governmentOffices?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  imageCredit?: Prisma.SortOrder
+  imageLicense?: Prisma.SortOrder
+  imageSourceUrl?: Prisma.SortOrder
+  imageStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -691,6 +1202,8 @@ export type StateCountOrderByAggregateInput = {
 export type StateAvgOrderByAggregateInput = {
   population?: Prisma.SortOrder
   landAreaKm2?: Prisma.SortOrder
+  lgaCount?: Prisma.SortOrder
+  senatorialDistricts?: Prisma.SortOrder
 }
 
 export type StateMaxOrderByAggregateInput = {
@@ -702,7 +1215,17 @@ export type StateMaxOrderByAggregateInput = {
   population?: Prisma.SortOrder
   landAreaKm2?: Prisma.SortOrder
   governorName?: Prisma.SortOrder
+  governorTitle?: Prisma.SortOrder
+  deputyGovernorName?: Prisma.SortOrder
   governorProfile?: Prisma.SortOrder
+  governorParty?: Prisma.SortOrder
+  governorAssumedOffice?: Prisma.SortOrder
+  governorPhotoUrl?: Prisma.SortOrder
+  governorPhotoCredit?: Prisma.SortOrder
+  governorPhotoLicense?: Prisma.SortOrder
+  governorPhotoSourceUrl?: Prisma.SortOrder
+  governorPhotoStatus?: Prisma.SortOrder
+  governorPhotoFor?: Prisma.SortOrder
   history?: Prisma.SortOrder
   contactAddress?: Prisma.SortOrder
   contactPhone?: Prisma.SortOrder
@@ -711,6 +1234,16 @@ export type StateMaxOrderByAggregateInput = {
   agricultureOverview?: Prisma.SortOrder
   investmentOverview?: Prisma.SortOrder
   infrastructureOverview?: Prisma.SortOrder
+  slogan?: Prisma.SortOrder
+  lgaCount?: Prisma.SortOrder
+  senatorialDistricts?: Prisma.SortOrder
+  officialWebsite?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  imageCredit?: Prisma.SortOrder
+  imageLicense?: Prisma.SortOrder
+  imageSourceUrl?: Prisma.SortOrder
+  imageStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -724,7 +1257,17 @@ export type StateMinOrderByAggregateInput = {
   population?: Prisma.SortOrder
   landAreaKm2?: Prisma.SortOrder
   governorName?: Prisma.SortOrder
+  governorTitle?: Prisma.SortOrder
+  deputyGovernorName?: Prisma.SortOrder
   governorProfile?: Prisma.SortOrder
+  governorParty?: Prisma.SortOrder
+  governorAssumedOffice?: Prisma.SortOrder
+  governorPhotoUrl?: Prisma.SortOrder
+  governorPhotoCredit?: Prisma.SortOrder
+  governorPhotoLicense?: Prisma.SortOrder
+  governorPhotoSourceUrl?: Prisma.SortOrder
+  governorPhotoStatus?: Prisma.SortOrder
+  governorPhotoFor?: Prisma.SortOrder
   history?: Prisma.SortOrder
   contactAddress?: Prisma.SortOrder
   contactPhone?: Prisma.SortOrder
@@ -733,6 +1276,16 @@ export type StateMinOrderByAggregateInput = {
   agricultureOverview?: Prisma.SortOrder
   investmentOverview?: Prisma.SortOrder
   infrastructureOverview?: Prisma.SortOrder
+  slogan?: Prisma.SortOrder
+  lgaCount?: Prisma.SortOrder
+  senatorialDistricts?: Prisma.SortOrder
+  officialWebsite?: Prisma.SortOrder
+  imageAlt?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  imageCredit?: Prisma.SortOrder
+  imageLicense?: Prisma.SortOrder
+  imageSourceUrl?: Prisma.SortOrder
+  imageStatus?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -740,6 +1293,8 @@ export type StateMinOrderByAggregateInput = {
 export type StateSumOrderByAggregateInput = {
   population?: Prisma.SortOrder
   landAreaKm2?: Prisma.SortOrder
+  lgaCount?: Prisma.SortOrder
+  senatorialDistricts?: Prisma.SortOrder
 }
 
 export type StateScalarRelationFilter = {
@@ -760,6 +1315,30 @@ export type StateCreatekeySectorsInput = {
 }
 
 export type StateCreatenotableInstitutionsInput = {
+  set: string[]
+}
+
+export type StateCreateindustriesInput = {
+  set: string[]
+}
+
+export type StateCreatemajorRoadsInput = {
+  set: string[]
+}
+
+export type StateCreateairportsInput = {
+  set: string[]
+}
+
+export type StateCreaterailwaysInput = {
+  set: string[]
+}
+
+export type StateCreatewaterwaysInput = {
+  set: string[]
+}
+
+export type StateCreategovernmentOfficesInput = {
   set: string[]
 }
 
@@ -791,6 +1370,14 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type EnumImageStatusFieldUpdateOperationsInput = {
+  set?: $Enums.ImageStatus
+}
+
 export type StateUpdatetouristAttractionsInput = {
   set?: string[]
   push?: string | string[]
@@ -807,6 +1394,44 @@ export type StateUpdatekeySectorsInput = {
 }
 
 export type StateUpdatenotableInstitutionsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
+export type StateUpdateindustriesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type StateUpdatemajorRoadsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type StateUpdateairportsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type StateUpdaterailwaysInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type StateUpdatewaterwaysInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type StateUpdategovernmentOfficesInput = {
   set?: string[]
   push?: string | string[]
 }
@@ -829,6 +1454,20 @@ export type StateUpdateOneRequiredWithoutResourcesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.StateUpdateToOneWithWhereWithoutResourcesInput, Prisma.StateUpdateWithoutResourcesInput>, Prisma.StateUncheckedUpdateWithoutResourcesInput>
 }
 
+export type StateCreateNestedOneWithoutPlacesInput = {
+  create?: Prisma.XOR<Prisma.StateCreateWithoutPlacesInput, Prisma.StateUncheckedCreateWithoutPlacesInput>
+  connectOrCreate?: Prisma.StateCreateOrConnectWithoutPlacesInput
+  connect?: Prisma.StateWhereUniqueInput
+}
+
+export type StateUpdateOneRequiredWithoutPlacesNestedInput = {
+  create?: Prisma.XOR<Prisma.StateCreateWithoutPlacesInput, Prisma.StateUncheckedCreateWithoutPlacesInput>
+  connectOrCreate?: Prisma.StateCreateOrConnectWithoutPlacesInput
+  upsert?: Prisma.StateUpsertWithoutPlacesInput
+  connect?: Prisma.StateWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StateUpdateToOneWithWhereWithoutPlacesInput, Prisma.StateUpdateWithoutPlacesInput>, Prisma.StateUncheckedUpdateWithoutPlacesInput>
+}
+
 export type StateCreateWithoutResourcesInput = {
   id: string
   name: string
@@ -838,7 +1477,17 @@ export type StateCreateWithoutResourcesInput = {
   population: number
   landAreaKm2: number
   governorName?: string | null
+  governorTitle?: string | null
+  deputyGovernorName?: string | null
   governorProfile?: string | null
+  governorParty?: string | null
+  governorAssumedOffice?: Date | string | null
+  governorPhotoUrl?: string | null
+  governorPhotoCredit?: string | null
+  governorPhotoLicense?: string | null
+  governorPhotoSourceUrl?: string | null
+  governorPhotoStatus?: $Enums.ImageStatus
+  governorPhotoFor?: string | null
   history?: string | null
   contactAddress?: string | null
   contactPhone?: string | null
@@ -851,8 +1500,25 @@ export type StateCreateWithoutResourcesInput = {
   keySectors?: Prisma.StateCreatekeySectorsInput | string[]
   infrastructureOverview?: string | null
   notableInstitutions?: Prisma.StateCreatenotableInstitutionsInput | string[]
+  slogan?: string | null
+  lgaCount?: number | null
+  senatorialDistricts?: number | null
+  officialWebsite?: string | null
+  industries?: Prisma.StateCreateindustriesInput | string[]
+  majorRoads?: Prisma.StateCreatemajorRoadsInput | string[]
+  airports?: Prisma.StateCreateairportsInput | string[]
+  railways?: Prisma.StateCreaterailwaysInput | string[]
+  waterways?: Prisma.StateCreatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateCreategovernmentOfficesInput | string[]
+  imageAlt?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageStatus?: $Enums.ImageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  places?: Prisma.PlaceCreateNestedManyWithoutStateInput
 }
 
 export type StateUncheckedCreateWithoutResourcesInput = {
@@ -864,7 +1530,17 @@ export type StateUncheckedCreateWithoutResourcesInput = {
   population: number
   landAreaKm2: number
   governorName?: string | null
+  governorTitle?: string | null
+  deputyGovernorName?: string | null
   governorProfile?: string | null
+  governorParty?: string | null
+  governorAssumedOffice?: Date | string | null
+  governorPhotoUrl?: string | null
+  governorPhotoCredit?: string | null
+  governorPhotoLicense?: string | null
+  governorPhotoSourceUrl?: string | null
+  governorPhotoStatus?: $Enums.ImageStatus
+  governorPhotoFor?: string | null
   history?: string | null
   contactAddress?: string | null
   contactPhone?: string | null
@@ -877,8 +1553,25 @@ export type StateUncheckedCreateWithoutResourcesInput = {
   keySectors?: Prisma.StateCreatekeySectorsInput | string[]
   infrastructureOverview?: string | null
   notableInstitutions?: Prisma.StateCreatenotableInstitutionsInput | string[]
+  slogan?: string | null
+  lgaCount?: number | null
+  senatorialDistricts?: number | null
+  officialWebsite?: string | null
+  industries?: Prisma.StateCreateindustriesInput | string[]
+  majorRoads?: Prisma.StateCreatemajorRoadsInput | string[]
+  airports?: Prisma.StateCreateairportsInput | string[]
+  railways?: Prisma.StateCreaterailwaysInput | string[]
+  waterways?: Prisma.StateCreatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateCreategovernmentOfficesInput | string[]
+  imageAlt?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageStatus?: $Enums.ImageStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  places?: Prisma.PlaceUncheckedCreateNestedManyWithoutStateInput
 }
 
 export type StateCreateOrConnectWithoutResourcesInput = {
@@ -906,7 +1599,17 @@ export type StateUpdateWithoutResourcesInput = {
   population?: Prisma.IntFieldUpdateOperationsInput | number
   landAreaKm2?: Prisma.FloatFieldUpdateOperationsInput | number
   governorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deputyGovernorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   governorProfile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorParty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorAssumedOffice?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  governorPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
+  governorPhotoFor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -919,8 +1622,25 @@ export type StateUpdateWithoutResourcesInput = {
   keySectors?: Prisma.StateUpdatekeySectorsInput | string[]
   infrastructureOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notableInstitutions?: Prisma.StateUpdatenotableInstitutionsInput | string[]
+  slogan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lgaCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senatorialDistricts?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  officialWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industries?: Prisma.StateUpdateindustriesInput | string[]
+  majorRoads?: Prisma.StateUpdatemajorRoadsInput | string[]
+  airports?: Prisma.StateUpdateairportsInput | string[]
+  railways?: Prisma.StateUpdaterailwaysInput | string[]
+  waterways?: Prisma.StateUpdatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateUpdategovernmentOfficesInput | string[]
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  places?: Prisma.PlaceUpdateManyWithoutStateNestedInput
 }
 
 export type StateUncheckedUpdateWithoutResourcesInput = {
@@ -932,7 +1652,17 @@ export type StateUncheckedUpdateWithoutResourcesInput = {
   population?: Prisma.IntFieldUpdateOperationsInput | number
   landAreaKm2?: Prisma.FloatFieldUpdateOperationsInput | number
   governorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deputyGovernorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   governorProfile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorParty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorAssumedOffice?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  governorPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
+  governorPhotoFor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -945,8 +1675,253 @@ export type StateUncheckedUpdateWithoutResourcesInput = {
   keySectors?: Prisma.StateUpdatekeySectorsInput | string[]
   infrastructureOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notableInstitutions?: Prisma.StateUpdatenotableInstitutionsInput | string[]
+  slogan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lgaCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senatorialDistricts?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  officialWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industries?: Prisma.StateUpdateindustriesInput | string[]
+  majorRoads?: Prisma.StateUpdatemajorRoadsInput | string[]
+  airports?: Prisma.StateUpdateairportsInput | string[]
+  railways?: Prisma.StateUpdaterailwaysInput | string[]
+  waterways?: Prisma.StateUpdatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateUpdategovernmentOfficesInput | string[]
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  places?: Prisma.PlaceUncheckedUpdateManyWithoutStateNestedInput
+}
+
+export type StateCreateWithoutPlacesInput = {
+  id: string
+  name: string
+  capital: string
+  geopoliticalZone: $Enums.GeopoliticalZone
+  dateCreated: string
+  population: number
+  landAreaKm2: number
+  governorName?: string | null
+  governorTitle?: string | null
+  deputyGovernorName?: string | null
+  governorProfile?: string | null
+  governorParty?: string | null
+  governorAssumedOffice?: Date | string | null
+  governorPhotoUrl?: string | null
+  governorPhotoCredit?: string | null
+  governorPhotoLicense?: string | null
+  governorPhotoSourceUrl?: string | null
+  governorPhotoStatus?: $Enums.ImageStatus
+  governorPhotoFor?: string | null
+  history?: string | null
+  contactAddress?: string | null
+  contactPhone?: string | null
+  contactEmail?: string | null
+  tourismOverview?: string | null
+  touristAttractions?: Prisma.StateCreatetouristAttractionsInput | string[]
+  agricultureOverview?: string | null
+  mainCrops?: Prisma.StateCreatemainCropsInput | string[]
+  investmentOverview?: string | null
+  keySectors?: Prisma.StateCreatekeySectorsInput | string[]
+  infrastructureOverview?: string | null
+  notableInstitutions?: Prisma.StateCreatenotableInstitutionsInput | string[]
+  slogan?: string | null
+  lgaCount?: number | null
+  senatorialDistricts?: number | null
+  officialWebsite?: string | null
+  industries?: Prisma.StateCreateindustriesInput | string[]
+  majorRoads?: Prisma.StateCreatemajorRoadsInput | string[]
+  airports?: Prisma.StateCreateairportsInput | string[]
+  railways?: Prisma.StateCreaterailwaysInput | string[]
+  waterways?: Prisma.StateCreatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateCreategovernmentOfficesInput | string[]
+  imageAlt?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageStatus?: $Enums.ImageStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resources?: Prisma.ResourceCreateNestedManyWithoutStateInput
+}
+
+export type StateUncheckedCreateWithoutPlacesInput = {
+  id: string
+  name: string
+  capital: string
+  geopoliticalZone: $Enums.GeopoliticalZone
+  dateCreated: string
+  population: number
+  landAreaKm2: number
+  governorName?: string | null
+  governorTitle?: string | null
+  deputyGovernorName?: string | null
+  governorProfile?: string | null
+  governorParty?: string | null
+  governorAssumedOffice?: Date | string | null
+  governorPhotoUrl?: string | null
+  governorPhotoCredit?: string | null
+  governorPhotoLicense?: string | null
+  governorPhotoSourceUrl?: string | null
+  governorPhotoStatus?: $Enums.ImageStatus
+  governorPhotoFor?: string | null
+  history?: string | null
+  contactAddress?: string | null
+  contactPhone?: string | null
+  contactEmail?: string | null
+  tourismOverview?: string | null
+  touristAttractions?: Prisma.StateCreatetouristAttractionsInput | string[]
+  agricultureOverview?: string | null
+  mainCrops?: Prisma.StateCreatemainCropsInput | string[]
+  investmentOverview?: string | null
+  keySectors?: Prisma.StateCreatekeySectorsInput | string[]
+  infrastructureOverview?: string | null
+  notableInstitutions?: Prisma.StateCreatenotableInstitutionsInput | string[]
+  slogan?: string | null
+  lgaCount?: number | null
+  senatorialDistricts?: number | null
+  officialWebsite?: string | null
+  industries?: Prisma.StateCreateindustriesInput | string[]
+  majorRoads?: Prisma.StateCreatemajorRoadsInput | string[]
+  airports?: Prisma.StateCreateairportsInput | string[]
+  railways?: Prisma.StateCreaterailwaysInput | string[]
+  waterways?: Prisma.StateCreatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateCreategovernmentOfficesInput | string[]
+  imageAlt?: string | null
+  imageUrl?: string | null
+  imageCredit?: string | null
+  imageLicense?: string | null
+  imageSourceUrl?: string | null
+  imageStatus?: $Enums.ImageStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  resources?: Prisma.ResourceUncheckedCreateNestedManyWithoutStateInput
+}
+
+export type StateCreateOrConnectWithoutPlacesInput = {
+  where: Prisma.StateWhereUniqueInput
+  create: Prisma.XOR<Prisma.StateCreateWithoutPlacesInput, Prisma.StateUncheckedCreateWithoutPlacesInput>
+}
+
+export type StateUpsertWithoutPlacesInput = {
+  update: Prisma.XOR<Prisma.StateUpdateWithoutPlacesInput, Prisma.StateUncheckedUpdateWithoutPlacesInput>
+  create: Prisma.XOR<Prisma.StateCreateWithoutPlacesInput, Prisma.StateUncheckedCreateWithoutPlacesInput>
+  where?: Prisma.StateWhereInput
+}
+
+export type StateUpdateToOneWithWhereWithoutPlacesInput = {
+  where?: Prisma.StateWhereInput
+  data: Prisma.XOR<Prisma.StateUpdateWithoutPlacesInput, Prisma.StateUncheckedUpdateWithoutPlacesInput>
+}
+
+export type StateUpdateWithoutPlacesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  capital?: Prisma.StringFieldUpdateOperationsInput | string
+  geopoliticalZone?: Prisma.EnumGeopoliticalZoneFieldUpdateOperationsInput | $Enums.GeopoliticalZone
+  dateCreated?: Prisma.StringFieldUpdateOperationsInput | string
+  population?: Prisma.IntFieldUpdateOperationsInput | number
+  landAreaKm2?: Prisma.FloatFieldUpdateOperationsInput | number
+  governorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deputyGovernorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorProfile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorParty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorAssumedOffice?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  governorPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
+  governorPhotoFor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tourismOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  touristAttractions?: Prisma.StateUpdatetouristAttractionsInput | string[]
+  agricultureOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mainCrops?: Prisma.StateUpdatemainCropsInput | string[]
+  investmentOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keySectors?: Prisma.StateUpdatekeySectorsInput | string[]
+  infrastructureOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notableInstitutions?: Prisma.StateUpdatenotableInstitutionsInput | string[]
+  slogan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lgaCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senatorialDistricts?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  officialWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industries?: Prisma.StateUpdateindustriesInput | string[]
+  majorRoads?: Prisma.StateUpdatemajorRoadsInput | string[]
+  airports?: Prisma.StateUpdateairportsInput | string[]
+  railways?: Prisma.StateUpdaterailwaysInput | string[]
+  waterways?: Prisma.StateUpdatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateUpdategovernmentOfficesInput | string[]
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resources?: Prisma.ResourceUpdateManyWithoutStateNestedInput
+}
+
+export type StateUncheckedUpdateWithoutPlacesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  capital?: Prisma.StringFieldUpdateOperationsInput | string
+  geopoliticalZone?: Prisma.EnumGeopoliticalZoneFieldUpdateOperationsInput | $Enums.GeopoliticalZone
+  dateCreated?: Prisma.StringFieldUpdateOperationsInput | string
+  population?: Prisma.IntFieldUpdateOperationsInput | number
+  landAreaKm2?: Prisma.FloatFieldUpdateOperationsInput | number
+  governorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deputyGovernorName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorProfile?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorParty?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorAssumedOffice?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  governorPhotoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorPhotoStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
+  governorPhotoFor?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  history?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tourismOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  touristAttractions?: Prisma.StateUpdatetouristAttractionsInput | string[]
+  agricultureOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  mainCrops?: Prisma.StateUpdatemainCropsInput | string[]
+  investmentOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  keySectors?: Prisma.StateUpdatekeySectorsInput | string[]
+  infrastructureOverview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notableInstitutions?: Prisma.StateUpdatenotableInstitutionsInput | string[]
+  slogan?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lgaCount?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  senatorialDistricts?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  officialWebsite?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  industries?: Prisma.StateUpdateindustriesInput | string[]
+  majorRoads?: Prisma.StateUpdatemajorRoadsInput | string[]
+  airports?: Prisma.StateUpdateairportsInput | string[]
+  railways?: Prisma.StateUpdaterailwaysInput | string[]
+  waterways?: Prisma.StateUpdatewaterwaysInput | string[]
+  governmentOffices?: Prisma.StateUpdategovernmentOfficesInput | string[]
+  imageAlt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageCredit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageSourceUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageStatus?: Prisma.EnumImageStatusFieldUpdateOperationsInput | $Enums.ImageStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  resources?: Prisma.ResourceUncheckedUpdateManyWithoutStateNestedInput
 }
 
 
@@ -956,10 +1931,12 @@ export type StateUncheckedUpdateWithoutResourcesInput = {
 
 export type StateCountOutputType = {
   resources: number
+  places: number
 }
 
 export type StateCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   resources?: boolean | StateCountOutputTypeCountResourcesArgs
+  places?: boolean | StateCountOutputTypeCountPlacesArgs
 }
 
 /**
@@ -979,6 +1956,13 @@ export type StateCountOutputTypeCountResourcesArgs<ExtArgs extends runtime.Types
   where?: Prisma.ResourceWhereInput
 }
 
+/**
+ * StateCountOutputType without action
+ */
+export type StateCountOutputTypeCountPlacesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlaceWhereInput
+}
+
 
 export type StateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -989,7 +1973,17 @@ export type StateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   population?: boolean
   landAreaKm2?: boolean
   governorName?: boolean
+  governorTitle?: boolean
+  deputyGovernorName?: boolean
   governorProfile?: boolean
+  governorParty?: boolean
+  governorAssumedOffice?: boolean
+  governorPhotoUrl?: boolean
+  governorPhotoCredit?: boolean
+  governorPhotoLicense?: boolean
+  governorPhotoSourceUrl?: boolean
+  governorPhotoStatus?: boolean
+  governorPhotoFor?: boolean
   history?: boolean
   contactAddress?: boolean
   contactPhone?: boolean
@@ -1002,9 +1996,26 @@ export type StateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   keySectors?: boolean
   infrastructureOverview?: boolean
   notableInstitutions?: boolean
+  slogan?: boolean
+  lgaCount?: boolean
+  senatorialDistricts?: boolean
+  officialWebsite?: boolean
+  industries?: boolean
+  majorRoads?: boolean
+  airports?: boolean
+  railways?: boolean
+  waterways?: boolean
+  governmentOffices?: boolean
+  imageAlt?: boolean
+  imageUrl?: boolean
+  imageCredit?: boolean
+  imageLicense?: boolean
+  imageSourceUrl?: boolean
+  imageStatus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   resources?: boolean | Prisma.State$resourcesArgs<ExtArgs>
+  places?: boolean | Prisma.State$placesArgs<ExtArgs>
   _count?: boolean | Prisma.StateCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["state"]>
 
@@ -1017,7 +2028,17 @@ export type StateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   population?: boolean
   landAreaKm2?: boolean
   governorName?: boolean
+  governorTitle?: boolean
+  deputyGovernorName?: boolean
   governorProfile?: boolean
+  governorParty?: boolean
+  governorAssumedOffice?: boolean
+  governorPhotoUrl?: boolean
+  governorPhotoCredit?: boolean
+  governorPhotoLicense?: boolean
+  governorPhotoSourceUrl?: boolean
+  governorPhotoStatus?: boolean
+  governorPhotoFor?: boolean
   history?: boolean
   contactAddress?: boolean
   contactPhone?: boolean
@@ -1030,6 +2051,22 @@ export type StateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   keySectors?: boolean
   infrastructureOverview?: boolean
   notableInstitutions?: boolean
+  slogan?: boolean
+  lgaCount?: boolean
+  senatorialDistricts?: boolean
+  officialWebsite?: boolean
+  industries?: boolean
+  majorRoads?: boolean
+  airports?: boolean
+  railways?: boolean
+  waterways?: boolean
+  governmentOffices?: boolean
+  imageAlt?: boolean
+  imageUrl?: boolean
+  imageCredit?: boolean
+  imageLicense?: boolean
+  imageSourceUrl?: boolean
+  imageStatus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["state"]>
@@ -1043,7 +2080,17 @@ export type StateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   population?: boolean
   landAreaKm2?: boolean
   governorName?: boolean
+  governorTitle?: boolean
+  deputyGovernorName?: boolean
   governorProfile?: boolean
+  governorParty?: boolean
+  governorAssumedOffice?: boolean
+  governorPhotoUrl?: boolean
+  governorPhotoCredit?: boolean
+  governorPhotoLicense?: boolean
+  governorPhotoSourceUrl?: boolean
+  governorPhotoStatus?: boolean
+  governorPhotoFor?: boolean
   history?: boolean
   contactAddress?: boolean
   contactPhone?: boolean
@@ -1056,6 +2103,22 @@ export type StateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   keySectors?: boolean
   infrastructureOverview?: boolean
   notableInstitutions?: boolean
+  slogan?: boolean
+  lgaCount?: boolean
+  senatorialDistricts?: boolean
+  officialWebsite?: boolean
+  industries?: boolean
+  majorRoads?: boolean
+  airports?: boolean
+  railways?: boolean
+  waterways?: boolean
+  governmentOffices?: boolean
+  imageAlt?: boolean
+  imageUrl?: boolean
+  imageCredit?: boolean
+  imageLicense?: boolean
+  imageSourceUrl?: boolean
+  imageStatus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["state"]>
@@ -1069,7 +2132,17 @@ export type StateSelectScalar = {
   population?: boolean
   landAreaKm2?: boolean
   governorName?: boolean
+  governorTitle?: boolean
+  deputyGovernorName?: boolean
   governorProfile?: boolean
+  governorParty?: boolean
+  governorAssumedOffice?: boolean
+  governorPhotoUrl?: boolean
+  governorPhotoCredit?: boolean
+  governorPhotoLicense?: boolean
+  governorPhotoSourceUrl?: boolean
+  governorPhotoStatus?: boolean
+  governorPhotoFor?: boolean
   history?: boolean
   contactAddress?: boolean
   contactPhone?: boolean
@@ -1082,13 +2155,30 @@ export type StateSelectScalar = {
   keySectors?: boolean
   infrastructureOverview?: boolean
   notableInstitutions?: boolean
+  slogan?: boolean
+  lgaCount?: boolean
+  senatorialDistricts?: boolean
+  officialWebsite?: boolean
+  industries?: boolean
+  majorRoads?: boolean
+  airports?: boolean
+  railways?: boolean
+  waterways?: boolean
+  governmentOffices?: boolean
+  imageAlt?: boolean
+  imageUrl?: boolean
+  imageCredit?: boolean
+  imageLicense?: boolean
+  imageSourceUrl?: boolean
+  imageStatus?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type StateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "capital" | "geopoliticalZone" | "dateCreated" | "population" | "landAreaKm2" | "governorName" | "governorProfile" | "history" | "contactAddress" | "contactPhone" | "contactEmail" | "tourismOverview" | "touristAttractions" | "agricultureOverview" | "mainCrops" | "investmentOverview" | "keySectors" | "infrastructureOverview" | "notableInstitutions" | "createdAt" | "updatedAt", ExtArgs["result"]["state"]>
+export type StateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "capital" | "geopoliticalZone" | "dateCreated" | "population" | "landAreaKm2" | "governorName" | "governorTitle" | "deputyGovernorName" | "governorProfile" | "governorParty" | "governorAssumedOffice" | "governorPhotoUrl" | "governorPhotoCredit" | "governorPhotoLicense" | "governorPhotoSourceUrl" | "governorPhotoStatus" | "governorPhotoFor" | "history" | "contactAddress" | "contactPhone" | "contactEmail" | "tourismOverview" | "touristAttractions" | "agricultureOverview" | "mainCrops" | "investmentOverview" | "keySectors" | "infrastructureOverview" | "notableInstitutions" | "slogan" | "lgaCount" | "senatorialDistricts" | "officialWebsite" | "industries" | "majorRoads" | "airports" | "railways" | "waterways" | "governmentOffices" | "imageAlt" | "imageUrl" | "imageCredit" | "imageLicense" | "imageSourceUrl" | "imageStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["state"]>
 export type StateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   resources?: boolean | Prisma.State$resourcesArgs<ExtArgs>
+  places?: boolean | Prisma.State$placesArgs<ExtArgs>
   _count?: boolean | Prisma.StateCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StateIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1098,6 +2188,7 @@ export type $StatePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "State"
   objects: {
     resources: Prisma.$ResourcePayload<ExtArgs>[]
+    places: Prisma.$PlacePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1108,7 +2199,17 @@ export type $StatePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     population: number
     landAreaKm2: number
     governorName: string | null
+    governorTitle: string | null
+    deputyGovernorName: string | null
     governorProfile: string | null
+    governorParty: string | null
+    governorAssumedOffice: Date | null
+    governorPhotoUrl: string | null
+    governorPhotoCredit: string | null
+    governorPhotoLicense: string | null
+    governorPhotoSourceUrl: string | null
+    governorPhotoStatus: $Enums.ImageStatus
+    governorPhotoFor: string | null
     history: string | null
     contactAddress: string | null
     contactPhone: string | null
@@ -1121,6 +2222,22 @@ export type $StatePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     keySectors: string[]
     infrastructureOverview: string | null
     notableInstitutions: string[]
+    slogan: string | null
+    lgaCount: number | null
+    senatorialDistricts: number | null
+    officialWebsite: string | null
+    industries: string[]
+    majorRoads: string[]
+    airports: string[]
+    railways: string[]
+    waterways: string[]
+    governmentOffices: string[]
+    imageAlt: string | null
+    imageUrl: string | null
+    imageCredit: string | null
+    imageLicense: string | null
+    imageSourceUrl: string | null
+    imageStatus: $Enums.ImageStatus
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["state"]>
@@ -1518,6 +2635,7 @@ readonly fields: StateFieldRefs;
 export interface Prisma__StateClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   resources<T extends Prisma.State$resourcesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.State$resourcesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ResourcePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  places<T extends Prisma.State$placesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.State$placesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlacePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1555,7 +2673,17 @@ export interface StateFieldRefs {
   readonly population: Prisma.FieldRef<"State", 'Int'>
   readonly landAreaKm2: Prisma.FieldRef<"State", 'Float'>
   readonly governorName: Prisma.FieldRef<"State", 'String'>
+  readonly governorTitle: Prisma.FieldRef<"State", 'String'>
+  readonly deputyGovernorName: Prisma.FieldRef<"State", 'String'>
   readonly governorProfile: Prisma.FieldRef<"State", 'String'>
+  readonly governorParty: Prisma.FieldRef<"State", 'String'>
+  readonly governorAssumedOffice: Prisma.FieldRef<"State", 'DateTime'>
+  readonly governorPhotoUrl: Prisma.FieldRef<"State", 'String'>
+  readonly governorPhotoCredit: Prisma.FieldRef<"State", 'String'>
+  readonly governorPhotoLicense: Prisma.FieldRef<"State", 'String'>
+  readonly governorPhotoSourceUrl: Prisma.FieldRef<"State", 'String'>
+  readonly governorPhotoStatus: Prisma.FieldRef<"State", 'ImageStatus'>
+  readonly governorPhotoFor: Prisma.FieldRef<"State", 'String'>
   readonly history: Prisma.FieldRef<"State", 'String'>
   readonly contactAddress: Prisma.FieldRef<"State", 'String'>
   readonly contactPhone: Prisma.FieldRef<"State", 'String'>
@@ -1568,6 +2696,22 @@ export interface StateFieldRefs {
   readonly keySectors: Prisma.FieldRef<"State", 'String[]'>
   readonly infrastructureOverview: Prisma.FieldRef<"State", 'String'>
   readonly notableInstitutions: Prisma.FieldRef<"State", 'String[]'>
+  readonly slogan: Prisma.FieldRef<"State", 'String'>
+  readonly lgaCount: Prisma.FieldRef<"State", 'Int'>
+  readonly senatorialDistricts: Prisma.FieldRef<"State", 'Int'>
+  readonly officialWebsite: Prisma.FieldRef<"State", 'String'>
+  readonly industries: Prisma.FieldRef<"State", 'String[]'>
+  readonly majorRoads: Prisma.FieldRef<"State", 'String[]'>
+  readonly airports: Prisma.FieldRef<"State", 'String[]'>
+  readonly railways: Prisma.FieldRef<"State", 'String[]'>
+  readonly waterways: Prisma.FieldRef<"State", 'String[]'>
+  readonly governmentOffices: Prisma.FieldRef<"State", 'String[]'>
+  readonly imageAlt: Prisma.FieldRef<"State", 'String'>
+  readonly imageUrl: Prisma.FieldRef<"State", 'String'>
+  readonly imageCredit: Prisma.FieldRef<"State", 'String'>
+  readonly imageLicense: Prisma.FieldRef<"State", 'String'>
+  readonly imageSourceUrl: Prisma.FieldRef<"State", 'String'>
+  readonly imageStatus: Prisma.FieldRef<"State", 'ImageStatus'>
   readonly createdAt: Prisma.FieldRef<"State", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"State", 'DateTime'>
 }
@@ -1984,6 +3128,30 @@ export type State$resourcesArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.ResourceScalarFieldEnum | Prisma.ResourceScalarFieldEnum[]
+}
+
+/**
+ * State.places
+ */
+export type State$placesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Place
+   */
+  select?: Prisma.PlaceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Place
+   */
+  omit?: Prisma.PlaceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlaceInclude<ExtArgs> | null
+  where?: Prisma.PlaceWhereInput
+  orderBy?: Prisma.PlaceOrderByWithRelationInput | Prisma.PlaceOrderByWithRelationInput[]
+  cursor?: Prisma.PlaceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlaceScalarFieldEnum | Prisma.PlaceScalarFieldEnum[]
 }
 
 /**

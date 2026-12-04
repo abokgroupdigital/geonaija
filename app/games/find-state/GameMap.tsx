@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { MapContainer, TileLayer, GeoJSON as LeafletGeoJSON } from "react-leaflet";
+import { MapContainer, GeoJSON as LeafletGeoJSON } from "react-leaflet";
 import type { GeoJsonObject, Feature } from "geojson";
 import type { Path } from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -47,12 +47,9 @@ export default function GameMap({ target, onGuess }: GameMapProps) {
       center={[9.082, 8.6753]}
       zoom={6}
       scrollWheelZoom={false}
+      attributionControl={false}
       style={{ height: "100%", width: "100%", background: "#E8F4EE" }}
     >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
       {statesData && <LeafletGeoJSON key={target} data={statesData} onEachFeature={onEachFeature} />}
     </MapContainer>
   );

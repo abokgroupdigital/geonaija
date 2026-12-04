@@ -1,9 +1,16 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import { buildMetadata } from '@/lib/seo'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
-import Script from 'next/script'
+import { ClerkProvider } from '@clerk/nextjs'
+import { GoogleAnalytics } from '@next/third-parties/google'
+import ReferralTracker from '@/app/components/ReferralTracker'
+import ServiceWorkerRegister from '@/app/components/ServiceWorkerRegister'
+import InstallPrompt from '@/app/components/pwa/InstallPrompt'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
+import { getBranding } from '@/lib/branding'
+import { brandCss } from '@/lib/content'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -17,55 +24,34 @@ const jakarta = Plus_Jakarta_Sans({
   display: 'swap',
 })
 
-export const metadata: Metadata = {
-  title: {
-    default: 'GeoNaija — Explore Nigeria, Understand Nigeria',
-    template: '%s | GeoNaija',
-  },
-  description:
-    'The most comprehensive interactive platform for Nigerian states, resources, governors, and investment opportunities.',
-  keywords: [
-    'Nigeria',
-    'states',
-    'resources',
-    'minerals',
-    'investment',
-    'governors',
-  ],
-  openGraph: {
-    type: 'website',
-    title: 'GeoNaija — Explore Nigeria, Understand Nigeria',
-    description:
-      'The most comprehensive interactive platform for Nigerian states, resources, and investment data.',
-    siteName: 'GeoNaija',
-  },
+/** Title, description, icons, Open Graph, Twitter card and canonical live in lib/seo.ts; Admin → Branding can still rename the site. */
+export async function generateMetadata(): Promise<Metadata> {
+  return buildMetadata(await getBranding())
 }
 
-export default function RootLayout({
+export const viewport: Viewport = { themeColor: '#0A5C36' } // GeoNaija green (same value as BRAND.themeColor in lib/seo.ts)
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  return (
+  const branding = await getBranding()
+  const css = brandCss(branding?.primaryColor, branding?.secondaryColor)
+  const tree = (
     <html
       lang="en"
       className={`${inter.variable} ${jakarta.variable}`}
     >
+      <head>{css && <style dangerouslySetInnerHTML={{ __html: css }} />}</head>
       <body>
         {children}
 
-        <Script
-          id="google-analytics"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){window.dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-S0YBMQGYJW');
-            `,
-          }}
-        />
+        {/* Google Analytics (previously the inline snippet never loaded gtag.js) */}
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID || 'G-JPN2CCSQGB'} />
+        <ReferralTracker />
+        <ServiceWorkerRegister />
+        <InstallPrompt />
 
         {/* Vercel Web Analytics */}
         <Analytics />
@@ -75,4 +61,5 @@ export default function RootLayout({
       </body>
     </html>
   )
+  return process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? <ClerkProvider>{tree}</ClerkProvider> : tree
 }

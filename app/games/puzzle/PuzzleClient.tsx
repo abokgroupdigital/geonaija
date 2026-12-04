@@ -26,7 +26,7 @@ export default function PuzzleClient() {
   const [solved, setSolved] = useState<string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [mistakes, setMistakes] = useState(0);
-  const [flash, setFlash] = useState<"correct" | "wrong" | null>(null);
+  const [flash, setFlash] = useState<"correct" | "wrong" | "pick" | null>(null);
 
   const selectedRef = useRef<string | null>(null);
   const solvedRef = useRef<string[]>([]);
@@ -71,7 +71,12 @@ export default function PuzzleClient() {
   const handleMapClick = useCallback((name: string) => {
     const currentSelected = selectedRef.current;
     const currentSolved = solvedRef.current;
-    if (!currentSelected || currentSolved.includes(name)) return;
+    if (currentSolved.includes(name)) return;
+    if (!currentSelected) {
+      setFlash("pick");
+      setTimeout(() => setFlash(null), 1500);
+      return;
+    }
 
     if (name === currentSelected) {
       setSolved((s) => [...s, currentSelected]);
@@ -115,9 +120,9 @@ export default function PuzzleClient() {
 
         {flash && (
           <div className={`mt-2 rounded-lg p-2 text-center text-sm font-medium ${
-            flash === "correct" ? "bg-mint text-primary" : "bg-red-50 text-red-700"
+            flash === "correct" ? "bg-mint text-primary" : flash === "pick" ? "bg-amber-50 text-amber-800" : "bg-red-50 text-red-700"
           }`}>
-            {flash === "correct" ? "Correct!" : "Not that one — try again"}
+            {flash === "correct" ? "Correct!" : flash === "pick" ? "Pick a state name from the list first." : "Not that one — try again"}
           </div>
         )}
 

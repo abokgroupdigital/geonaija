@@ -47,13 +47,17 @@ const departments: Department[] = [
 
 export default function ContactForm() {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus("sending");
-    await submitContactMessage(form);
-    setStatus("sent");
+    try {
+      const res = await submitContactMessage(form);
+      setStatus(res.success ? "sent" : "error");
+    } catch {
+      setStatus("error");
+    }
   }
 
   return (
@@ -123,6 +127,9 @@ export default function ContactForm() {
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 className="rounded-md border border-border bg-white px-3 py-2 text-sm text-ink outline-none focus:border-primary"
               />
+              {status === "error" && (
+                <p role="alert" className="text-sm text-red-700">We could not send your message. Please check your details and try again.</p>
+              )}
               <button
                 type="submit"
                 disabled={status === "sending"}

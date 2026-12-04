@@ -1423,11 +1423,17 @@ const states = [
 ];
 
 async function main() {
+  const ready = await prisma.$queryRaw<{ r: string | null }[]>`SELECT to_regclass('public.places')::text AS r`;
+  if (!ready[0]?.r) {
+    console.error("\n✖ The database needs its latest update before it can be seeded. Run:  npm run db:migrate   then   npm run db:seed\n");
+    process.exit(1);
+  }
   for (const { resources, ...state } of states) {
     await prisma.state.upsert({
       where: { id: state.id },
       update: state,
       create: state,
+      select: { id: true }, // don't read back columns that may not exist yet on an un-migrated database
     });
 
     for (const resource of resources) {

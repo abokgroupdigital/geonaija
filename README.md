@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GeoNaija
 
-## Getting Started
+**Version 2.1.5**
 
-First, run the development server:
+Nigeria's atlas, learning platform and SI engine: 36 states + FCT, resources, games, NERDC curriculum, and (new) the GeoNaija SI (System Intelligence) Engine with a verified automatic data-update engine.
 
 ```bash
+npm install
+cp .env.example .env        # fill DATABASE_URL (the zip does not include your .env — copy your existing one) (+ AI keys / Clerk keys when ready)
+npm run db:setup            # applies migrations + loads the 37 states and curriculum
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+- `/si` — SI workspace · `/admin` — admin (needs Clerk + `ADMIN_EMAILS`; in production served on its own address via `ADMIN_HOST`, see CHANGES.md) · `/life` — local businesses
+- Games: `/games` (Find the State, Map Puzzle, State Quiz, GeoNaija Life) · `npm run e2e:games` plays them in a real browser
+- `npm test` · `npm run typecheck` · `npm run lint` · `npm run build`
+- Docs: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · change report: [`CHANGES.md`](CHANGES.md)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Photos: state banners, attractions, universities and governors**
+```powershell
+npm run db:migrate                              # one-time per update: adds the photo columns/table (works through Supabase's pooler)
+npm run images:fetch -- --state Kano            # try ONE state first
+npm run images:review -- list                   # open every preview link and check it
+npm run images:review -- approve --state Kano
+npm run images:fetch                            # then ALL 37 states (~10-20 minutes; safe to stop with Ctrl+C and re-run — it resumes)
+npm run images:review -- list
+npm run images:review -- approve --all          # only after you have checked the list!
+```
+`--kind governors|banner|attractions|universities` limits what is fetched. Photos are only *proposed* (never shown) until you approve them, and each shows its credit + licence.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**Governors need extra care.** The finder only proposes a portrait when the full name matches (at least two name parts), the text mentions "governor" or "Nigeria", the licence is free, and the file is a person-style photo, but it can still be wrong — **look at every governor preview and reject any you are not sure of** (`npm run images:review -- reject --state Kano`). A governor photo is tied to the name it was approved for: if the governor's name changes (including through the update engine) the old photo disappears automatically until a new one is approved.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Your own photos (best quality, no licence worries): put the file in `public/images/states/`, `public/images/places/` or `public/images/governors/` and run
+`npm run images:review -- set --state Kano --kind governor --url /images/governors/kano.jpg --credit "Your Name" --license "Own work"`
+(`--kind banner|attraction|university`; attraction/university also need `--name "Exact Name"`).
 
-## Learn More
+**Database trouble? Run `npm run db:doctor`** — a read-only check that never uses the Prisma CLI (so it can't hang), compares your live database with `prisma/schema.prisma` column by column, and says exactly what is missing. `npm run db:seed` loads the 37 states and curriculum (safe to re-run) without the Prisma CLI.
 
-To learn more about Next.js, take a look at the following resources:
+**Supabase and `prisma migrate` errors (`P1017`, `P1002 … advisory lock`)?** Your `DATABASE_URL` is using port **6543** (the transaction pooler). Change the port to **5432** (the session pooler, same host) — or keep 6543 and add a `DIRECT_URL` with the 5432 address. If your tables already exist, you don't need `migrate` at all: run `npm run db:doctor`, then `npm run db:seed`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Seeing `The table public.states does not exist`?** Your database has no tables yet: run `npm run db:setup` (make sure `DATABASE_URL` points at the database you mean to use). On startup the server now prints a clear message when the database is missing tables, empty, or unreachable.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16 note: see `AGENTS.md` — read `node_modules/next/dist/docs/` before changing framework conventions (this repo uses `proxy.ts`, not `middleware.ts`).

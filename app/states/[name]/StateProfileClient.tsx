@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { getStateDetailsByName } from "../../actions";
+import { GovernorAvatar, GovernorCredit, PlaceGrid, StateBanner } from "./PlaceCards";
 
 type StateData = NonNullable<Awaited<ReturnType<typeof getStateDetailsByName>>>;
 
@@ -12,6 +13,21 @@ function titleCase(s: string) {
 
 export default function StateProfileClient({ state }: { state: StateData }) {
   const [historyExpanded, setHistoryExpanded] = useState(false);
+  // Every name from the state record is always listed; a place row only adds its (approved) photo.
+  // A place an admin has unpublished (in /admin/places) is hidden from the list.
+  // Places an admin added in /admin (not in the state record's name lists) are listed after the recorded ones.
+  const withPhotos = (names: string[], kind: "ATTRACTION" | "UNIVERSITY") =>
+    [...names, ...state.places.filter((p) => p.kind === kind && p.isPublished && !names.includes(p.name)).map((p) => p.name)]
+      .map((name) => {
+        const row = state.places.find((p) => p.kind === kind && p.name === name);
+        return row ?? { id: `${kind}-${name}`, name, imageUrl: null, imageCredit: null, imageLicense: null, imageSourceUrl: null, imageStatus: "NONE", isPublished: true };
+      })
+      .filter((p) => p.isPublished !== false);
+  const attractions = withPhotos(state.touristAttractions, "ATTRACTION");
+  const universities = withPhotos(state.notableInstitutions, "UNIVERSITY");
+  const anyAttractionPhoto = attractions.some((p) => (p.imageStatus === "APPROVED" && p.imageUrl) || ("description" in p && !!p.description));
+  const hasDetails = (p: (typeof universities)[number]) => ("description" in p && !!p.description) || ("institutionType" in p && !!p.institutionType) || ("website" in p && !!p.website);
+  const anyUniversityPhoto = universities.some((p) => (p.imageStatus === "APPROVED" && p.imageUrl) || hasDetails(p));
 
   return (
     <main className="min-h-screen bg-page">
@@ -33,11 +49,11 @@ export default function StateProfileClient({ state }: { state: StateData }) {
         <Link href="/states" className="text-xs font-medium text-muted hover:text-body">← All states</Link>
       </div>
 
+      <StateBanner name={state.name} photo={state} />
+
       <div className="mx-auto max-w-3xl p-5 sm:p-8">
         <div className="flex items-start gap-4">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-mint text-xl font-semibold text-primary">
-            {state.governorName ? state.governorName.charAt(0).toUpperCase() : "👤"}
-          </div>
+          <GovernorAvatar state={state} />
           <div>
             <p className="text-xs font-medium uppercase tracking-wide text-muted">
               {titleCase(state.geopoliticalZone)} · Capital: {state.capital}
@@ -45,9 +61,15 @@ export default function StateProfileClient({ state }: { state: StateData }) {
             <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl">{state.name} State</h1>
             {state.governorName && (
               <p className="mt-0.5 text-sm text-body">
-                Governor: <span className="font-medium">{state.governorName}</span>
+                {/FCT|Federal Capital/i.test(state.name) ? "Minister" : "Governor"}: <span className="font-medium">{state.governorName}</span>
               </p>
             )}
+            {(state.governorParty || state.governorAssumedOffice) && (
+              <p className="text-xs text-muted">
+                {[state.governorParty, state.governorAssumedOffice ? `in office since ${new Date(state.governorAssumedOffice).toLocaleDateString("en-NG", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}` : null].filter(Boolean).join(" · ")}
+              </p>
+            )}
+            <GovernorCredit state={state} />
           </div>
         </div>
 
@@ -90,13 +112,17 @@ export default function StateProfileClient({ state }: { state: StateData }) {
           </Section>
         )}
 
-        {state.tourismOverview && (
+        {(state.tourismOverview || attractions.length > 0) && (
           <Section title="Tourism">
-            <p>{state.tourismOverview}</p>
-            {state.touristAttractions.length > 0 && (
-              <ul className="mt-1 list-disc space-y-0.5 pl-4">
-                {state.touristAttractions.map((a) => <li key={a}>{a}</li>)}
-              </ul>
+            {state.tourismOverview && <p>{state.tourismOverview}</p>}
+            {anyAttractionPhoto ? (
+              <PlaceGrid places={attractions} icon="🏞️" />
+            ) : (
+              attractions.length > 0 && (
+                <ul className="mt-1 list-disc space-y-0.5 pl-4">
+                  {attractions.map((a) => <li key={a.id}>{a.name}</li>)}
+                </ul>
+              )
             )}
           </Section>
         )}
@@ -117,8 +143,10 @@ export default function StateProfileClient({ state }: { state: StateData }) {
 
         {state.infrastructureOverview && <Section title="Infrastructure">{state.infrastructureOverview}</Section>}
 
-        {state.notableInstitutions.length > 0 && (
-          <Section title="Education"><p>{state.notableInstitutions.join(" · ")}</p></Section>
+        {universities.length > 0 && (
+          <Section title="Education">
+            {anyUniversityPhoto ? <PlaceGrid places={universities} icon="🎓" /> : <p>{universities.map((u) => u.name).join(" · ")}</p>}
+          </Section>
         )}
 
         {state.contactAddress && <Section title="Government contact">{state.contactAddress}</Section>}

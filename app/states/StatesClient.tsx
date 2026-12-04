@@ -4,6 +4,8 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ALL_STATES, ZoneKey } from "../../lib/states-index";
 
+export type Banners = Record<string, { url: string; credit: string | null; license: string | null }>;
+
 const ZONE_LABELS: Record<ZoneKey, string> = {
   SOUTH_WEST: "South West", SOUTH_SOUTH: "South South", SOUTH_EAST: "South East",
   NORTH_CENTRAL: "North Central", NORTH_WEST: "North West", NORTH_EAST: "North East",
@@ -13,7 +15,27 @@ const ZONE_COLORS: Record<ZoneKey, string> = {
   NORTH_CENTRAL: "#A87C0E", NORTH_WEST: "#374151", NORTH_EAST: "#6B7280",
 };
 
-export default function StatesClient({ profiledNames }: { profiledNames: string[] }) {
+/** State card with its approved banner photo behind a dark gradient, so the white text is always readable. */
+function BannerCard({ name, capital, zone, banner }: { name: string; capital: string; zone: ZoneKey; banner: Banners[string] }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    <Link href={`/states/${encodeURIComponent(name)}`} className="group relative block h-44 overflow-hidden rounded-xl bg-primary-dark shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg">
+      {!failed && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={banner.url} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20" aria-hidden="true" />
+      <div className="relative flex h-full flex-col justify-end p-3 text-white">
+        <span className="text-[10px] font-medium uppercase tracking-wider text-gold">{ZONE_LABELS[zone]}</span>
+        <span className="font-display text-lg font-bold leading-tight drop-shadow">{name}</span>
+        <span className="text-[11px] text-white/80">Capital: {capital}</span>
+        {!failed && (banner.credit || banner.license) && <span className="mt-1 truncate text-[9px] text-white/60">Photo: {[banner.credit, banner.license].filter(Boolean).join(" · ")}</span>}
+      </div>
+    </Link>
+  );
+}
+
+export default function StatesClient({ profiledNames, banners = {} }: { profiledNames: string[]; banners?: Banners }) {
   const profiledSet = useMemo(() => new Set(profiledNames), [profiledNames]);
   const [search, setSearch] = useState("");
   const [zoneFilter, setZoneFilter] = useState<ZoneKey | "ALL">("ALL");
@@ -60,6 +82,7 @@ export default function StatesClient({ profiledNames }: { profiledNames: string[
       <div className="grid grid-cols-2 gap-3 p-4 sm:grid-cols-3 sm:p-6 md:grid-cols-4">
         {filtered.map((s) => {
           const isProfiled = profiledSet.has(s.name);
+          if (isProfiled && banners[s.name]) return <BannerCard key={s.name} name={s.name} capital={s.capital} zone={s.zone} banner={banners[s.name]} />;
           return (
             <Link key={s.name} href={isProfiled ? `/states/${encodeURIComponent(s.name)}` : "#"} className={`rounded-lg border border-border bg-white p-3 ${isProfiled ? "cursor-pointer hover:border-primary" : "pointer-events-none opacity-60"}`}>
               <div className="flex items-center gap-1.5">

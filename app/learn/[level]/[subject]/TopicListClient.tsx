@@ -1,32 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import SiteNav from "@/app/components/geonaija/SiteNav";
+import SiteFooter from "@/app/components/geonaija/SiteFooter";
 
 type Topic = { id: string; term: string; week: string; title: string; content: string; source: string };
-
-function SiteNav({ active }: { active?: string }) {
-  return (
-    <nav aria-label="Site navigation" className="border-b border-border bg-white">
-      <div className="mx-auto flex max-w-3xl items-center gap-2 px-5 py-3 text-sm font-medium text-ink">
-        <Link href="/" className="text-primary">
-          GeonAija
-        </Link>
-        <span className="text-muted">/</span>
-        <Link href="/learn" className={active === "/learn" ? "text-primary" : "text-muted"}>
-          Learn
-        </Link>
-      </div>
-    </nav>
-  );
-}
-
-function SiteFooter() {
-  return (
-    <footer className="mt-8 border-t border-border bg-white">
-      <div className="mx-auto max-w-3xl px-5 py-6 text-center text-xs text-muted">© 2025 GeonAija</div>
-    </footer>
-  );
-}
 
 const TERM_LABELS: Record<string, string> = { FIRST: "First Term", SECOND: "Second Term", THIRD: "Third Term" };
 

@@ -32,9 +32,20 @@ model State {
   landAreaKm2      Float
 
   governorName    String?
+  // Courtesy title shown before the name on the profile (e.g. "Alhaji"). Display only: it never affects photo matching.
+  governorTitle   String?
+  deputyGovernorName String?
   governorProfile String? @db.Text
+  governorParty         String?
+  governorAssumedOffice DateTime?
   governorPhotoUrl    String?
   governorPhotoCredit String?
+  // A governor photo is only shown while it is APPROVED *and* governorPhotoFor still equals governorName,
+  // so if the governor changes (e.g. via the update engine) the old photo disappears automatically.
+  governorPhotoLicense   String?
+  governorPhotoSourceUrl String?
+  governorPhotoStatus    ImageStatus @default(NONE)
+  governorPhotoFor       String?
   history         String? @db.Text
 
   contactAddress String?
@@ -54,7 +65,28 @@ model State {
 
   notableInstitutions String[]
 
+  // Profile v2 (all optional; a section simply stays hidden until its data exists).
+  slogan             String?
+  lgaCount           Int?
+  senatorialDistricts Int?
+  officialWebsite    String?
+  industries         String[]
+  majorRoads         String[]
+  airports           String[]
+  railways           String[]
+  waterways          String[]
+  governmentOffices  String[]
+
+  // Banner photo for the state page. Only shown when imageStatus = APPROVED.
+  imageAlt       String?
+  imageUrl       String?
+  imageCredit    String?
+  imageLicense   String?
+  imageSourceUrl String?
+  imageStatus    ImageStatus @default(NONE)
+
   resources Resource[]
+  places    Place[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -75,8 +107,63 @@ model Resource {
   locationWithinState String?
   imageUrl            String?
   imageCredit         String?
+  imageLicense        String?
+  imageSourceUrl      String?
+  imageAlt            String?
   @@map("resources")
-  model ContactMessage {
+}
+
+enum ImageStatus {
+  NONE
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum PlaceKind {
+  ATTRACTION
+  UNIVERSITY
+  FESTIVAL   // cultural festivals (shown in the tourism gallery)
+  INDUSTRY   // landmark industrial sites such as steel plants and cement factories (shown under Economy)
+}
+
+/// A tourist attraction or university in a state, with an optional (human-approved) photo.
+model Place {
+  id      String    @id @default(cuid())
+  stateId String
+  state   State     @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  kind    PlaceKind
+  name    String
+
+  imageUrl       String?
+  imageCredit    String?
+  imageLicense   String?
+  imageSourceUrl String?
+  imageAlt       String?
+  imageStatus    ImageStatus @default(NONE)
+
+  // Optional details, edited in /admin/places. Attractions use location/GPS/hours/fee;
+  // universities and other institutions use institutionType/ownership/website/established.
+  description    String?     @db.Text
+  location       String?
+  gpsCoords      String?
+  operatingHours String?
+  admissionFee   String?
+  institutionType String?    // University, Polytechnic, College of Education, School …
+  ownership      String?     // Federal, State, Private
+  website        String?
+  established    Int?
+  isPublished    Boolean     @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([stateId, kind, name])
+  @@index([stateId])
+  @@map("places")
+}
+
+model ContactMessage {
   id        String   @id @default(cuid())
   name      String
   email     String
@@ -84,6 +171,7 @@ model Resource {
   message   String   @db.Text
   createdAt DateTime @default(now())
 }
+
 enum CurriculumLevel {
   JSS1
   JSS2
@@ -113,4 +201,574 @@ model CurriculumTopic {
 
   @@unique([subject, level, term, week])
 }
+// ─────────────────────────────────────────────────────────────
+// Users, referrals, GeoNaija Life
+// ─────────────────────────────────────────────────────────────
+enum UserRole {
+  STUDENT
+  TEACHER
+  RESEARCHER
+  INSTITUTION
+  ADMIN
+}
+
+model Profile {
+  id        String   @id @default(cuid())
+  clerkId   String   @unique
+  email     String   @unique
+  fullName  String?
+  avatarUrl String?
+  role      UserRole @default(STUDENT)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  learningProfile LearningProfile?
+  masteryRecords  MasteryRecord[]
+  studyPlans      StudyPlan[]
+  documents       KnowledgeDocument[]
+  projects        Project[]
+  aiRequests      AiRequest[]
+
+  @@map("profiles")
+}
+
+model Referral {
+  id             String   @id @default(cuid())
+  ambassadorCode String
+  targetPath     String
+  createdAt      DateTime @default(now())
+
+  @@index([ambassadorCode])
+  @@map("referrals")
+}
+
+model Business {
+  id           String   @id @default(cuid())
+  name         String
+  category     String
+  stateId      String?
+  description  String   @db.Text
+  verified     Boolean  @default(false)
+  contactEmail String?
+  createdAt    DateTime @default(now())
+
+  @@index([stateId])
+  @@index([category])
+  @@map("businesses")
+}
+
+// ─────────────────────────────────────────────────────────────
+// AI Intelligence Engine
+// ─────────────────────────────────────────────────────────────
+enum AiRequestStatus {
+  OK
+  FALLBACK_OK
+  FAILED
+  UNCERTAIN
+}
+
+model AiRequest {
+  id           String          @id @default(cuid())
+  userId       String?
+  user         Profile?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  task         String
+  agent        String
+  provider     String?
+  model        String?
+  inputTokens  Int             @default(0)
+  outputTokens Int             @default(0)
+  costUsd      Float?
+  latencyMs    Int             @default(0)
+  status       AiRequestStatus
+  usedFallback Boolean         @default(false)
+  verified     Boolean?
+  confidence   Float?
+  error        String?         @db.Text
+  createdAt    DateTime        @default(now())
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+  @@index([agent])
+  @@map("ai_requests")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Learning engine
+// ─────────────────────────────────────────────────────────────
+model LearningProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  level     String?
+  goals     String[]
+  /// The student can switch SI progress tracking off (and clear what was recorded). Default on, for signed-in students only.
+  trackProgress Boolean @default(true)
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+
+  @@map("learning_profiles")
+}
+
+model MasteryRecord {
+  id              String    @id @default(cuid())
+  userId          String
+  user            Profile   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject         String
+  topic           String
+  mastery         Float     @default(0)
+  attempts        Int       @default(0)
+  correct         Int       @default(0)
+  streak          Int       @default(0)
+  lastPracticedAt DateTime?
+  nextReviewAt    DateTime?
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([userId, subject, topic])
+  @@index([userId, nextReviewAt])
+  @@map("mastery_records")
+}
+
+model StudyPlan {
+  id            String   @id @default(cuid())
+  userId        String
+  user          Profile  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course        String
+  examDate      DateTime
+  currentLevel  String?
+  targetGrade   String?
+  hoursPerWeek  Float
+  plan          Json
+  createdAt     DateTime @default(now())
+
+  @@index([userId])
+  @@map("study_plans")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Knowledge / RAG
+// ─────────────────────────────────────────────────────────────
+enum KnowledgeKind {
+  USER_DOCUMENT
+  CURRICULUM
+  ACADEMIC
+  EXTERNAL
+}
+
+model KnowledgeDocument {
+  id        String        @id @default(cuid())
+  ownerId   String?
+  owner     Profile?      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title     String
+  kind      KnowledgeKind @default(USER_DOCUMENT)
+  mimeType  String?
+  sizeBytes Int?
+  sha256    String?
+  createdAt DateTime      @default(now())
+
+  chunks DocumentChunk[]
+
+  @@index([ownerId])
+  @@index([sha256])
+  @@map("knowledge_documents")
+}
+
+model DocumentChunk {
+  id         String            @id @default(cuid())
+  documentId String
+  document   KnowledgeDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  chunkIndex Int
+  content    String            @db.Text
+  page       Int?
+  section    String?
+  // Embeddings are stored as float arrays and ranked in the app for now.
+  // Swap to pgvector (vector(1536) + ivfflat/hnsw) once the host is confirmed.
+  embedding  Float[]
+  createdAt  DateTime          @default(now())
+
+  @@unique([documentId, chunkIndex])
+  @@map("document_chunks")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Projects
+// ─────────────────────────────────────────────────────────────
+enum ProjectStatus {
+  DRAFT
+  ANALYZED
+  OUTLINED
+  REVIEW
+  EXPORTED
+}
+
+model Project {
+  id           String        @id @default(cuid())
+  ownerId      String
+  owner        Profile       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title        String
+  status       ProjectStatus @default(DRAFT)
+  requirements Json?
+  outline      Json?
+  branding     Json?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  exports ProjectExport[]
+
+  @@index([ownerId])
+  @@map("projects")
+}
+
+model ProjectExport {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  format    String
+  filename  String
+  sizeBytes Int
+  createdAt DateTime @default(now())
+
+  @@map("project_exports")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Automatic data update & verification engine
+// ─────────────────────────────────────────────────────────────
+enum SourceType {
+  API
+  JSON
+  RSS
+  HTML
+  DOCUMENT
+  DATASET
+}
+
+enum AuthorityLevel {
+  OFFICIAL_GOVERNMENT
+  OFFICIAL_INSTITUTION
+  INTERNATIONAL_DATASET
+  APPROVED_OTHER
+}
+
+model DataSource {
+  id                String         @id @default(cuid())
+  name              String         @unique
+  url               String
+  sourceType        SourceType
+  authority         AuthorityLevel
+  reliability       Float          @default(0.5)
+  active            Boolean        @default(true)
+  allowedCategories String[]
+  notes             String?        @db.Text
+  lastCheckedAt     DateTime?
+  lastSuccessAt     DateTime?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  snapshots SourceSnapshot[]
+
+  @@map("data_sources")
+}
+
+model SourceSnapshot {
+  id          String     @id @default(cuid())
+  sourceId    String
+  source      DataSource @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  url         String
+  title       String?
+  contentHash String
+  content     String     @db.Text
+  httpStatus  Int?
+  fetchedAt   DateTime   @default(now())
+
+  changes ProposedChange[]
+
+  @@unique([sourceId, contentHash])
+  @@index([sourceId, fetchedAt])
+  @@map("source_snapshots")
+}
+
+enum UpdateCycleStatus {
+  PENDING
+  RUNNING
+  PAUSED
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+enum UpdateTrigger {
+  SCHEDULED
+  MANUAL
+}
+
+model UpdateCycle {
+  id         String            @id @default(cuid())
+  status     UpdateCycleStatus @default(PENDING)
+  trigger    UpdateTrigger
+  dryRun     Boolean           @default(false)
+  startedAt  DateTime?
+  finishedAt DateTime?
+  stats      Json?
+  error      String?           @db.Text
+  createdAt  DateTime          @default(now())
+
+  changes ProposedChange[]
+  logs    UpdateLog[]
+
+  @@index([createdAt])
+  @@map("update_cycles")
+}
+
+enum ChangeStatus {
+  PENDING_VERIFICATION
+  AUTO_APPROVED
+  NEEDS_HUMAN_REVIEW
+  APPROVED
+  REJECTED
+  APPLIED
+  DRY_RUN
+  ROLLED_BACK
+}
+
+enum Sensitivity {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model ProposedChange {
+  id             String          @id @default(cuid())
+  cycleId        String
+  cycle          UpdateCycle     @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  snapshotId     String?
+  snapshot       SourceSnapshot? @relation(fields: [snapshotId], references: [id], onDelete: SetNull)
+  entityType     String
+  entityId       String
+  field          String
+  oldValue       Json?
+  proposedValue  Json
+  evidence       String          @db.Text
+  sourceUrls     String[]
+  status         ChangeStatus    @default(PENDING_VERIFICATION)
+  confidence     Float?
+  consensus      String?
+  sensitivity    Sensitivity
+  decisionReason String?         @db.Text
+  reviewedBy     String?
+  reviewedAt     DateTime?
+  appliedAt      DateTime?
+  createdAt      DateTime        @default(now())
+
+  verifications VerificationResult[]
+  reviews       ReviewAction[]
+  versions      DataVersion[]
+
+  @@index([cycleId])
+  @@index([status])
+  @@index([entityType, entityId, field])
+  @@map("proposed_changes")
+}
+
+model VerificationResult {
+  id                    String         @id @default(cuid())
+  changeId              String
+  change                ProposedChange @relation(fields: [changeId], references: [id], onDelete: Cascade)
+  verifierIndex         Int
+  provider              String
+  model                 String
+  decision              String
+  confidence            Float
+  reason                String         @db.Text
+  evidenceSupported     Boolean
+  sourceQuality         String
+  contradictionDetected Boolean
+  needsHumanReview      Boolean
+  createdAt             DateTime       @default(now())
+
+  @@index([changeId])
+  @@map("verification_results")
+}
+
+model DataVersion {
+  id             String          @id @default(cuid())
+  entityType     String
+  entityId       String
+  field          String
+  version        Int
+  oldValue       Json?
+  newValue       Json
+  changeId       String?
+  change         ProposedChange? @relation(fields: [changeId], references: [id], onDelete: SetNull)
+  cycleId        String?
+  sourceUrls     String[]
+  approvedBy     String?
+  rollbackOfId   String?
+  createdAt      DateTime        @default(now())
+
+  @@unique([entityType, entityId, field, version])
+  @@map("data_versions")
+}
+
+model ReviewAction {
+  id         String         @id @default(cuid())
+  changeId   String
+  change     ProposedChange @relation(fields: [changeId], references: [id], onDelete: Cascade)
+  reviewerId String
+  action     String
+  note       String?        @db.Text
+  createdAt  DateTime       @default(now())
+
+  @@index([changeId])
+  @@map("review_actions")
+}
+
+model UpdateLog {
+  id        String      @id @default(cuid())
+  cycleId   String
+  cycle     UpdateCycle @relation(fields: [cycleId], references: [id], onDelete: Cascade)
+  level     String
+  message   String      @db.Text
+  createdAt DateTime    @default(now())
+
+  @@index([cycleId, createdAt])
+  @@map("update_logs")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String?
+  entityId   String?
+  meta       Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([entityType, entityId])
+  @@map("audit_logs")
+}
+
+/// GeoNaija News. Only rows with isPublished = true are visible on /news.
+model NewsArticle {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  content     String    @db.Text
+  summary     String?
+  category    String
+  stateId     String?
+  imageUrl    String?
+  imageCredit String?
+  source      String?
+  sourceUrl   String?
+  isBreaking  Boolean   @default(false)
+  isPinned    Boolean   @default(false)
+  isPublished Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([isPublished, publishedAt])
+  @@map("news_articles")
+}
+
+/// Media library: a catalogue of image URLs (with licence/credit) that admins can reuse. Files are not stored here.
+model MediaItem {
+  id           String   @id @default(cuid())
+  filename     String
+  url          String
+  category     String   // State Images, Governors, Tourist Attractions, Universities, Schools, News, Branding, Other
+  dimensions   String?
+  fileSize     Int?
+  photographer String?
+  license      String?
+  description  String?
+  createdAt    DateTime @default(now())
+
+  @@index([category])
+  @@map("media_items")
+}
+
+/// Single-row site settings (id is always "main").
+model BrandingConfig {
+  id              String   @id @default("main")
+  siteName        String   @default("GeoNaija")
+  siteDescription String   @default("The Ultimate Platform for Nigerian States, Governance, and Culture")
+  primaryColor    String   @default("#0A5C36")
+  secondaryColor  String   @default("#D4A017")
+  logoLightUrl    String?
+  logoDarkUrl     String?
+  faviconUrl      String?
+  contactEmail    String?
+  phoneNumber     String?
+  socialLinks     String?  @db.Text // JSON object, e.g. {"x":"https://x.com/…"}
+  updatedAt       DateTime @updatedAt
+
+  @@map("branding_config")
+}
+
+// ─────────────────────────────────────────────────────────────
+// GeoNaija SI — persistent conversations (additive; no existing table is changed)
+// ─────────────────────────────────────────────────────────────
+/// One saved SI conversation. `ownerKey` is "u:<Profile.id>" for a signed-in user, or "a:<random id>" for an
+/// anonymous browser (held in an httpOnly cookie). Every query filters by ownerKey, so one person can never read another's.
+model SiConversation {
+  id        String   @id @default(cuid())
+  ownerKey  String
+  /// learn | exam | research | project | presentation | data | explore | trip | ask
+  activity  String
+  title     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  messages SiMessage[]
+
+  @@index([ownerKey, updatedAt])
+  @@index([ownerKey, activity, updatedAt])
+  @@map("si_conversations")
+}
+
+model SiMessage {
+  id             String         @id @default(cuid())
+  conversationId String
+  conversation   SiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  /// user | assistant
+  role           String
+  content        String         @db.Text
+  /// Structured extras for assistant messages: { images, sources, notes, status, error } (see lib/si/blocks.ts)
+  blocks         Json?
+  createdAt      DateTime       @default(now())
+
+  @@index([conversationId, createdAt])
+  @@map("si_messages")
+}
+
+enum HomepageCategory {
+  ATLAS
+  RESOURCES
+  UNIVERSITIES
+  TOURISM
+}
+
+/// One row per card in "Discover GeoNaija" on the SI homepage. Image binaries live in Supabase Storage (never in
+/// PostgreSQL); this row holds the address, the storage path (so a replaced file can be cleaned up) and the metadata.
+model HomepageAsset {
+  id           String           @id @default(cuid())
+  category     HomepageCategory @unique
+  title        String
+  description  String
+  imageUrl     String?
+  storagePath  String?
+  altText      String?
+  imageCredit  String?
+  imageLicense String?
+  sourceUrl    String?
+  isActive     Boolean          @default(true)
+  displayOrder Int              @default(0)
+  updatedBy    String?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([isActive, displayOrder])
+  @@map("homepage_assets")
 }

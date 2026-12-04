@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useCallback, useState } from "react";
-import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
+import { MapContainer, GeoJSON } from "react-leaflet";
 import type { GeoJSON as LeafletGeoJSON, Layer } from "leaflet";
 import "leaflet/dist/leaflet.css";
 
@@ -78,12 +78,9 @@ export default function PuzzleMap({ solvedNames, onStateClick }: PuzzleMapProps)
       center={[9.082, 8.6753]}
       zoom={6}
       scrollWheelZoom={false}
+      attributionControl={false}
       style={{ height: "100%", width: "100%", background: "#E8F4EE" }}
     >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
       {statesData && <GeoJSON ref={geoJsonRef} data={statesData} onEachFeature={onEachFeature} />}
     </MapContainer>
   );

@@ -1,0 +1,41 @@
+import type { StateProfileSeed } from "./types";
+
+/** Kogi State: the reference implementation. Sources: Kogi State Government (kogistate.gov.ng), university websites, Federal Ministry of Information reports, NAN/BusinessDay. */
+export const kogi: StateProfileSeed = {
+  stateName: "Kogi",
+  slogan: "The Confluence State",
+  governorTitle: "Alhaji",
+  deputyGovernorName: "Salifu Joel Oyibo",
+  officialWebsite: "https://kogistate.gov.ng",
+  governmentOffices: ["Kogi State Executive Council", "Kogi State House of Assembly"],
+  majorRoads: ["Lokoja–Benin road (Lokoja–Okene section being dualised)", "Okene–Ajaokuta–Itobe road", "Itobe–Ayingba federal highway, linking Kogi East, Central and West"],
+  airports: ["Kogi State International Cargo Airport, Zariagi (under construction)"],
+  railways: ["Itakpe–Ajaokuta–Warri standard-gauge line (Itakpe is the inland terminus; Lokoja and Obajana are not on the line)"],
+  waterways: ["River Niger and River Benue, which meet at Lokoja", "Lokoja inland port", "Idah River Port"],
+  touristAttractions: ["Idah Hills", "Ohinoyi's Palace, Okene", "National Museum, Lokoja"],
+  notableInstitutions: [
+    "Prince Abubakar Audu University (formerly Kogi State University)", "Federal University, Lokoja",
+    "Confluence University of Science and Technology, Osara", "Federal Polytechnic, Idah", "Kogi State Polytechnic, Lokoja",
+    "Federal College of Education, Okene", "College of Education, Ankpa",
+  ],
+  renames: [{ kind: "UNIVERSITY", from: "Kogi State University", to: "Prince Abubakar Audu University (formerly Kogi State University)" }],
+  places: [
+    { kind: "ATTRACTION", name: "Niger-Benue confluence, Lokoja", location: "Lokoja", description: "The point at Lokoja where the River Niger and the River Benue meet." },
+    { kind: "ATTRACTION", name: "Mount Patti", location: "Lokoja", description: "A hill overlooking Lokoja with views of the Niger–Benue confluence. Lord Lugard's rest house stands on its top." },
+    { kind: "ATTRACTION", name: "Lord Lugard's House", location: "Lokoja", description: "A colonial-era landmark associated with Lord Lugard, from the period when Lokoja was capital of the Northern Protectorate." },
+    { kind: "ATTRACTION", name: "Idah Hills", location: "Idah" },
+    { kind: "ATTRACTION", name: "Ohinoyi's Palace, Okene", location: "Okene", description: "The royal residence of the Ohinoyi of Ebiraland." },
+    { kind: "ATTRACTION", name: "National Museum, Lokoja", location: "Lokoja", description: "Established in 1989, with collections on colonial history and ethnography." },
+    { kind: "FESTIVAL", name: "Ogani Festival", location: "Idah and Ankpa", description: "An annual festival of war dances." },
+    { kind: "FESTIVAL", name: "Italo Festival", location: "Anyigba", description: "An annual gathering of Igala sons and daughters, with traditional music and dance." },
+    { kind: "INDUSTRY", name: "Ajaokuta Steel Company", location: "Ajaokuta", description: "Nigeria's flagship integrated steel plant." },
+    { kind: "INDUSTRY", name: "Obajana Cement Factory", location: "Obajana, Lokoja LGA", description: "One of Africa's largest cement plants, supplied by local limestone." },
+    { kind: "UNIVERSITY", name: "Prince Abubakar Audu University (formerly Kogi State University)", location: "Anyigba", institutionType: "University", ownership: "State", website: "https://paau.edu.ng", established: 1999 },
+    { kind: "UNIVERSITY", name: "Federal University, Lokoja", location: "Lokoja", institutionType: "University", ownership: "Federal", website: "https://www.fulokoja.edu.ng", established: 2011 },
+    { kind: "UNIVERSITY", name: "Confluence University of Science and Technology, Osara", location: "Osara", institutionType: "University" },
+    { kind: "UNIVERSITY", name: "Federal Polytechnic, Idah", location: "Idah", institutionType: "Polytechnic", ownership: "Federal" },
+    { kind: "UNIVERSITY", name: "Kogi State Polytechnic, Lokoja", location: "Lokoja", institutionType: "Polytechnic", ownership: "State" },
+    { kind: "UNIVERSITY", name: "Federal College of Education, Okene", location: "Okene", institutionType: "College of Education", ownership: "Federal" },
+    { kind: "UNIVERSITY", name: "College of Education, Ankpa", location: "Ankpa", institutionType: "College of Education" },
+  ],
+};

@@ -51,3 +51,150 @@ export type State = Prisma.StateModel
  * 
  */
 export type Resource = Prisma.ResourceModel
+/**
+ * Model Place
+ * A tourist attraction or university in a state, with an optional (human-approved) photo.
+ */
+export type Place = Prisma.PlaceModel
+/**
+ * Model ContactMessage
+ * 
+ */
+export type ContactMessage = Prisma.ContactMessageModel
+/**
+ * Model CurriculumTopic
+ * 
+ */
+export type CurriculumTopic = Prisma.CurriculumTopicModel
+/**
+ * Model Profile
+ * 
+ */
+export type Profile = Prisma.ProfileModel
+/**
+ * Model Referral
+ * 
+ */
+export type Referral = Prisma.ReferralModel
+/**
+ * Model Business
+ * 
+ */
+export type Business = Prisma.BusinessModel
+/**
+ * Model AiRequest
+ * 
+ */
+export type AiRequest = Prisma.AiRequestModel
+/**
+ * Model LearningProfile
+ * 
+ */
+export type LearningProfile = Prisma.LearningProfileModel
+/**
+ * Model MasteryRecord
+ * 
+ */
+export type MasteryRecord = Prisma.MasteryRecordModel
+/**
+ * Model StudyPlan
+ * 
+ */
+export type StudyPlan = Prisma.StudyPlanModel
+/**
+ * Model KnowledgeDocument
+ * 
+ */
+export type KnowledgeDocument = Prisma.KnowledgeDocumentModel
+/**
+ * Model DocumentChunk
+ * 
+ */
+export type DocumentChunk = Prisma.DocumentChunkModel
+/**
+ * Model Project
+ * 
+ */
+export type Project = Prisma.ProjectModel
+/**
+ * Model ProjectExport
+ * 
+ */
+export type ProjectExport = Prisma.ProjectExportModel
+/**
+ * Model DataSource
+ * 
+ */
+export type DataSource = Prisma.DataSourceModel
+/**
+ * Model SourceSnapshot
+ * 
+ */
+export type SourceSnapshot = Prisma.SourceSnapshotModel
+/**
+ * Model UpdateCycle
+ * 
+ */
+export type UpdateCycle = Prisma.UpdateCycleModel
+/**
+ * Model ProposedChange
+ * 
+ */
+export type ProposedChange = Prisma.ProposedChangeModel
+/**
+ * Model VerificationResult
+ * 
+ */
+export type VerificationResult = Prisma.VerificationResultModel
+/**
+ * Model DataVersion
+ * 
+ */
+export type DataVersion = Prisma.DataVersionModel
+/**
+ * Model ReviewAction
+ * 
+ */
+export type ReviewAction = Prisma.ReviewActionModel
+/**
+ * Model UpdateLog
+ * 
+ */
+export type UpdateLog = Prisma.UpdateLogModel
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = Prisma.AuditLogModel
+/**
+ * Model NewsArticle
+ * GeoNaija News. Only rows with isPublished = true are visible on /news.
+ */
+export type NewsArticle = Prisma.NewsArticleModel
+/**
+ * Model MediaItem
+ * Media library: a catalogue of image URLs (with licence/credit) that admins can reuse. Files are not stored here.
+ */
+export type MediaItem = Prisma.MediaItemModel
+/**
+ * Model BrandingConfig
+ * Single-row site settings (id is always "main").
+ */
+export type BrandingConfig = Prisma.BrandingConfigModel
+/**
+ * Model SiConversation
+ * One saved SI conversation. `ownerKey` is "u:<Profile.id>" for a signed-in user, or "a:<random id>" for an
+ * anonymous browser (held in an httpOnly cookie). Every query filters by ownerKey, so one person can never read another's.
+ */
+export type SiConversation = Prisma.SiConversationModel
+/**
+ * Model SiMessage
+ * 
+ */
+export type SiMessage = Prisma.SiMessageModel
+/**
+ * Model HomepageAsset
+ * One row per card in "Discover GeoNaija" on the SI homepage. Image binaries live in Supabase Storage (never in
+ * PostgreSQL); this row holds the address, the storage path (so a replaced file can be cleaned up) and the metadata.
+ */
+export type HomepageAsset = Prisma.HomepageAssetModel

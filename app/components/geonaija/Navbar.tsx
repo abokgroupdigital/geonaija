@@ -1,16 +1,20 @@
 "use client";
 
+import BrandMark from "./BrandMark";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Search, Bell, Menu, X } from "lucide-react";
+import { Show, UserButton } from "@clerk/nextjs";
 
-const navLinks = [
+const authOn = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+
+const navLinks: { label: string; href: string; comingSoon?: boolean }[] = [
   { label: "Home", href: "/" },
   { label: "States", href: "/states" },
   { label: "Natural Resources", href: "/resources" },
   { label: "Compare", href: "/compare" },
-  { label: "AI Assistant", href: "/#ai-assistant", comingSoon: true },
+  { label: "Games", href: "/games" },
+  { label: "GeoNaija SI", href: "/si" },
 ];
 
 /** Small pill used to flag features that aren't live yet. */
@@ -44,8 +48,8 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#16A34A] text-white font-bold shadow-md">
-            G
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-md">
+            <BrandMark size={34} />
           </span>
           <span className="text-lg font-bold text-white tracking-tight">
             Geo<span className="text-[#FACC15]">Naija</span>
@@ -93,16 +97,19 @@ export default function Navbar() {
           >
             <Bell className="h-5 w-5" />
           </button>
-          <motion.button
-            type="button"
-            disabled
-            title="Sign in is coming soon — the map and all data are free to explore without an account."
-            whileHover={{ scale: 1.02 }}
-            className="flex cursor-not-allowed items-center gap-1.5 rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-white/50 shadow-inner"
-          >
-            Sign In
-            <ComingSoonBadge />
-          </motion.button>
+          {authOn ? (
+            <>
+              <Show when="signed-out">
+                <Link href="/sign-in" className="text-sm font-semibold text-white/90 hover:text-white">Sign in</Link>
+                <Link href="/sign-up" className="rounded-full bg-[#16A34A] px-5 py-2 text-sm font-semibold text-white shadow-md hover:bg-[#15803D]">Sign up</Link>
+              </Show>
+              <Show when="signed-in"><UserButton /></Show>
+            </>
+          ) : (
+            <span title="Accounts are not enabled yet" className="flex cursor-not-allowed items-center gap-1.5 rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-white/50">
+              Sign In <ComingSoonBadge />
+            </span>
+          )}
         </div>
 
         {/* Mobile top app bar controls */}
@@ -124,13 +131,9 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile dropdown menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="border-t border-white/10 bg-[#052E16]/95 backdrop-blur-xl md:hidden"
+      {mobileOpen && (
+          <div
+            className="gn-rise border-t border-white/10 bg-[#052E16]/95 backdrop-blur-xl md:hidden"
           >
             <ul className="flex flex-col gap-1 px-4 py-3">
               {navLinks.map((link) =>
@@ -157,21 +160,26 @@ export default function Navbar() {
                   </li>
                 )
               )}
-              <li>
-                <button
-                  type="button"
-                  disabled
-                  title="Sign in is coming soon — the map and all data are free to explore without an account."
-                  className="mt-2 flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-white/50 shadow-inner"
-                >
-                  Sign In
-                  <ComingSoonBadge />
-                </button>
+              <li className="mt-2">
+                {authOn ? (
+                  <>
+                    <Show when="signed-out">
+                      <div className="flex gap-2">
+                        <Link href="/sign-in" onClick={() => setMobileOpen(false)} className="flex-1 rounded-full bg-white/10 px-5 py-2 text-center text-sm font-semibold text-white">Sign in</Link>
+                        <Link href="/sign-up" onClick={() => setMobileOpen(false)} className="flex-1 rounded-full bg-[#16A34A] px-5 py-2 text-center text-sm font-semibold text-white">Sign up</Link>
+                      </div>
+                    </Show>
+                    <Show when="signed-in"><div className="flex justify-center py-1"><UserButton /></div></Show>
+                  </>
+                ) : (
+                  <span title="Accounts are not enabled yet" className="flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-white/50">
+                    Sign In <ComingSoonBadge />
+                  </span>
+                )}
               </li>
             </ul>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </header>
   );
 }

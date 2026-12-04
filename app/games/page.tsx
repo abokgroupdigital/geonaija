@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Compass, Puzzle, Gamepad2 } from "lucide-react";
+import { Compass, Puzzle, Gamepad2, Home } from "lucide-react";
 import SiteNav from "../components/geonaija/SiteNav";
 import SiteFooter from "../components/geonaija/SiteFooter";
 
@@ -22,6 +22,12 @@ const games = [
     description: "Race the clock to click the right state on the map before time runs out.",
     href: "/games/find-state",
   },
+  {
+    Icon: Home,
+    title: "GeoNaija Life",
+    description: "Match farmers, entrepreneurs, geologists and travellers to the right state — where would you build your life?",
+    href: "/games/life",
+  },
 ];
 
 export default function GamesPage() {
@@ -33,7 +39,7 @@ export default function GamesPage() {
         <h1 className="font-display text-2xl font-bold text-ink sm:text-3xl">Games</h1>
         <p className="mt-2 text-sm text-muted">Learn Nigeria&apos;s states while you play — pick a game below.</p>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {games.map((g) => (
             <div key={g.href} className="flex flex-col rounded-xl border border-border bg-white p-5 shadow-sm">
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-mint text-primary">

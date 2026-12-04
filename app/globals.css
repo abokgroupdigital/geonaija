@@ -4,9 +4,10 @@
   --font-display: var(--font-jakarta);
   --font-sans: var(--font-inter);
 
-  --color-primary: #0A5C36;
-  --color-primary-dark: #074028;
-  --color-gold: #D4A017;
+  /* Brand colours can be changed in Admin → Branding: the root layout sets --brand-* and these fall back to the defaults. */
+  --color-primary: var(--brand-primary, #0A5C36);
+  --color-primary-dark: var(--brand-primary-dark, #074028);
+  --color-gold: var(--brand-secondary, #D4A017);
   --color-mint: #E8F4EE;
   --color-accent-blue: #2563EB;
   --color-page: #F7F8F5;
@@ -22,4 +23,69 @@ body {
   background-color: var(--color-page);
   color: var(--color-body);
   font-family: var(--font-sans);
+}
+
+/* GeoNaija SI welcome globe: a very slight float, switched off for people who prefer reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .si-float { animation: si-float 7s ease-in-out infinite; }
+}
+@keyframes si-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+
+/* ── GeoNaija SI workspace design tokens ───────────────────────────────────
+   Warm ivory canvas, deep-forest chrome, muted gold accent. Defined as plain custom properties (not "inline") so the
+   .si-dark scope below can override them for the dark theme. Used as bg-si-*, text-si-*, border-si-* in app/si. */
+@theme {
+  --color-si-bg: #f7f3ea;
+  --color-si-surface: #ffffff;
+  --color-si-ink: #17241d;
+  --color-si-body: #34423a;
+  --color-si-muted: #66736b;
+  --color-si-line: #e2ddcf;
+  --color-si-soft: #ebf1e8;
+  --color-si-emerald: #0f6b3f;
+  --color-si-forest: #0a2a1c;
+  --color-si-forest-2: #0f3a27;
+  --color-si-leaf: #2f9461;
+  --color-si-gold: #d4af5a;
+  --color-si-bubble: #0f5b37;
+  --color-si-note: #fdf3d8;
+  --color-si-note-ink: #7a4a05;
+}
+.si-dark {
+  --color-si-bg: #0c1511;
+  --color-si-surface: #141f19;
+  --color-si-ink: #eaf0eb;
+  --color-si-body: #c7d3cb;
+  --color-si-muted: #8ca095;
+  --color-si-line: #243329;
+  --color-si-soft: #1a2a21;
+  --color-si-emerald: #4cc38a;
+  --color-si-bubble: #1c6b46;
+  --color-si-note: #2b2410;
+  --color-si-note-ink: #f0d08a;
+  color-scheme: dark;
+}
+.font-editorial { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif; }
+.si-hero-bg {
+  background:
+    radial-gradient(60% 90% at 78% 40%, rgba(47, 148, 97, 0.32), transparent 70%),
+    radial-gradient(40% 60% at 12% 0%, rgba(212, 175, 90, 0.10), transparent 70%),
+    linear-gradient(135deg, #07180f 0%, #0a2a1c 55%, #0d3524 100%);
+}
+.si-scroll-x { scrollbar-width: none; }
+.si-scroll-x::-webkit-scrollbar { display: none; }
+
+
+/* Motion utilities (CSS only — replaces Framer Motion on the home page; nothing is hidden before JavaScript loads). */
+@keyframes gn-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gn-rise { animation: gn-rise 0.5s ease-out both; animation-delay: var(--gn-delay, 0s); }
+  /* Scroll reveal where the browser supports scroll-driven animations; elsewhere content is simply shown. */
+  @supports (animation-timeline: view()) {
+    .gn-reveal { animation: gn-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+  }
 }

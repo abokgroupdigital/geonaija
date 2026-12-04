@@ -14,7 +14,7 @@ interface NavItem {
 const items: NavItem[] = [
   { Icon: Home, label: "Home", href: "/" },
   { Icon: Compass, label: "Explore", href: "/#explore" },
-  { Icon: Sparkles, label: "AI Assistant", comingSoon: true },
+  { Icon: Sparkles, label: "SI", href: "/si" },
   { Icon: Bookmark, label: "Bookmarks", comingSoon: true },
   { Icon: User, label: "Profile", comingSoon: true },
 ];

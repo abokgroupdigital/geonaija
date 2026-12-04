@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Flame, Gem, Mountain, Fuel, Layers, Pickaxe, LucideIcon } from "lucide-react";
 
 interface Resource {
@@ -38,25 +37,17 @@ export default function PopularResources() {
           role="region"
           aria-label="Scrollable list of popular natural resources"
         >
-          {resources.map(({ Icon, name, states }, i) => (
-            <motion.div
+          {resources.map(({ Icon, name, states }) => (
+            <div
               key={name}
-              initial={{ opacity: 0, x: 24 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-10% 0px" }}
-              transition={{ duration: 0.45, delay: i * 0.06, ease: "easeOut" }}
-              whileHover={{
-                y: -4,
-                boxShadow: "0 0 32px rgba(250,204,21,0.25)",
-              }}
-              className="w-64 shrink-0 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md transition-colors duration-300 hover:border-[#FACC15]/40 hover:bg-white/10"
+              className="w-64 shrink-0 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md transition-colors duration-300 hover:border-[#FACC15]/40 hover:bg-white/10 motion-safe:hover:-translate-y-1 motion-safe:transition-transform"
             >
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#FACC15]/15">
                 <Icon className="h-6 w-6 text-[#FACC15]" strokeWidth={1.75} />
               </div>
               <h3 className="mt-4 text-lg font-semibold text-white">{name}</h3>
               <p className="mt-1.5 text-sm text-white/50">Found in: {states}</p>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

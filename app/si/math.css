@@ -1,0 +1,14 @@
+/* Maths inside GeoNaija SI answers: comfortable size, and wide equations scroll sideways instead of breaking the layout. */
+.si-math .katex { font-size: 1.1em; }
+.si-math .katex-display {
+  margin: 0.9em 0;
+  padding: 0.35em 0.25em;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.si-math .katex-display > .katex { text-align: left; }
+@media (min-width: 640px) { .si-math .katex-display > .katex { text-align: center; } }
+.si-math .katex-display:focus-visible { outline: 2px solid var(--color-si-emerald, #0f7a4a); outline-offset: 2px; }
+.si-math td .katex-display, .si-math th .katex-display, .si-math li .katex-display { margin: 0.4em 0; }

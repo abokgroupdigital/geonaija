@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
 import {
   Map,
   Landmark,
@@ -75,15 +74,10 @@ export default function ExploreSection() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {features.map(({ Icon, title, description, href }, i) => {
+            {features.map(({ Icon, title, description, href }) => {
               const card = (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-10% 0px" }}
-                  transition={{ duration: 0.5, delay: i * 0.06, ease: "easeOut" }}
-                  whileHover={{ scale: 1.03, y: -4 }}
-                  className="group cursor-pointer rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-2xl hover:shadow-[#16A34A]/10 focus-within:ring-2 focus-within:ring-[#16A34A]"
+                <div
+                  className="gn-reveal group cursor-pointer rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition-shadow duration-300 hover:shadow-2xl hover:shadow-[#16A34A]/10 focus-within:ring-2 focus-within:ring-[#16A34A] motion-safe:hover:-translate-y-1 motion-safe:transition-transform"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#16A34A]/10 transition-colors duration-300 group-hover:bg-[#16A34A]">
                     <Icon
@@ -95,7 +89,7 @@ export default function ExploreSection() {
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
                     {description}
                   </p>
-                </motion.div>
+                </div>
               );
 
               // Every card here now has a real destination, so every card
