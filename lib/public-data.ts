@@ -80,3 +80,23 @@ const loadBranding = unstable_cache(async () => prisma.brandingConfig.findUnique
 export async function getBrandingCached() {
   try { return await loadBranding(); } catch { return null; }
 }
+
+// ── Learn (NERDC curriculum). Seeded content, read-only for the public. ──
+export const CURRICULUM_LEVELS = ["JSS1", "JSS2", "JSS3", "SS1", "SS2", "SS3"] as const;
+export type CurriculumLevelId = (typeof CURRICULUM_LEVELS)[number];
+const TERM_ORDER: Record<string, number> = { FIRST: 1, SECOND: 2, THIRD: 3 };
+
+/** One entry per (level, subject) with its number of topics: the cards on /learn. */
+export const getCurriculumOverviewCached = unstable_cache(async () => {
+  const rows = await prisma.curriculumTopic.groupBy({ by: ["level", "subject"], _count: { _all: true } });
+  return rows
+    .map((r) => ({ subject: r.subject, level: r.level as string, count: r._count._all }))
+    .sort((a, b) => CURRICULUM_LEVELS.indexOf(a.level as CurriculumLevelId) - CURRICULUM_LEVELS.indexOf(b.level as CurriculumLevelId) || a.subject.localeCompare(b.subject));
+}, ["curriculum-overview"], { revalidate: 3600 });
+
+/** Topics of one subject at one level, in teaching order (term, then week number). */
+export const getCurriculumTopicsCached = unstable_cache(async (level: CurriculumLevelId, subject: string) => {
+  const rows = await prisma.curriculumTopic.findMany({ where: { level, subject }, select: { id: true, title: true, term: true, week: true } });
+  const wk = (w: string) => { const n = parseInt(w, 10); return Number.isNaN(n) ? Number.MAX_SAFE_INTEGER : n; };
+  return rows.sort((a, b) => (TERM_ORDER[a.term] ?? 9) - (TERM_ORDER[b.term] ?? 9) || wk(a.week) - wk(b.week) || a.week.localeCompare(b.week));
+}, ["curriculum-topics"], { revalidate: 3600 });

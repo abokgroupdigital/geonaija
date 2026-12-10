@@ -1,4 +1,7 @@
-import { generateJSON, getProviderConfig } from "../ai/providers";
+import { usableModels } from "@/lib/si/config";
+import { getProvider } from "@/lib/si/providers";
+import { AIRouter } from "@/lib/si/router";
+import { extractJson } from "@/lib/si/json";
 
 export type VerificationDecision = "ACCEPT" | "REJECT" | "REVIEW";
 
@@ -34,8 +37,11 @@ const validateVerdict = (value: unknown): ModelVerdict => {
   return v as unknown as ModelVerdict;
 };
 
+const REVIEWER_SYSTEM = "You are an independent fact-checking reviewer. Evaluate evidence quality and whether it directly supports the proposed value.";
+
 export async function verifyCandidateChange(change: CandidateChange) {
-  const configs = ([1, 2, 3] as const).map((slot) => getProviderConfig(slot));
+  // The three configured model slots (AI_MODEL_1..3_*) are used as independent reviewers: a slot is never substituted for another.
+  const router = new AIRouter({ models: usableModels(), getProvider });
   const prompt = [
     "Independently assess this proposed factual data change using only the supplied evidence.",
     "Do not use model memory as proof. If evidence is insufficient, choose REVIEW.",
@@ -43,17 +49,15 @@ export async function verifyCandidateChange(change: CandidateChange) {
     JSON.stringify(change),
   ].join("\n\n");
 
-  const results = await Promise.all(configs.map(async (config, index) => {
-    if (!config) return { slot: index + 1, provider: null, verdict: null, error: "Provider not configured" };
+  const results = await Promise.all(([1, 2, 3] as const).map(async (slot) => {
+    const model = router.models.find((m) => m.slot === slot);
+    if (!model) return { slot, provider: null, verdict: null, error: "Provider not configured" };
     try {
-      const verdict = await generateJSON(config,
-        "You are an independent fact-checking reviewer. Evaluate evidence quality and whether it directly supports the proposed value.",
-        prompt,
-        validateVerdict,
-      );
-      return { slot: index + 1, provider: config.provider, verdict, error: null };
+      const response = await router.generateOnSlot(slot, { system: REVIEWER_SYSTEM, prompt, temperature: 0, maxOutputTokens: 600 });
+      const verdict = validateVerdict(extractJson(response.text));
+      return { slot, provider: model.provider, verdict, error: null };
     } catch (error) {
-      return { slot: index + 1, provider: config.provider, verdict: null, error: error instanceof Error ? error.message : "Verification failed" };
+      return { slot, provider: model.provider, verdict: null, error: error instanceof Error ? error.message : "Verification failed" };
     }
   }));
 

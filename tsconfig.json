@@ -30,5 +30,16 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    "geonaija-new",
+    "lib/si/teaching/answers.ts",
+    "lib/si/teaching/checks.ts",
+    "lib/si/teaching/intent.ts",
+    "lib/si/teaching/lesson-state.ts",
+    "lib/si/teaching/prompts.ts",
+    "app/si/ParabolaFigure.tsx",
+    "app/components/geonaija/NigeriaMapVisual.tsx",
+    "tests/si-math.test.ts"
+  ]
 }

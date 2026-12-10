@@ -33,8 +33,10 @@ export async function loadLearner(userId: string): Promise<FullLearner | null> {
   return out;
 }
 
+const isDue = (r: TopicRow, now: Date) => r.attempts >= 2 && ((r.nextReviewAt && r.nextReviewAt <= now) || r.mastery < 0.5) && r.mastery < 0.85;
+
 export function dueTopics(rows: TopicRow[], now = new Date()): string[] {
-  return rows.filter((r) => r.attempts >= 2 && ((r.nextReviewAt && r.nextReviewAt <= now) || r.mastery < 0.5) && r.mastery < 0.85).sort((a, b) => a.mastery - b.mastery).slice(0, 5).map((r) => r.topic);
+  return rows.filter((r) => isDue(r, now)).sort((a, b) => a.mastery - b.mastery).slice(0, 5).map((r) => r.topic);
 }
 
 /** What the tutor may know about THIS topic: how well it went before and which skills were missed. */
@@ -95,4 +97,53 @@ export function summarizeProgress(l: FullLearner, now = new Date()): ProgressVie
     revision: dueTopics(l.rows, now),
     weakSkills: l.skills.filter((s) => s.mastery < 0.5 && s.attempts >= 2).sort((a, b) => a.mastery - b.mastery).slice(0, 6).map((s) => s.topic.replace(SKILL_SEP, ": ")),
   };
+}
+
+/**
+ * What the student's own progress panel (app/si/ProgressPanel.tsx, served by /api/learning/progress) shows.
+ * Built from the same stored rows as `summarizeProgress` (which feeds /api/si/learning), grouped for display.
+ * While tracking is off nothing stored is used, so every list is empty.
+ */
+export interface ProgressSummary {
+  trackProgress: boolean; level: string | null;
+  current: { subject: string; topic: string } | null;
+  completed: { subject: string; topic: string }[];
+  revision: { subject: string; topic: string; why: string }[];
+  misunderstood: { subject: string; topic: string; notes: string[] }[];
+  scores: { subject: string; topic: string; percent: number; correct: number; attempts: number }[];
+}
+
+export async function getSummary(userId: string, now = new Date()): Promise<ProgressSummary> {
+  const l = await loadLearner(userId);
+  const empty: ProgressSummary = { trackProgress: l?.tracking ?? true, level: l?.level ?? null, current: null, completed: [], revision: [], misunderstood: [], scores: [] };
+  if (!l || !l.tracking) return empty;
+
+  const recent = [...l.rows].sort((a, b) => (b.lastPracticedAt?.getTime() ?? 0) - (a.lastPracticedAt?.getTime() ?? 0));
+  const groups = new Map<string, { subject: string; topic: string; notes: string[] }>();
+  for (const sk of l.skills.filter((x) => x.mastery < 0.5 && x.attempts >= 2).sort((a, b) => a.mastery - b.mastery)) {
+    const at = sk.topic.indexOf(SKILL_SEP);
+    const topic = sk.topic.slice(0, at), note = sk.topic.slice(at + SKILL_SEP.length);
+    const g = groups.get(`${sk.subject}|${topic}`) ?? { subject: sk.subject, topic, notes: [] };
+    if (g.notes.length < 3) g.notes.push(note);
+    groups.set(`${sk.subject}|${topic}`, g);
+  }
+  return {
+    ...empty,
+    current: recent[0] ? { subject: recent[0].subject, topic: recent[0].topic } : null,
+    completed: l.rows.filter((r) => r.mastery >= 0.85 && r.attempts >= 3).slice(0, 10).map((r) => ({ subject: r.subject, topic: r.topic })),
+    revision: l.rows.filter((r) => isDue(r, now)).sort((a, b) => a.mastery - b.mastery).slice(0, 5)
+      .map((r) => ({ subject: r.subject, topic: r.topic, why: r.mastery < 0.5 ? "needs more practice" : "due for review" })),
+    misunderstood: [...groups.values()].slice(0, 5),
+    scores: recent.slice(0, 8).map((r) => ({ subject: r.subject, topic: r.topic, percent: Math.round(r.mastery * 100), correct: r.correct, attempts: r.attempts })),
+  };
+}
+
+/** Switch progress tracking on or off (the student's own setting). Off = nothing new is stored and stored data is not used. */
+export async function setTracking(userId: string, trackProgress: boolean): Promise<void> {
+  await setLearning(userId, { trackProgress });
+}
+
+/** Erase every stored learning record for this student (topics, skills and the stored level). */
+export async function eraseProgress(userId: string): Promise<{ records: number }> {
+  return { records: await clearLearning(userId) };
 }

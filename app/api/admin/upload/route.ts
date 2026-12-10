@@ -28,7 +28,8 @@ export async function POST(request: Request) {
 
     const bytes = Buffer.from(await file.arrayBuffer());
     const key = `${category.toLowerCase().replace(/[^a-z0-9-]/g, "-")}/${Date.now()}-${randomUUID()}.${ext}`;
-    const endpoint = `${supabaseUrl.replace(/\\/$/, "")}/storage/v1/object/${bucket}/${key}`;
+    const baseUrl = supabaseUrl.trim().replace(/\/+$/, ""); // drop any trailing slash(es) so the paths below join cleanly
+    const endpoint = `${baseUrl}/storage/v1/object/${bucket}/${key}`;
     const response = await fetch(endpoint, {
       method: "POST",
       headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": file.type, "x-upsert": "false" },
@@ -39,9 +40,9 @@ export async function POST(request: Request) {
       console.error("Supabase Storage upload failed:", response.status, detail);
       return NextResponse.json({ error: "Storage upload failed. Check that the bucket exists and server credentials are valid." }, { status: 502 });
     }
-    const url = `${supabaseUrl.replace(/\\/$/, "")}/storage/v1/object/public/${bucket}/${key}`;
+    const url = `${baseUrl}/storage/v1/object/public/${bucket}/${key}`;
     const media = await prisma.mediaItem.create({
-      data: { filename: file.name.slice(0, 255), url, category, altText: altText || null, fileSize: file.size },
+      data: { filename: file.name.slice(0, 255), url, category, description: altText || null, fileSize: file.size }, // MediaItem keeps alt text in `description` (same as resolvePhoto in app/admin/actions.ts)
     });
     return NextResponse.json({ success: true, url, mediaId: media.id });
   } catch (error) {

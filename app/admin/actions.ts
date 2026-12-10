@@ -9,7 +9,7 @@ import { cancelCycle, pauseCycle, runUpdateCycle } from "@/lib/updater/engine";
 import { audit, humanDecision, rollbackVersion } from "@/lib/updater/store";
 import { roleChangeError, ROLES } from "@/lib/access";
 import { deleteStoredImage, objectPath, storageConfig, uploadImage, validateImage } from "@/lib/storage";
-import { BrandingSchema, InstitutionSchema, MediaSchema, NewsSchema, MEDIA_CATEGORIES, PlaceCreateSchema, PlaceSchema, ResourceImageSchema, StateContentSchema, packSocialLinks, photoMetaError, slugify, uniqueSlug } from "@/lib/content";
+import { BrandingSchema, GovernorPhotoSchema, InstitutionSchema, MediaSchema, NewsSchema, MEDIA_CATEGORIES, PlaceCreateSchema, PlaceSchema, ResourceImageSchema, StateContentSchema, StatePhotoSchema, packSocialLinks, photoMetaError, slugify, uniqueSlug } from "@/lib/content";
 
 // Every action re-checks the admin role itself — never rely on the page having been guarded.
 export async function startCycleAction(formData: FormData) {
@@ -144,6 +144,69 @@ export async function saveStateContentAction(formData: FormData) {
   await prisma.state.update({ where: { id: d.stateId }, data });
   await audit(admin.id, "STATE_CONTENT_SAVED", "State", d.stateId, { banner: !!imageUrl, governor: d.governorName ?? null, governorPhoto: !!governorPhotoUrl });
   invalidatePublicContent(); revalidatePath("/admin/states");
+}
+
+/**
+ * Photo-only forms on /admin/content. The image itself is already uploaded (ImageUpload → /api/admin/upload, admin-only,
+ * registered in the media library) or typed as an address; these actions only record which photo a state / governor uses.
+ * Unlike saveStateContentAction they change nothing else on the state. A photo saved by an admin is APPROVED at once.
+ * Re-saving the photo that is already stored keeps its stored credit / licence / source when the form leaves them blank.
+ */
+const sameText = (a?: string | null, b?: string | null) => (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
+
+export async function saveStatePhotoAction(formData: FormData) {
+  const admin = await requireAdmin();
+  const d = StatePhotoSchema.parse(form(formData));
+  const row = await prisma.state.findUnique({ where: { id: d.stateId }, select: { imageUrl: true, imageCredit: true, imageLicense: true, imageSourceUrl: true } });
+  if (!row) return fail("Unknown state.");
+  const unchanged = !!d.imageUrl && d.imageUrl === row.imageUrl;
+  const credit = d.imageCredit ?? (unchanged ? row.imageCredit ?? undefined : undefined);
+  const license = d.imageLicense ?? (unchanged ? row.imageLicense ?? undefined : undefined);
+  const err = photoMetaError(d.imageUrl, credit, license);
+  if (err) return fail(err);
+  await prisma.state.update({
+    where: { id: d.stateId },
+    data: {
+      imageUrl: d.imageUrl ?? null,
+      imageCredit: d.imageUrl ? credit ?? null : null,
+      imageLicense: d.imageUrl ? license ?? null : null,
+      imageSourceUrl: d.imageUrl ? d.imageSourceUrl ?? (unchanged ? row.imageSourceUrl : null) : null,
+      imageStatus: d.imageUrl ? "APPROVED" : "NONE",
+      ...(unchanged ? {} : { imageAlt: null }), // alt text described the previous picture
+    },
+  });
+  await audit(admin.id, "STATE_PHOTO_SAVED", "State", d.stateId, { photo: !!d.imageUrl });
+  invalidatePublicContent(); revalidatePath("/admin/content"); revalidatePath("/admin/states");
+}
+
+export async function saveGovernorPhotoAction(formData: FormData) {
+  const admin = await requireAdmin();
+  const d = GovernorPhotoSchema.parse(form(formData));
+  const row = await prisma.state.findUnique({ where: { id: d.stateId }, select: { governorName: true, governorPhotoUrl: true, governorPhotoCredit: true, governorPhotoLicense: true, governorPhotoSourceUrl: true } });
+  if (!row) return fail("Unknown state.");
+  const unchanged = !!d.photoUrl && d.photoUrl === row.governorPhotoUrl;
+  // A stored portrait belongs to the governor it was approved for. Never re-label someone else's portrait as the new governor's.
+  if (unchanged && row.governorName && !sameText(row.governorName, d.governorName)) {
+    return fail("The governor's name has changed. Upload a portrait of the new governor (or remove the old photo) before saving.");
+  }
+  const credit = d.credit ?? (unchanged ? row.governorPhotoCredit ?? undefined : undefined);
+  const license = d.license ?? (unchanged ? row.governorPhotoLicense ?? undefined : undefined);
+  const err = photoMetaError(d.photoUrl, credit, license);
+  if (err) return fail(err);
+  await prisma.state.update({
+    where: { id: d.stateId },
+    data: {
+      governorName: d.governorName,
+      governorPhotoUrl: d.photoUrl ?? null,
+      governorPhotoCredit: d.photoUrl ? credit ?? null : null,
+      governorPhotoLicense: d.photoUrl ? license ?? null : null,
+      governorPhotoSourceUrl: d.photoUrl ? d.sourceUrl ?? (unchanged ? row.governorPhotoSourceUrl : null) : null,
+      governorPhotoStatus: d.photoUrl ? "APPROVED" : "NONE",
+      governorPhotoFor: d.photoUrl ? d.governorName : null,
+    },
+  });
+  await audit(admin.id, "GOVERNOR_PHOTO_SAVED", "State", d.stateId, { governor: d.governorName, photo: !!d.photoUrl });
+  invalidatePublicContent(); revalidatePath("/admin/content"); revalidatePath("/admin/states");
 }
 
 export async function savePlaceAction(formData: FormData) {

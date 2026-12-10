@@ -122,6 +122,23 @@ export const StateContentSchema = z.object({
   industries: lines, majorRoads: lines, airports: lines, railways: lines, waterways: lines, governmentOffices: lines,
 });
 
+/** The two photo-only forms on /admin/content (they never touch the rest of the state profile). */
+export const StatePhotoSchema = z.object({
+  stateId: z.string().min(1),
+  imageUrl: imageUrlField,
+  imageCredit: optText(200),
+  imageLicense: optText(200),
+  imageSourceUrl: httpsUrl,
+});
+export const GovernorPhotoSchema = z.object({
+  stateId: z.string().min(1),
+  governorName: z.string().trim().min(1, "Enter the governor's name.").max(120),
+  photoUrl: imageUrlField,
+  credit: optText(200),
+  license: optText(200),
+  sourceUrl: httpsUrl,
+});
+
 export const PLACE_KINDS = ["ATTRACTION", "FESTIVAL", "INDUSTRY", "UNIVERSITY"] as const;
 export const PLACE_KIND_LABEL: Record<(typeof PLACE_KINDS)[number], string> = { ATTRACTION: "Tourist attraction", FESTIVAL: "Cultural festival", INDUSTRY: "Industry / landmark site", UNIVERSITY: "Higher institution" };
 
