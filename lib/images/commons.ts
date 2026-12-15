@@ -140,8 +140,18 @@ export function personSearchName(name: string): string {
   return name.replace(/\([^)]*\)/g, " ").replace(/\b(dr|prof|engr|chief|alhaji|alh|mallam|sen|hon|barr|rev|sir|dame|arc|mr|mrs|ms)\.?(?=\s)/gi, " ").replace(/\s+/g, " ").trim();
 }
 
-export function queriesFor(kind: "ATTRACTION" | "UNIVERSITY" | "BANNER" | "GOVERNOR", name: string, state: string, capital?: string): string[] {
-  if (kind === "GOVERNOR") { const n = personSearchName(name); return [`${n} governor ${state}`, `${n} Nigeria`, n]; }
+export function queriesFor(kind: "ATTRACTION" | "UNIVERSITY" | "BANNER" | "GOVERNOR" | "GOVERNMENT_HOUSE", name: string, state: string, capital?: string): string[] {
+  if (kind === "GOVERNOR") {
+    const n = personSearchName(name);
+    // The FCT has no governor: it is run by a Minister appointed by the President, and that is how Commons describes him.
+    if (/^federal capital territory$/i.test(state.trim())) return [`${n} Minister Federal Capital Territory`, `${n} Nigeria`, n];
+    return [`${n} governor ${state}`, `${n} Nigeria`, n];
+  }
+  if (kind === "GOVERNMENT_HOUSE") {
+    // The FCT is run from the FCT Administration headquarters; states have a Government House in their capital.
+    if (/^federal capital territory$/i.test(state.trim())) return ["Federal Capital Territory Administration Abuja", "FCT Administration headquarters Abuja", "FCTA Secretariat Abuja"];
+    return [`Government House ${capital ?? ""} ${state} Nigeria`.replace(/\s+/g, " "), `${state} State Government House`, capital ? `Government House ${capital}` : ""].filter(Boolean);
+  }
   if (kind === "BANNER") return [`${state} State Nigeria`, capital ? `${capital} Nigeria` : ""].filter(Boolean);
   return [`${name} ${state} Nigeria`, `${name} Nigeria`];
 }

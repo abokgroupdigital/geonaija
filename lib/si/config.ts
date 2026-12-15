@@ -108,7 +108,12 @@ export function validateModelConfigs(env: NodeJS.ProcessEnv = process.env): { is
     const provider = (provRaw || DEFAULT_PROVIDER[slot]) as ProviderId;
     if (!PROVIDERS.includes(provider)) { issues.push({ slot, level: "error", message: `AI_MODEL_${slot}_PROVIDER "${provRaw}" is not one of ${PROVIDERS.join(", ")}.` }); continue; }
     const hasKey = Boolean((env[`AI_MODEL_${slot}_API_KEY`] ?? "").trim() || (env[PROVIDER_KEY_ENV[provider]] ?? "").trim());
-    if (!hasKey) issues.push({ slot, level: "error", message: `Slot ${slot} (${provider}) has no API key: set AI_MODEL_${slot}_API_KEY or ${PROVIDER_KEY_ENV[provider]}.` });
+    // A blank provider is not an error (the slot falls back to a default), but it is the most common reason a correct key is ignored.
+    if (!provRaw) issues.push({ slot, level: hasKey ? "warning" : "error", message: `AI_MODEL_${slot}_PROVIDER is not set, so slot ${slot} assumes "${provider}". Set it explicitly (${PROVIDERS.join(", ")}); a key for a different provider is not used.` });
+    if (!hasKey) {
+      const others = (Object.keys(PROVIDER_KEY_ENV) as ProviderId[]).filter((p) => p !== provider && (env[PROVIDER_KEY_ENV[p]] ?? "").trim());
+      issues.push({ slot, level: "error", message: `Slot ${slot} (${provider}) has no API key: set AI_MODEL_${slot}_API_KEY or ${PROVIDER_KEY_ENV[provider]}.${others.length ? ` A key for ${others.join(", ")} is present: if that is the provider you meant, set AI_MODEL_${slot}_PROVIDER=${others[0]}.` : ""}` });
+    }
     if (provider === "openrouter" && !name.includes("/")) issues.push({ slot, level: "warning", message: `OpenRouter model names look like "vendor/model"; "${name}" has no "/".` });
     if (provider === "google" && /^models\//.test(name)) issues.push({ slot, level: "warning", message: `Use the bare Gemini model name (e.g. "gemini-2.5-flash"), without the "models/" prefix.` });
     if (/\s/.test(name)) issues.push({ slot, level: "error", message: `AI_MODEL_${slot}_NAME contains whitespace.` });

@@ -110,3 +110,8 @@ test("governor matching: full name + context required, namesakes and first-name-
   // places still exclude portraits
   assert.equal(pickBest([cand("Zuma Rock portrait.jpg")], "Zuma Rock"), null);
 });
+
+test("FCT: the portrait search asks for the Minister (the FCT has no governor); every state's search is unchanged", () => {
+  assert.deepEqual(queriesFor("GOVERNOR", "Nyesom Wike", "Federal Capital Territory"), ["Nyesom Wike Minister Federal Capital Territory", "Nyesom Wike Nigeria", "Nyesom Wike"]);
+  assert.deepEqual(queriesFor("GOVERNOR", "Abba Kabir Yusuf", "Kano"), ["Abba Kabir Yusuf governor Kano", "Abba Kabir Yusuf Nigeria", "Abba Kabir Yusuf"]);
+});

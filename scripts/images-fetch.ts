@@ -1,7 +1,7 @@
 /* Proposes free-licence photos from Wikimedia Commons. Nothing is shown on the site until you approve it.
  *   npm run images:fetch                              all states (slow: ~1 s per item, be patient)
  *   npm run images:fetch -- --state Kano              one state
- *   npm run images:fetch -- --kind governors|banner|attractions|universities
+ *   npm run images:fetch -- --kind governors|government-houses|banner|attractions|universities
  *   npm run images:fetch -- --limit 20 --dry          preview only, nothing saved
  *   npm run images:fetch -- --retry-rejected
  */
@@ -14,7 +14,7 @@ const flag = (n: string) => process.argv.includes(`--${n}`);
 
 async function main() {
   const kind = arg("kind");
-  const kinds = kind === "governors" ? ["GOVERNOR" as const] : kind === "banner" ? ["BANNER" as const] : kind === "attractions" ? ["ATTRACTION" as const] : kind === "universities" ? ["UNIVERSITY" as const] : undefined;
+  const kinds = kind === "governors" ? ["GOVERNOR" as const] : kind === "government-houses" ? ["GOVERNMENT_HOUSE" as const] : kind === "banner" ? ["BANNER" as const] : kind === "attractions" ? ["ATTRACTION" as const] : kind === "universities" ? ["UNIVERSITY" as const] : undefined;
   const limit = arg("limit") ? Number(arg("limit")) : undefined;
   console.log(`Searching Wikimedia Commons${flag("dry") ? " (dry run — nothing saved)" : ""}…\n`);
   const r = await proposeImages({ stateName: arg("state"), kinds, limit, dry: flag("dry"), retryRejected: flag("retry-rejected"), log: (m) => console.log(m) });

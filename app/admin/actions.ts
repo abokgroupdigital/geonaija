@@ -9,7 +9,7 @@ import { cancelCycle, pauseCycle, runUpdateCycle } from "@/lib/updater/engine";
 import { audit, humanDecision, rollbackVersion } from "@/lib/updater/store";
 import { roleChangeError, ROLES } from "@/lib/access";
 import { deleteStoredImage, objectPath, storageConfig, uploadImage, validateImage } from "@/lib/storage";
-import { BrandingSchema, GovernorPhotoSchema, InstitutionSchema, MediaSchema, NewsSchema, MEDIA_CATEGORIES, PlaceCreateSchema, PlaceSchema, ResourceImageSchema, StateContentSchema, StatePhotoSchema, packSocialLinks, photoMetaError, slugify, uniqueSlug } from "@/lib/content";
+import { BrandingSchema, GovernmentHousePhotoSchema, GovernorPhotoSchema, InstitutionSchema, MediaSchema, NewsSchema, MEDIA_CATEGORIES, PlaceCreateSchema, PlaceSchema, ResourceImageSchema, StateContentSchema, StatePhotoSchema, packSocialLinks, photoMetaError, slugify, uniqueSlug } from "@/lib/content";
 
 // Every action re-checks the admin role itself — never rely on the page having been guarded.
 export async function startCycleAction(formData: FormData) {
@@ -81,13 +81,14 @@ export async function toggleSourceAction(formData: FormData) {
 
 export async function reviewImageAction(formData: FormData) {
   const admin = await requireAdmin();
-  const kind = z.enum(["state", "place", "governor"]).parse(formData.get("kind"));
+  const kind = z.enum(["state", "place", "governor", "governmentHouse"]).parse(formData.get("kind"));
   const id = z.string().min(1).parse(formData.get("id"));
   const status = z.enum(["APPROVED", "REJECTED"]).parse(formData.get("status"));
   if (kind === "governor") await prisma.state.update({ where: { id }, data: { governorPhotoStatus: status } });
+  else if (kind === "governmentHouse") await prisma.state.update({ where: { id }, data: { governmentHousePhotoStatus: status } });
   else if (kind === "state") await prisma.state.update({ where: { id }, data: { imageStatus: status } });
   else await prisma.place.update({ where: { id }, data: { imageStatus: status } });
-  await audit(admin.id, `IMAGE_${status}`, kind === "state" ? "State" : "Place", id);
+  await audit(admin.id, `IMAGE_${status}`, kind === "place" ? "Place" : "State", id);
   revalidatePath("/admin/images");
   invalidatePublicContent(); // approved / applied / rolled-back data is public
 }
@@ -207,6 +208,31 @@ export async function saveGovernorPhotoAction(formData: FormData) {
   });
   await audit(admin.id, "GOVERNOR_PHOTO_SAVED", "State", d.stateId, { governor: d.governorName, photo: !!d.photoUrl });
   invalidatePublicContent(); revalidatePath("/admin/content"); revalidatePath("/admin/states");
+}
+
+/** The Government House photo under a state's contact address (the FCT Administration headquarters for the FCT). Same rules as the governor photo. */
+export async function saveGovernmentHousePhotoAction(formData: FormData) {
+  const admin = await requireAdmin();
+  const d = GovernmentHousePhotoSchema.parse(form(formData));
+  const row = await prisma.state.findUnique({ where: { id: d.stateId }, select: { governmentHousePhotoUrl: true, governmentHousePhotoCredit: true, governmentHousePhotoLicense: true, governmentHousePhotoSourceUrl: true } });
+  if (!row) return fail("Unknown state.");
+  const unchanged = !!d.photoUrl && d.photoUrl === row.governmentHousePhotoUrl;
+  const credit = d.credit ?? (unchanged ? row.governmentHousePhotoCredit ?? undefined : undefined);
+  const license = d.license ?? (unchanged ? row.governmentHousePhotoLicense ?? undefined : undefined);
+  const err = photoMetaError(d.photoUrl, credit, license);
+  if (err) return fail(err);
+  await prisma.state.update({
+    where: { id: d.stateId },
+    data: {
+      governmentHousePhotoUrl: d.photoUrl ?? null,
+      governmentHousePhotoCredit: d.photoUrl ? credit ?? null : null,
+      governmentHousePhotoLicense: d.photoUrl ? license ?? null : null,
+      governmentHousePhotoSourceUrl: d.photoUrl ? d.sourceUrl ?? (unchanged ? row.governmentHousePhotoSourceUrl : null) : null,
+      governmentHousePhotoStatus: d.photoUrl ? "APPROVED" : "NONE",
+    },
+  });
+  await audit(admin.id, "GOVERNMENT_HOUSE_PHOTO_SAVED", "State", d.stateId, { photo: !!d.photoUrl });
+  invalidatePublicContent(); revalidatePath("/admin/content");
 }
 
 export async function savePlaceAction(formData: FormData) {

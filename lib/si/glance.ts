@@ -3,6 +3,7 @@ import { loadHomeCards } from "@/lib/si/homepage-db";
 import type { HomeCard } from "@/lib/si/homepage-assets";
 import type { ActivityId } from "@/lib/si/activities";
 import { ALL_STATES } from "@/lib/states-index";
+import { NIGERIA_POPULATION } from "@/lib/state-facts";
 
 /** Server-side data for the SI side panel and discovery cards. Everything comes from the database; failures degrade to empty values. */
 export interface SiPageData {
@@ -43,14 +44,13 @@ export async function loadSiPageData(): Promise<SiPageData> {
 
   const cards = await loadHomeCards().catch(() => [] as HomeCard[]);
 
-  const known = rows.filter((r) => r.population > 0);
   const land = rows.filter((r) => r.landAreaKm2 > 0);
   return {
     states: rows.length > 0 ? rows.map((r) => r.name) : FALLBACK_STATE_NAMES,
-    // Only a complete sum is shown: a partial total would understate the population.
+    // The national population is an estimate (lib/state-facts.ts). It is not the sum of the state records, which hold the 2006 census counts.
     glance: rows.length > 0
-      ? { states: rows.length, population: known.length === rows.length ? known.reduce((a, r) => a + r.population, 0) : null, landAreaKm2: land.length === rows.length ? land.reduce((a, r) => a + r.landAreaKm2, 0) : null }
-      : { states: FALLBACK_STATE_NAMES.length, population: null, landAreaKm2: null },
+      ? { states: rows.length, population: NIGERIA_POPULATION.value, landAreaKm2: land.length === rows.length ? land.reduce((a, r) => a + r.landAreaKm2, 0) : null }
+      : { states: FALLBACK_STATE_NAMES.length, population: NIGERIA_POPULATION.value, landAreaKm2: null },
     cards, popular,
   };
 }

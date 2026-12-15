@@ -12,13 +12,13 @@ const states = [
     capital: "Uyo",
     geopoliticalZone: "SOUTH_SOUTH" as const,
     dateCreated: "September 23, 1987",
-    population: 3178950,
+    population: 3902051,
     landAreaKm2: 7081,
     governorName: "Umo Eno",
     governorProfile:
       "Pastor Umo Bassey Eno (APC, born 24 April 1964) has served as Governor of Akwa Ibom State since May 2023. A clergyman and businessman before politics, he previously served as the state's Commissioner for Lands and Water Resources. His administration runs the 'ARISE Agenda' and presented a ₦1.39 trillion 2026 budget without new borrowing.",
     history:
-      "Akwa Ibom State was created on 23 September 1987 from the former Cross River State. Its official 2006 census population was 3,178,950. A coastal state bordering Cross River, Rivers, and Abia, it is among Nigeria's leading oil-producing states.",
+      "Akwa Ibom State was created on 23 September 1987 from the former Cross River State. Its official 2006 census population was 3,902,051. A coastal state bordering Cross River, Rivers, and Abia, it is among Nigeria's leading oil-producing states.",
     contactAddress: "Akwa Ibom State Government House, Uyo",
     contactPhone: null,
     contactEmail: null,

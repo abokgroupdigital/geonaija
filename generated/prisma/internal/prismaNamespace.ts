@@ -427,7 +427,10 @@ export const ModelName = {
   BrandingConfig: 'BrandingConfig',
   SiConversation: 'SiConversation',
   SiMessage: 'SiMessage',
-  HomepageAsset: 'HomepageAsset'
+  HomepageAsset: 'HomepageAsset',
+  LocalGovernmentArea: 'LocalGovernmentArea',
+  StateFaq: 'StateFaq',
+  StateReference: 'StateReference'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -443,7 +446,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "state" | "resource" | "place" | "contactMessage" | "curriculumTopic" | "profile" | "referral" | "business" | "aiRequest" | "learningProfile" | "masteryRecord" | "studyPlan" | "knowledgeDocument" | "documentChunk" | "project" | "projectExport" | "dataSource" | "sourceSnapshot" | "updateCycle" | "proposedChange" | "verificationResult" | "dataVersion" | "reviewAction" | "updateLog" | "auditLog" | "newsArticle" | "mediaItem" | "brandingConfig" | "siConversation" | "siMessage" | "homepageAsset"
+    modelProps: "state" | "resource" | "place" | "contactMessage" | "curriculumTopic" | "profile" | "referral" | "business" | "aiRequest" | "learningProfile" | "masteryRecord" | "studyPlan" | "knowledgeDocument" | "documentChunk" | "project" | "projectExport" | "dataSource" | "sourceSnapshot" | "updateCycle" | "proposedChange" | "verificationResult" | "dataVersion" | "reviewAction" | "updateLog" | "auditLog" | "newsArticle" | "mediaItem" | "brandingConfig" | "siConversation" | "siMessage" | "homepageAsset" | "localGovernmentArea" | "stateFaq" | "stateReference"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2741,6 +2744,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LocalGovernmentArea: {
+      payload: Prisma.$LocalGovernmentAreaPayload<ExtArgs>
+      fields: Prisma.LocalGovernmentAreaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LocalGovernmentAreaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalGovernmentAreaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LocalGovernmentAreaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalGovernmentAreaPayload>
+        }
+        findFirst: {
+          args: Prisma.LocalGovernmentAreaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalGovernmentAreaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LocalGovernmentAreaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalGovernmentAreaPayload>
+        }
+        findMany: {
+          args: Prisma.LocalGovernmentAreaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalGovernmentAreaPayload>[]
+        }
+        create: {
+          args: Prisma.LocalGovernmentAreaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalGovernmentAreaPayload>
+        }
+        createMany: {
+          args: Prisma.LocalGovernmentAreaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LocalGovernmentAreaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalGovernmentAreaPayload>[]
+        }
+        delete: {
+          args: Prisma.LocalGovernmentAreaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalGovernmentAreaPayload>
+        }
+        update: {
+          args: Prisma.LocalGovernmentAreaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalGovernmentAreaPayload>
+        }
+        deleteMany: {
+          args: Prisma.LocalGovernmentAreaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LocalGovernmentAreaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LocalGovernmentAreaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalGovernmentAreaPayload>[]
+        }
+        upsert: {
+          args: Prisma.LocalGovernmentAreaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LocalGovernmentAreaPayload>
+        }
+        aggregate: {
+          args: Prisma.LocalGovernmentAreaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLocalGovernmentArea>
+        }
+        groupBy: {
+          args: Prisma.LocalGovernmentAreaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocalGovernmentAreaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LocalGovernmentAreaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LocalGovernmentAreaCountAggregateOutputType> | number
+        }
+      }
+    }
+    StateFaq: {
+      payload: Prisma.$StateFaqPayload<ExtArgs>
+      fields: Prisma.StateFaqFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StateFaqFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateFaqPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StateFaqFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateFaqPayload>
+        }
+        findFirst: {
+          args: Prisma.StateFaqFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateFaqPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StateFaqFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateFaqPayload>
+        }
+        findMany: {
+          args: Prisma.StateFaqFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateFaqPayload>[]
+        }
+        create: {
+          args: Prisma.StateFaqCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateFaqPayload>
+        }
+        createMany: {
+          args: Prisma.StateFaqCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StateFaqCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateFaqPayload>[]
+        }
+        delete: {
+          args: Prisma.StateFaqDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateFaqPayload>
+        }
+        update: {
+          args: Prisma.StateFaqUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateFaqPayload>
+        }
+        deleteMany: {
+          args: Prisma.StateFaqDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StateFaqUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StateFaqUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateFaqPayload>[]
+        }
+        upsert: {
+          args: Prisma.StateFaqUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateFaqPayload>
+        }
+        aggregate: {
+          args: Prisma.StateFaqAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStateFaq>
+        }
+        groupBy: {
+          args: Prisma.StateFaqGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StateFaqGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StateFaqCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StateFaqCountAggregateOutputType> | number
+        }
+      }
+    }
+    StateReference: {
+      payload: Prisma.$StateReferencePayload<ExtArgs>
+      fields: Prisma.StateReferenceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StateReferenceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateReferencePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StateReferenceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateReferencePayload>
+        }
+        findFirst: {
+          args: Prisma.StateReferenceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateReferencePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StateReferenceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateReferencePayload>
+        }
+        findMany: {
+          args: Prisma.StateReferenceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateReferencePayload>[]
+        }
+        create: {
+          args: Prisma.StateReferenceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateReferencePayload>
+        }
+        createMany: {
+          args: Prisma.StateReferenceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StateReferenceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateReferencePayload>[]
+        }
+        delete: {
+          args: Prisma.StateReferenceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateReferencePayload>
+        }
+        update: {
+          args: Prisma.StateReferenceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateReferencePayload>
+        }
+        deleteMany: {
+          args: Prisma.StateReferenceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StateReferenceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StateReferenceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateReferencePayload>[]
+        }
+        upsert: {
+          args: Prisma.StateReferenceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StateReferencePayload>
+        }
+        aggregate: {
+          args: Prisma.StateReferenceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStateReference>
+        }
+        groupBy: {
+          args: Prisma.StateReferenceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StateReferenceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StateReferenceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StateReferenceCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2828,6 +3053,21 @@ export const StateScalarFieldEnum = {
   imageLicense: 'imageLicense',
   imageSourceUrl: 'imageSourceUrl',
   imageStatus: 'imageStatus',
+  governmentHousePhotoUrl: 'governmentHousePhotoUrl',
+  governmentHousePhotoCredit: 'governmentHousePhotoCredit',
+  governmentHousePhotoLicense: 'governmentHousePhotoLicense',
+  governmentHousePhotoSourceUrl: 'governmentHousePhotoSourceUrl',
+  governmentHousePhotoStatus: 'governmentHousePhotoStatus',
+  populationYear: 'populationYear',
+  populationBasis: 'populationBasis',
+  populationSource: 'populationSource',
+  populationSourceUrl: 'populationSourceUrl',
+  populationVerifiedAt: 'populationVerifiedAt',
+  landAreaSource: 'landAreaSource',
+  landAreaVerifiedAt: 'landAreaVerifiedAt',
+  majorTowns: 'majorTowns',
+  neighbouringStates: 'neighbouringStates',
+  editorialNotes: 'editorialNotes',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -3317,6 +3557,50 @@ export const HomepageAssetScalarFieldEnum = {
 } as const
 
 export type HomepageAssetScalarFieldEnum = (typeof HomepageAssetScalarFieldEnum)[keyof typeof HomepageAssetScalarFieldEnum]
+
+
+export const LocalGovernmentAreaScalarFieldEnum = {
+  id: 'id',
+  stateId: 'stateId',
+  name: 'name',
+  headquarters: 'headquarters',
+  note: 'note',
+  sortOrder: 'sortOrder',
+  isPublished: 'isPublished',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LocalGovernmentAreaScalarFieldEnum = (typeof LocalGovernmentAreaScalarFieldEnum)[keyof typeof LocalGovernmentAreaScalarFieldEnum]
+
+
+export const StateFaqScalarFieldEnum = {
+  id: 'id',
+  stateId: 'stateId',
+  question: 'question',
+  answer: 'answer',
+  sortOrder: 'sortOrder',
+  isPublished: 'isPublished',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StateFaqScalarFieldEnum = (typeof StateFaqScalarFieldEnum)[keyof typeof StateFaqScalarFieldEnum]
+
+
+export const StateReferenceScalarFieldEnum = {
+  id: 'id',
+  stateId: 'stateId',
+  label: 'label',
+  publisher: 'publisher',
+  url: 'url',
+  accessedOn: 'accessedOn',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type StateReferenceScalarFieldEnum = (typeof StateReferenceScalarFieldEnum)[keyof typeof StateReferenceScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -3869,6 +4153,9 @@ export type GlobalOmitConfig = {
   siConversation?: Prisma.SiConversationOmit
   siMessage?: Prisma.SiMessageOmit
   homepageAsset?: Prisma.HomepageAssetOmit
+  localGovernmentArea?: Prisma.LocalGovernmentAreaOmit
+  stateFaq?: Prisma.StateFaqOmit
+  stateReference?: Prisma.StateReferenceOmit
 }
 
 /* Types for Logging */

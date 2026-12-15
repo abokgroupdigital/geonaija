@@ -5,6 +5,19 @@
  */
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
+
+  // AI and analytics configuration: reported first, so it is visible even when the database check below returns early.
+  try {
+    const { aiStartupReport } = await import("./lib/si/startup-check");
+    const { resolveGaId } = await import("./lib/analytics");
+    const ai = aiStartupReport();
+    for (const l of ai.lines) {
+      const log = l.level === "error" ? console.error : l.level === "warn" ? console.warn : console.log;
+      log(`[GeoNaija] ${{ ok: "✓", warn: "⚠", error: "✖" }[l.level]} ${l.text}`);
+    }
+    const ga = resolveGaId(process.env.NEXT_PUBLIC_GA_ID);
+    if (ga.warning) console.warn(`[GeoNaija] ⚠ ${ga.warning}`);
+  } catch { /* diagnostics must never stop the server from starting */ }
   const { classifyDbError, DB_ADVICE } = await import("./lib/db-health");
   try {
     const { default: prisma } = await import("./lib/prisma");

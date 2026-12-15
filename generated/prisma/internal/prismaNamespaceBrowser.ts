@@ -81,7 +81,10 @@ export const ModelName = {
   BrandingConfig: 'BrandingConfig',
   SiConversation: 'SiConversation',
   SiMessage: 'SiMessage',
-  HomepageAsset: 'HomepageAsset'
+  HomepageAsset: 'HomepageAsset',
+  LocalGovernmentArea: 'LocalGovernmentArea',
+  StateFaq: 'StateFaq',
+  StateReference: 'StateReference'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -148,6 +151,21 @@ export const StateScalarFieldEnum = {
   imageLicense: 'imageLicense',
   imageSourceUrl: 'imageSourceUrl',
   imageStatus: 'imageStatus',
+  governmentHousePhotoUrl: 'governmentHousePhotoUrl',
+  governmentHousePhotoCredit: 'governmentHousePhotoCredit',
+  governmentHousePhotoLicense: 'governmentHousePhotoLicense',
+  governmentHousePhotoSourceUrl: 'governmentHousePhotoSourceUrl',
+  governmentHousePhotoStatus: 'governmentHousePhotoStatus',
+  populationYear: 'populationYear',
+  populationBasis: 'populationBasis',
+  populationSource: 'populationSource',
+  populationSourceUrl: 'populationSourceUrl',
+  populationVerifiedAt: 'populationVerifiedAt',
+  landAreaSource: 'landAreaSource',
+  landAreaVerifiedAt: 'landAreaVerifiedAt',
+  majorTowns: 'majorTowns',
+  neighbouringStates: 'neighbouringStates',
+  editorialNotes: 'editorialNotes',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -637,6 +655,50 @@ export const HomepageAssetScalarFieldEnum = {
 } as const
 
 export type HomepageAssetScalarFieldEnum = (typeof HomepageAssetScalarFieldEnum)[keyof typeof HomepageAssetScalarFieldEnum]
+
+
+export const LocalGovernmentAreaScalarFieldEnum = {
+  id: 'id',
+  stateId: 'stateId',
+  name: 'name',
+  headquarters: 'headquarters',
+  note: 'note',
+  sortOrder: 'sortOrder',
+  isPublished: 'isPublished',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LocalGovernmentAreaScalarFieldEnum = (typeof LocalGovernmentAreaScalarFieldEnum)[keyof typeof LocalGovernmentAreaScalarFieldEnum]
+
+
+export const StateFaqScalarFieldEnum = {
+  id: 'id',
+  stateId: 'stateId',
+  question: 'question',
+  answer: 'answer',
+  sortOrder: 'sortOrder',
+  isPublished: 'isPublished',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StateFaqScalarFieldEnum = (typeof StateFaqScalarFieldEnum)[keyof typeof StateFaqScalarFieldEnum]
+
+
+export const StateReferenceScalarFieldEnum = {
+  id: 'id',
+  stateId: 'stateId',
+  label: 'label',
+  publisher: 'publisher',
+  url: 'url',
+  accessedOn: 'accessedOn',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type StateReferenceScalarFieldEnum = (typeof StateReferenceScalarFieldEnum)[keyof typeof StateReferenceScalarFieldEnum]
 
 
 export const SortOrder = {

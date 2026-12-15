@@ -3,7 +3,7 @@ import { buildSearchUrl, creditFor, parseCommonsResponse, personSearchName, pick
 
 export interface FetchOptions {
   stateName?: string;
-  kinds?: ("BANNER" | "ATTRACTION" | "UNIVERSITY" | "GOVERNOR")[];
+  kinds?: ("BANNER" | "ATTRACTION" | "UNIVERSITY" | "GOVERNOR" | "GOVERNMENT_HOUSE")[];
   limit?: number;
   dry?: boolean;
   retryRejected?: boolean;
@@ -11,6 +11,16 @@ export interface FetchOptions {
   sleep?: (ms: number) => Promise<void>;
   delayMs?: number;
   log?: (m: string) => void;
+}
+
+/** The phrase a Government House photo's text must match. */
+export const houseSearchName = (stateName: string) => (/^federal capital territory$/i.test(stateName.trim()) ? "Federal Capital Territory Administration" : "Government House");
+
+/** Words (any one) that tie a photo to THIS state: its name and its capital's, without generic words. */
+export function governmentHouseContext(state: { name: string; capital: string }): string[] {
+  const generic = new Set(["state", "of", "the", "federal", "capital", "territory"]);
+  const words = `${state.name} ${state.capital}`.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w && !generic.has(w));
+  return /^federal capital territory$/i.test(state.name.trim()) ? [...new Set([...words, "fct", "fcta", "abuja"])] : [...new Set(words)];
 }
 
 export interface FetchReport { proposed: number; noMatch: number; skipped: number; errors: number; lines: string[] }
@@ -33,7 +43,7 @@ export async function proposeImages(opts: FetchOptions = {}): Promise<FetchRepor
   const f = opts.fetchImpl ?? fetch;
   const sleep = opts.sleep ?? ((ms: number) => new Promise((r) => setTimeout(r, ms)));
   const delay = opts.delayMs ?? 400;
-  const kinds = opts.kinds ?? ["BANNER", "GOVERNOR", "ATTRACTION", "UNIVERSITY"];
+  const kinds = opts.kinds ?? ["BANNER", "GOVERNOR", "GOVERNMENT_HOUSE", "ATTRACTION", "UNIVERSITY"];
   const log = opts.log ?? (() => {});
   const report: FetchReport = { proposed: 0, noMatch: 0, skipped: 0, errors: 0, lines: [] };
   let budget = opts.limit ?? Infinity;
@@ -42,7 +52,7 @@ export async function proposeImages(opts: FetchOptions = {}): Promise<FetchRepor
   const redo = (s: string) => s === "NONE" || (opts.retryRejected && s === "REJECTED");
   const redoGov = redo;
 
-  const attempt = async (kind: "BANNER" | "ATTRACTION" | "UNIVERSITY" | "GOVERNOR", name: string, state: { name: string; capital: string }, save: (c: Candidate) => Promise<void>) => {
+  const attempt = async (kind: "BANNER" | "ATTRACTION" | "UNIVERSITY" | "GOVERNOR" | "GOVERNMENT_HOUSE", name: string, state: { name: string; capital: string }, save: (c: Candidate) => Promise<void>) => {
     if (budget <= 0) return;
     budget--;
     for (const q of queriesFor(kind, name, state.name, state.capital)) {
@@ -51,10 +61,14 @@ export async function proposeImages(opts: FetchOptions = {}): Promise<FetchRepor
       await sleep(delay);
       const pick =
         kind === "GOVERNOR"
-          // People: every distinctive name part must match (≥2), a "governor"/"nigeria" context word is required
+          // People: every distinctive name part must match (≥2), a "governor"/"minister"/"nigeria" context word is required
           // (namesakes), and a human still approves the face before it is ever shown.
-          ? pickBest(cands, personSearchName(name), { allowPortrait: true, minWidth: 300, minMatch: 0.6, minTokens: 2, requireAny: ["governor", "nigeria", "nigerian", "gov"] })
-          : pickBest(cands, kind === "BANNER" ? state.name : name, { require: kind === "BANNER" ? [state.name] : undefined });
+          ? pickBest(cands, personSearchName(name), { allowPortrait: true, minWidth: 300, minMatch: 0.6, minTokens: 2, requireAny: ["governor", "minister", "nigeria", "nigerian", "gov"] })
+          : kind === "GOVERNMENT_HOUSE"
+            // A building: the title/description must say "Government House" (or the FCT Administration) AND name the state or its capital,
+            // so a Government House elsewhere in the world is never proposed. A human still approves it.
+            ? pickBest(cands, name, { minMatch: 0.6, requireAny: governmentHouseContext(state) })
+            : pickBest(cands, kind === "BANNER" ? state.name : name, { require: kind === "BANNER" ? [state.name] : undefined });
       if (pick) {
         const m = `✔ ${state.name} · ${name || "state banner"} → ${pick.candidate.title} (${pick.candidate.license})`;
         report.lines.push(m); log(m);
@@ -76,6 +90,13 @@ export async function proposeImages(opts: FetchOptions = {}): Promise<FetchRepor
       if (redoGov(s.governorPhotoStatus) || stale) {
         await attempt("GOVERNOR", s.governorName, s, async (c) => {
           await prisma.state.update({ where: { id: s.id }, data: { governorPhotoUrl: c.thumbUrl, governorPhotoCredit: creditFor(c), governorPhotoLicense: c.license, governorPhotoSourceUrl: c.pageUrl, governorPhotoStatus: "PENDING", governorPhotoFor: s.governorName } });
+        });
+      } else report.skipped++;
+    }
+    if (kinds.includes("GOVERNMENT_HOUSE")) {
+      if (redo(s.governmentHousePhotoStatus)) {
+        await attempt("GOVERNMENT_HOUSE", houseSearchName(s.name), s, async (c) => {
+          await prisma.state.update({ where: { id: s.id }, data: { governmentHousePhotoUrl: c.thumbUrl, governmentHousePhotoCredit: creditFor(c), governmentHousePhotoLicense: c.license, governmentHousePhotoSourceUrl: c.pageUrl, governmentHousePhotoStatus: "PENDING" } });
         });
       } else report.skipped++;
     }

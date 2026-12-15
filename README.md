@@ -29,6 +29,17 @@ npm run images:review -- approve --all          # only after you have checked th
 
 **Governors need extra care.** The finder only proposes a portrait when the full name matches (at least two name parts), the text mentions "governor" or "Nigeria", the licence is free, and the file is a person-style photo, but it can still be wrong — **look at every governor preview and reject any you are not sure of** (`npm run images:review -- reject --state Kano`). A governor photo is tied to the name it was approved for: if the governor's name changes (including through the update engine) the old photo disappears automatically until a new one is approved.
 
+**Pictures for every state: governors (the FCT shows its Minister), Government House (under the contact address; the FCT Administration headquarters for the FCT), attractions and universities.** Photos are only ever shown once approved, with their credit and licence. See where you stand, then fill the gaps:
+
+```
+npm run images:coverage -- --list     # how many of each are shown / awaiting approval / missing, and which ones
+npm run images:fetch                  # propose free-licence photos from Wikimedia Commons for everything (needs internet)
+npm run images:review -- list         # check each proposal really shows the right person / building / place, then:
+npm run images:review -- approve --all        (or --state Kano)
+```
+
+Photos you took or were given: put the files in `public/images/governors/`, `public/images/government-houses/` and `public/images/places/`, describe them in `public/images/manifest.json` (copy `scripts/image-manifest.example.json`; every entry needs a credit and a licence) and run `npm run images:import` to check it, then `npm run images:import -- --apply`. Admins can also upload one at a time under Admin → Content, and approve proposals under Admin → Images. A governor's photo is tied to the person in office: when a governor changes, the old photo stops showing until a new one is added.
+
 Your own photos (best quality, no licence worries): put the file in `public/images/states/`, `public/images/places/` or `public/images/governors/` and run
 `npm run images:review -- set --state Kano --kind governor --url /images/governors/kano.jpg --credit "Your Name" --license "Own work"`
 (`--kind banner|attraction|university`; attraction/university also need `--name "Exact Name"`).

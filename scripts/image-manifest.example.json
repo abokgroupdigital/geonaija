@@ -1,0 +1,16 @@
+{
+  "governors": {
+    "Kano": { "file": "kano.jpg", "credit": "Photographer or source name", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Example.jpg" },
+    "Federal Capital Territory": { "file": "fct-minister.jpg", "credit": "Your Name", "license": "Own work" }
+  },
+  "governmentHouses": {
+    "Kano": { "file": "kano.jpg", "credit": "Your Name", "license": "Own work" },
+    "Federal Capital Territory": { "file": "fct-administration.jpg", "credit": "Your Name", "license": "Own work" }
+  },
+  "attractions": [
+    { "state": "Kano", "name": "Gidan Makama Museum", "file": "gidan-makama.jpg", "credit": "Your Name", "license": "Own work" }
+  ],
+  "universities": [
+    { "state": "Kano", "name": "Bayero University Kano", "file": "buk.jpg", "credit": "Your Name", "license": "Own work" }
+  ]
+}

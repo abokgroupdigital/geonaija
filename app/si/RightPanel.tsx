@@ -1,5 +1,6 @@
 "use client";
 
+import { NIGERIA_POPULATION } from "@/lib/state-facts";
 import Link from "next/link";
 import { ChevronRight, FileText, Gem, GraduationCap, MapPin, MessageSquare, Wheat, type LucideIcon } from "lucide-react";
 import { relativeTime, formatBytes } from "@/lib/si/relative-time";
@@ -41,7 +42,7 @@ export default function RightPanel({ conversations, documents, glance, popular, 
   const tiles: { value: string; label: string }[] = [
     { value: String(glance.states), label: "States + FCT" },
     { value: String(LGAS), label: "LGAs" },
-    ...(glance.population ? [{ value: `${(glance.population / 1e6).toFixed(1)}M`, label: "Population" }] : []),
+    ...(glance.population ? [{ value: NIGERIA_POPULATION.display, label: "Population (est.)" }] : []),
     ...(glance.landAreaKm2 ? [{ value: `${fmt(Math.round(glance.landAreaKm2))} km²`, label: "Land area" }] : []),
   ];
 

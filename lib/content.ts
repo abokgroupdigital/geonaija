@@ -130,6 +130,13 @@ export const StatePhotoSchema = z.object({
   imageLicense: optText(200),
   imageSourceUrl: httpsUrl,
 });
+export const GovernmentHousePhotoSchema = z.object({
+  stateId: z.string().min(1),
+  photoUrl: imageUrlField,
+  credit: optText(200),
+  license: optText(200),
+  sourceUrl: httpsUrl,
+});
 export const GovernorPhotoSchema = z.object({
   stateId: z.string().min(1),
   governorName: z.string().trim().min(1, "Enter the governor's name.").max(120),
@@ -209,3 +216,59 @@ export function brandCss(primary: string | null | undefined, secondary: string |
   if (!primary || !secondary || !HEX6.test(primary) || !HEX6.test(secondary)) return null;
   return `:root{--brand-primary:${primary};--brand-primary-dark:color-mix(in srgb,${primary} 72%,black);--brand-secondary:${secondary}}`;
 }
+
+// ── State geography (Admin → State data) ──
+const geoLines = (max: number, each = 120) => z.preprocess((v) => (typeof v === "string" ? v.split(/\r?\n/).map((x) => x.trim()).filter(Boolean) : v ?? []), z.array(z.string().max(each)).max(max).transform((a) => [...new Set(a)]));
+const geoInt = (min: number, max: number) => z.preprocess(blank, z.coerce.number().int().min(min).max(max).optional());
+
+export const POPULATION_BASES = ["CENSUS", "PROJECTION", "ESTIMATE"] as const;
+export const CHECK_ACTIONS = ["keep", "now", "clear"] as const;
+
+/** Population and land area carry their own provenance: a figure with a basis needs its year and its source. */
+export const StateGeographySchema = z.object({
+  stateId: z.string().min(1),
+  population: z.coerce.number().int().min(1).max(500_000_000),
+  populationYear: geoInt(1900, 2100),
+  populationBasis: z.preprocess(blank, z.enum(POPULATION_BASES).optional()),
+  populationSource: optText(300),
+  populationSourceUrl: httpsUrl,
+  populationCheck: z.enum(CHECK_ACTIONS).default("keep"),
+  landAreaKm2: z.coerce.number().min(1).max(1_000_000),
+  landAreaSource: optText(400),
+  landAreaCheck: z.enum(CHECK_ACTIONS).default("keep"),
+  majorTowns: geoLines(40),
+  neighbouringStates: geoLines(15),
+  editorialNotes: optText(5000),
+}).superRefine((d, ctx) => {
+  if (d.populationBasis && !d.populationYear) ctx.addIssue({ code: "custom", path: ["populationYear"], message: "Say which year the population figure is for." });
+  if (d.populationBasis && !d.populationSource) ctx.addIssue({ code: "custom", path: ["populationSource"], message: "Say where the population figure comes from." });
+  if (d.populationYear && !d.populationBasis) ctx.addIssue({ code: "custom", path: ["populationBasis"], message: "Say whether it is a census count, a projection or an estimate." });
+  if (d.populationCheck === "now" && !d.populationSource) ctx.addIssue({ code: "custom", path: ["populationCheck"], message: "A figure can only be marked as checked once its source is named." });
+  if (d.landAreaCheck === "now" && !d.landAreaSource) ctx.addIssue({ code: "custom", path: ["landAreaCheck"], message: "An area can only be marked as checked once its source is named." });
+});
+
+export const LgaRowSchema = z.object({
+  id: z.coerce.number().int().positive(),
+  headquarters: optText(120),
+  note: optText(1500),
+});
+
+export const LgaCreateSchema = z.object({ stateId: z.string().min(1), name: z.string().trim().min(2).max(120), headquarters: optText(120) });
+
+export const FaqSchema = z.object({
+  id: geoInt(1, 2_000_000_000),
+  stateId: z.string().min(1),
+  question: z.string().trim().min(5, "Write the question.").max(300),
+  answer: z.string().trim().min(5, "Write the answer.").max(3000),
+  sortOrder: z.preprocess(blank, z.coerce.number().int().min(0).max(999).default(100)),
+});
+
+export const ReferenceSchema = z.object({
+  id: geoInt(1, 2_000_000_000),
+  stateId: z.string().min(1),
+  label: z.string().trim().min(3).max(300),
+  publisher: optText(200),
+  url: httpsUrl,
+  accessedOn: z.preprocess(blank, z.coerce.date().optional()),
+  sortOrder: z.preprocess(blank, z.coerce.number().int().min(0).max(999).default(100)),
+});

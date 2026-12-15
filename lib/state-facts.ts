@@ -17,3 +17,16 @@ export function senatorialDistrictsFor(stateName: string): number {
 }
 
 export const isFct = (name: string) => /^(fct|federal capital territory)$/i.test(name.trim());
+
+/**
+ * Nigeria's national population, as an ESTIMATE. The last census was in 2006 (and the state records hold those counts), so adding the
+ * state figures up gives roughly 140 million, which understates today's population. Recent UN estimates put it above 230 million.
+ * This is the only national population figure the site shows; update it here when a newer estimate is adopted.
+ */
+export const NIGERIA_POPULATION = {
+  value: 230_000_000,
+  display: "230M+",
+  year: 2024,
+  basis: "ESTIMATE",
+  source: "United Nations, World Population Prospects (estimate); Nigeria's last national census was in 2006",
+} as const;

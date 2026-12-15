@@ -1,6 +1,6 @@
 import prisma from "@/lib/prisma";
 import ImageUpload from "../components/ImageUpload";
-import { saveStatePhotoAction, saveGovernorPhotoAction, savePlaceAction } from "../actions";
+import { saveStatePhotoAction, saveGovernorPhotoAction, saveGovernmentHousePhotoAction, savePlaceAction } from "../actions";
 
 const field = "w-full rounded-lg border border-border bg-white px-3 py-2 text-sm";
 export default async function ContentManager() {
@@ -12,6 +12,7 @@ export default async function ContentManager() {
         <h3 className="font-semibold">{s.name}</h3>
         <form action={saveStatePhotoAction} className="space-y-2"><input type="hidden" name="stateId" value={s.id}/><p className="text-xs font-semibold text-muted">STATE BACKGROUND</p><ImageUpload name="imageUrl" category="state-images" initialUrl={s.imageUrl || ""}/><input name="imageCredit" placeholder="Photographer / credit" className={field}/><input name="imageLicense" placeholder="Image licence" className={field}/><input name="imageSourceUrl" placeholder="Source page URL (https://…)" className={field}/><button className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white">Save state image</button></form>
         <form action={saveGovernorPhotoAction} className="space-y-2 border-t border-border pt-3"><input type="hidden" name="stateId" value={s.id}/><p className="text-xs font-semibold text-muted">GOVERNOR PORTRAIT</p><input name="governorName" defaultValue={s.governorName || ""} placeholder="Current governor's name" required className={field}/><ImageUpload name="photoUrl" category="governors" initialUrl={s.governorPhotoUrl || ""}/><input name="credit" placeholder="Photographer / credit" className={field}/><input name="license" placeholder="Image licence" className={field}/><input name="sourceUrl" placeholder="Source page URL" className={field}/><button className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white">Save governor</button></form>
+        <form action={saveGovernmentHousePhotoAction} className="space-y-2 border-t border-border pt-3"><input type="hidden" name="stateId" value={s.id}/><p className="text-xs font-semibold text-muted">{s.name === "Federal Capital Territory" ? "FCT ADMINISTRATION HEADQUARTERS" : "GOVERNMENT HOUSE"} (shown under the contact address)</p><ImageUpload name="photoUrl" category="government-houses" initialUrl={s.governmentHousePhotoUrl || ""}/><input name="credit" placeholder="Photographer / credit" className={field}/><input name="license" placeholder="Image licence" className={field}/><input name="sourceUrl" placeholder="Source page URL" className={field}/><button className="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white">Save photo</button></form>
       </div>)}</div>
     </section>
     <section className="rounded-xl border border-border bg-white p-4"><h2 className="mb-3 font-semibold">Add or update an attraction / institution</h2>

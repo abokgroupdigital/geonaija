@@ -1,14 +1,17 @@
 import prisma from "@/lib/prisma";
 import { reviewImageAction } from "../actions";
+import { houseLabel } from "@/lib/state-profile";
 
 export default async function ImageReview() {
   const governors = await prisma.state.findMany({ where: { governorPhotoStatus: "PENDING" }, orderBy: { name: "asc" } });
+  const houses = await prisma.state.findMany({ where: { governmentHousePhotoStatus: "PENDING" }, orderBy: { name: "asc" } });
   const [states, places] = await Promise.all([
     prisma.state.findMany({ where: { imageStatus: "PENDING" }, orderBy: { name: "asc" } }),
     prisma.place.findMany({ where: { imageStatus: "PENDING" }, include: { state: true }, orderBy: [{ state: { name: "asc" } }, { name: "asc" }], take: 100 }),
   ]);
   const items = [
     ...governors.map((s) => ({ kind: "governor" as const, id: s.id, title: `${s.name} — governor: ${s.governorName} ⚠ verify the face`, url: s.governorPhotoUrl, credit: s.governorPhotoCredit, license: s.governorPhotoLicense, source: s.governorPhotoSourceUrl })),
+    ...houses.map((s) => ({ kind: "governmentHouse" as const, id: s.id, title: `${s.name}: ${houseLabel(s.name, s.capital)} ⚠ check it is the right building`, url: s.governmentHousePhotoUrl, credit: s.governmentHousePhotoCredit, license: s.governmentHousePhotoLicense, source: s.governmentHousePhotoSourceUrl })),
     ...states.map((s) => ({ kind: "state" as const, id: s.id, title: `${s.name} — state banner`, url: s.imageUrl, credit: s.imageCredit, license: s.imageLicense, source: s.imageSourceUrl })),
     ...places.map((p) => ({ kind: "place" as const, id: p.id, title: `${p.state.name} — ${p.name} (${p.kind.toLowerCase()})`, url: p.imageUrl, credit: p.imageCredit, license: p.imageLicense, source: p.imageSourceUrl })),
   ];

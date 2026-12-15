@@ -85,8 +85,33 @@ model State {
   imageSourceUrl String?
   imageStatus    ImageStatus @default(NONE)
 
+  // Government House (the governor's seat; for the FCT, the FCT Administration headquarters) photo, shown under the contact address.
+  // Same rules as the other photos: shown only when APPROVED, always with its credit and licence. Migration 20261212000000_government_house_photo.
+  governmentHousePhotoUrl       String?
+  governmentHousePhotoCredit    String?
+  governmentHousePhotoLicense   String?
+  governmentHousePhotoSourceUrl String?
+  governmentHousePhotoStatus    ImageStatus @default(NONE)
+
+  // Geography & provenance (migration 20261211000000_state_geography). All optional: a section stays hidden until its data exists.
+  // `population` above is the figure shown on the profile; these say what it is (CENSUS / PROJECTION / ESTIMATE), for which year and from where.
+  populationYear       Int?
+  populationBasis      String?
+  populationSource     String?
+  populationSourceUrl  String?
+  populationVerifiedAt DateTime?
+  landAreaSource       String?
+  landAreaVerifiedAt   DateTime?
+  majorTowns           String[]
+  neighbouringStates   String[]
+  /// Admin-only: what still needs checking on this profile. Never shown publicly.
+  editorialNotes       String?   @db.Text
+
   resources Resource[]
   places    Place[]
+  lgas        LocalGovernmentArea[]
+  faqs        StateFaq[]
+  references  StateReference[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -771,4 +796,57 @@ model HomepageAsset {
 
   @@index([isActive, displayOrder])
   @@map("homepage_assets")
+}
+
+/// A Local Government Area (an Area Council in the FCT). `headquarters` is the administrative seat, which is not always the
+/// largest town. `verifiedAt` stays empty until an editor has checked the row against an official source.
+model LocalGovernmentArea {
+  id           Int       @id @default(autoincrement())
+  stateId      String
+  state        State     @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  name         String
+  headquarters String?
+  /// Short public note about the area (shown under the table).
+  note         String?   @db.Text
+  sortOrder    Int       @default(0)
+  isPublished  Boolean   @default(true)
+  verifiedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@unique([stateId, name])
+  @@index([stateId, sortOrder])
+  @@map("local_government_areas")
+}
+
+/// An editor-written FAQ. A row whose question matches a generated one replaces it; other rows are added after the generated ones.
+model StateFaq {
+  id          Int      @id @default(autoincrement())
+  stateId     String
+  state       State    @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  question    String
+  answer      String   @db.Text
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([stateId, question])
+  @@map("state_faqs")
+}
+
+/// A source cited at the foot of a state profile.
+model StateReference {
+  id         Int       @id @default(autoincrement())
+  stateId    String
+  state      State     @relation(fields: [stateId], references: [id], onDelete: Cascade)
+  label      String
+  publisher  String?
+  url        String?
+  accessedOn DateTime?
+  sortOrder  Int       @default(0)
+  createdAt  DateTime  @default(now())
+
+  @@unique([stateId, label])
+  @@map("state_references")
 }

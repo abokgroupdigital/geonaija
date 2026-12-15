@@ -3,6 +3,7 @@ import { buildMetadata } from '@/lib/seo'
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import { ClerkProvider } from '@clerk/nextjs'
 import { GoogleAnalytics } from '@next/third-parties/google'
+import { resolveGaId } from '@/lib/analytics'
 import ReferralTracker from '@/app/components/ReferralTracker'
 import ServiceWorkerRegister from '@/app/components/ServiceWorkerRegister'
 import InstallPrompt from '@/app/components/pwa/InstallPrompt'
@@ -48,7 +49,7 @@ export default async function RootLayout({
         {children}
 
         {/* Google Analytics (previously the inline snippet never loaded gtag.js) */}
-        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID || 'G-JPN2CCSQGB'} />
+        <GoogleAnalytics gaId={resolveGaId(process.env.NEXT_PUBLIC_GA_ID).id} />
         <ReferralTracker />
         <ServiceWorkerRegister />
         <InstallPrompt />

@@ -38,7 +38,7 @@ const opts = { fetchImpl: fakeFetch, sleep: async () => {}, delayMs: 0 };
 t("proposes free-licence photos as PENDING, finds nothing for the rest, and never auto-approves", async () => {
   const r = await fetcher.proposeImages({ ...opts, stateName: "Niger" });
   assert.equal(r.proposed, 4); // banner + governor + Zuma Rock + University of Testland
-  assert.equal(r.noMatch, 2);  // Ghost Falls (non-free licence) + Unknown College (no result)
+  assert.equal(r.noMatch, 3);  // Ghost Falls (non-free licence) + Unknown College (no result) + the Government House (this fake Commons has none)
   const places = await prisma.place.findMany({ orderBy: { name: "asc" } });
   assert.equal(places.length, 4); // every attraction/university registered as a place
   const zuma = places.find((p) => p.name === "Zuma Rock")!;
@@ -76,7 +76,7 @@ t("re-running skips places that already have a proposal (no duplicate work or re
   const again = await fetcher.proposeImages({ ...opts });
   assert.equal(again.proposed, 0);
   assert.ok(again.skipped >= 3);
-  assert.ok(calls.every((q) => /Ghost Falls|Unknown College/.test(q)), calls.join("|")); // only the two with no photo are searched again
+  assert.ok(calls.every((q) => /Ghost Falls|Unknown College|Government House/.test(q)), calls.join("|")); // only the three with no photo are searched again
 });
 
 t("dry run saves nothing — not even place rows", async () => {
@@ -114,4 +114,28 @@ t("rejected photos are not re-proposed unless asked", async () => {
   assert.ok(!calls.some((q) => /Zuma Rock/.test(q)));
   const r = await fetcher.proposeImages({ ...opts, kinds: ["ATTRACTION"], retryRejected: true });
   assert.ok(calls.some((q) => /Zuma Rock/.test(q))); assert.equal(r.proposed, 1);
+});
+
+t("Government House: the right building is proposed as PENDING (never approved); a Government House elsewhere is not", async () => {
+  const f = (async (u: RequestInfo | URL) => {
+    const q = new URL(u.toString()).searchParams.get("gsrsearch") ?? "";
+    const pages = /Government House Minna/.test(q)
+      ? [hit("Government House Sydney.jpg", "Government House, Sydney, Australia"), hit("Government House Minna.jpg", "Government House in Minna, Niger State, Nigeria")]
+      : [];
+    return new Response(JSON.stringify({ query: { pages } }), { status: 200, headers: { "content-type": "application/json" } });
+  }) as typeof fetch;
+  const r = await fetcher.proposeImages({ ...opts, fetchImpl: f, kinds: ["GOVERNMENT_HOUSE"] });
+  assert.equal(r.proposed, 1);
+  const st = (await prisma.state.findUnique({ where: { name: "Niger" } }))!;
+  assert.equal(st.governmentHousePhotoStatus, "PENDING"); // a person approves it before it is shown
+  assert.match(st.governmentHousePhotoSourceUrl ?? "", /Government House Minna/);
+  assert.equal(st.governmentHousePhotoLicense, "CC BY-SA 4.0");
+  assert.equal(st.governorPhotoStatus, "NONE"); // nothing else was touched
+});
+
+t("Government House: when only a Government House of another place exists, nothing is proposed", async () => {
+  const f = (async () => new Response(JSON.stringify({ query: { pages: [hit("Government House Sydney.jpg", "Government House, Sydney, Australia")] } }), { status: 200, headers: { "content-type": "application/json" } })) as typeof fetch;
+  const r = await fetcher.proposeImages({ ...opts, fetchImpl: f, kinds: ["GOVERNMENT_HOUSE"] });
+  assert.equal(r.proposed, 0); assert.equal(r.noMatch, 1);
+  assert.equal((await prisma.state.findUnique({ where: { name: "Niger" } }))!.governmentHousePhotoStatus, "NONE");
 });

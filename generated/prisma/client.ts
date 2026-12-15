@@ -198,3 +198,19 @@ export type SiMessage = Prisma.SiMessageModel
  * PostgreSQL); this row holds the address, the storage path (so a replaced file can be cleaned up) and the metadata.
  */
 export type HomepageAsset = Prisma.HomepageAssetModel
+/**
+ * Model LocalGovernmentArea
+ * A Local Government Area (an Area Council in the FCT). `headquarters` is the administrative seat, which is not always the
+ * largest town. `verifiedAt` stays empty until an editor has checked the row against an official source.
+ */
+export type LocalGovernmentArea = Prisma.LocalGovernmentAreaModel
+/**
+ * Model StateFaq
+ * An editor-written FAQ. A row whose question matches a generated one replaces it; other rows are added after the generated ones.
+ */
+export type StateFaq = Prisma.StateFaqModel
+/**
+ * Model StateReference
+ * A source cited at the foot of a state profile.
+ */
+export type StateReference = Prisma.StateReferenceModel

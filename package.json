@@ -22,6 +22,8 @@
     "db:migrate": "tsx scripts/db-migrate.ts",
     "images:fetch": "tsx scripts/images-fetch.ts",
     "images:review": "tsx scripts/images-review.ts",
+    "images:coverage": "tsx scripts/image-tools.ts coverage",
+    "images:import": "tsx scripts/image-tools.ts import",
     "teaching:eval": "tsx scripts/teaching-eval.ts",
     "db:enrich": "tsx scripts/enrich-states.ts"
   },

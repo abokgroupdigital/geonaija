@@ -11,6 +11,7 @@ const LINKS = [
   ["/admin/images", "Photos"],
   ["/admin/si-homepage", "SI homepage"],
   ["/admin/states", "States & governors"],
+  ["/admin/state-data", "State data"],
   ["/admin/verification", "Verification"],
   ["/admin/places", "Attractions"],
   ["/admin/resources", "Resources"],

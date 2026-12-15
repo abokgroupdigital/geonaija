@@ -26,6 +26,11 @@ export function toPhoto(p: PhotoFields, fallbackAlt: string): ProfilePhoto | nul
   return { url: p.imageUrl!, alt: p.imageAlt?.trim() || fallbackAlt, credit, sourceUrl: p.imageSourceUrl ?? null };
 }
 
+/** What the picture under the contact address shows. The FCT has no Government House: it is run from the FCT Administration headquarters. */
+export function houseLabel(stateName: string, capital: string): string {
+  return /^federal capital territory$/i.test(stateName.trim()) ? `FCT Administration headquarters, ${capital}` : `Government House, ${capital}`;
+}
+
 /** "Kogi" → "Kogi State"; "Federal Capital Territory" stays as it is (never "… Territory State"). */
 export function stateDisplayName(name: string): string {
   return isFct(name) || /\bstate$/i.test(name) ? name : `${name} State`;
@@ -82,6 +87,10 @@ export function placeCards(names: string[], rows: PlaceRow[], kinds: string[], a
 export interface StateRecord extends PhotoFields {
   name: string; capital: string; geopoliticalZone: string; dateCreated: string; population: number; landAreaKm2: number;
   slogan?: string | null; lgaCount?: number | null; senatorialDistricts?: number | null; officialWebsite?: string | null;
+  governmentHousePhotoUrl?: string | null; governmentHousePhotoCredit?: string | null; governmentHousePhotoLicense?: string | null; governmentHousePhotoSourceUrl?: string | null; governmentHousePhotoStatus?: string;
+  // Geography & provenance (all optional; see lib/state-geography.ts). `editorialNotes` is admin-only and is never rendered.
+  populationYear?: number | null; populationBasis?: string | null; populationSource?: string | null; populationSourceUrl?: string | null; populationVerifiedAt?: string | Date | null;
+  landAreaSource?: string | null; landAreaVerifiedAt?: string | Date | null; majorTowns?: string[]; neighbouringStates?: string[]; editorialNotes?: string | null;
   governorName: string | null; governorTitle?: string | null; deputyGovernorName?: string | null; governorParty: string | null;
   governorAssumedOffice: string | Date | null; governorProfile: string | null;
   governorPhotoUrl: string | null; governorPhotoCredit: string | null; governorPhotoLicense: string | null; governorPhotoSourceUrl: string | null;
@@ -109,7 +118,7 @@ export interface ProfileModel {
   universities: PlaceCard[];
   resources: { id: number; name: string; kind: "Mineral" | "Agricultural" | "Other"; description: string | null; location: string | null; photo: ProfilePhoto | null }[];
   infrastructure: { title: string; items: string[] }[];
-  contact: { address: string | null; phone: string | null; email: string | null; website: string | null; offices: string[] };
+  contact: { address: string | null; phone: string | null; email: string | null; website: string | null; offices: string[]; housePhoto: ProfilePhoto | null; houseLabel: string };
 }
 
 export function buildProfile(s: StateRecord): ProfileModel {
@@ -163,6 +172,11 @@ export function buildProfile(s: StateRecord): ProfileModel {
   return {
     displayName, isFct: fct, slogan: s.slogan?.trim() || null, capital: s.capital, created: formatCreated(s.dateCreated), zone: titleCase(s.geopoliticalZone),
     hero, leader, facts, overview: s.history, discover, attractions, festivals, industries, universities, resources, infrastructure: infra,
-    contact: { address: s.contactAddress, phone: s.contactPhone, email: s.contactEmail, website: s.officialWebsite ?? null, offices: s.governmentOffices ?? [] },
+    contact: {
+      address: s.contactAddress, phone: s.contactPhone, email: s.contactEmail, website: s.officialWebsite ?? null, offices: s.governmentOffices ?? [],
+      // The seat of government. Shown only once a human has approved the photo (same rule as every other photo).
+      houseLabel: houseLabel(s.name, s.capital),
+      housePhoto: toPhoto({ imageUrl: s.governmentHousePhotoUrl ?? null, imageCredit: s.governmentHousePhotoCredit ?? null, imageLicense: s.governmentHousePhotoLicense ?? null, imageSourceUrl: s.governmentHousePhotoSourceUrl ?? null, imageStatus: s.governmentHousePhotoStatus ?? "NONE" }, houseLabel(s.name, s.capital)),
+    },
   };
 }

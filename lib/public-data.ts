@@ -18,6 +18,10 @@ const FIVE_MIN = 300;
 const IMAGE_COLUMNS = { imageUrl: true, imageCredit: true, imageLicense: true, imageSourceUrl: true, imageStatus: true, governorPhotoLicense: true, governorPhotoSourceUrl: true, governorPhotoStatus: true, governorPhotoFor: true, governorParty: true, governorAssumedOffice: true,
   // profile v2 columns (migration 20261201000000_state_profile_v2)
   governorTitle: true, deputyGovernorName: true, slogan: true, lgaCount: true, senatorialDistricts: true, officialWebsite: true, industries: true, majorRoads: true, airports: true, railways: true, waterways: true, governmentOffices: true, imageAlt: true } as const;
+// Columns added by 20261211000000_state_geography. On a database that has not run it, the profile still renders without them.
+const GEOGRAPHY_COLUMNS = { populationYear: true, populationBasis: true, populationSource: true, populationSourceUrl: true, populationVerifiedAt: true, landAreaSource: true, landAreaVerifiedAt: true, majorTowns: true, neighbouringStates: true, editorialNotes: true } as const;
+// Added by 20261212000000_government_house_photo.
+const GOVERNMENT_HOUSE_COLUMNS = { governmentHousePhotoUrl: true, governmentHousePhotoCredit: true, governmentHousePhotoLicense: true, governmentHousePhotoSourceUrl: true, governmentHousePhotoStatus: true } as const;
 const RESOURCE_V2_COLUMNS = { imageLicense: true, imageSourceUrl: true, imageAlt: true } as const;
 
 function schemaBehind(e: unknown): boolean {
@@ -30,14 +34,37 @@ async function loadState(where: { id: string } | { name: string }) {
   try {
     return await prisma.state.findUnique({
       where,
-      include: { resources: true, places: { orderBy: [{ kind: "asc" }, { name: "asc" }] } },
+      include: {
+        resources: true, places: { orderBy: [{ kind: "asc" }, { name: "asc" }] },
+        lgas: { orderBy: [{ sortOrder: "asc" }, { name: "asc" }] }, faqs: { orderBy: { sortOrder: "asc" } }, references: { orderBy: { sortOrder: "asc" } },
+      },
     });
   } catch (e) {
     if (!schemaBehind(e)) throw e;
+    // Tier 1b: only the Government House photo migration (20261212000000) is missing. Everything else keeps working.
+    try {
+      const s1 = await prisma.state.findUnique({
+        where, omit: GOVERNMENT_HOUSE_COLUMNS,
+        include: { resources: true, places: { orderBy: [{ kind: "asc" }, { name: "asc" }] }, lgas: { orderBy: [{ sortOrder: "asc" }, { name: "asc" }] }, faqs: { orderBy: { sortOrder: "asc" } }, references: { orderBy: { sortOrder: "asc" } } },
+      });
+      if (s1) console.warn("[GeoNaija] Government House photos are hidden until the database is migrated: run `npm run db:migrate`.");
+      return s1;
+    } catch (e1) {
+      if (!schemaBehind(e1)) throw e1;
+    }
+    // Tier 2: the geography migration (20261211000000_state_geography) is missing too. Everything else, photos included, keeps working.
+    try {
+      console.warn("[GeoNaija] LGAs, FAQs and sources are hidden until the database is migrated: run `npm run db:migrate`.");
+      const s2 = await prisma.state.findUnique({ where, omit: { ...GEOGRAPHY_COLUMNS, ...GOVERNMENT_HOUSE_COLUMNS }, include: { resources: true, places: { orderBy: [{ kind: "asc" }, { name: "asc" }] } } });
+      return s2 && { ...s2, lgas: [], faqs: [], references: [] };
+    } catch (e2) {
+      if (!schemaBehind(e2)) throw e2;
+    }
+    // Tier 3: the older photo migration is missing as well.
     console.warn("[GeoNaija] Photos and place details are disabled until the database is migrated: run `npm run db:migrate`.");
-    const s = await prisma.state.findUnique({ where, omit: IMAGE_COLUMNS, include: { resources: { omit: RESOURCE_V2_COLUMNS } } });
+    const s = await prisma.state.findUnique({ where, omit: { ...IMAGE_COLUMNS, ...GEOGRAPHY_COLUMNS, ...GOVERNMENT_HOUSE_COLUMNS }, include: { resources: { omit: RESOURCE_V2_COLUMNS } } });
     if (!s) return null;
-    return { ...s, resources: s.resources.map((r) => ({ ...r, imageLicense: null, imageSourceUrl: null, imageAlt: null })), imageUrl: null, imageCredit: null, imageLicense: null, imageSourceUrl: null, imageStatus: "NONE" as const, governorPhotoLicense: null, governorPhotoSourceUrl: null, governorPhotoStatus: "NONE" as const, governorPhotoFor: null, governorParty: null, governorAssumedOffice: null, governorTitle: null, deputyGovernorName: null, slogan: null, lgaCount: null, senatorialDistricts: null, officialWebsite: null, industries: [] as string[], majorRoads: [] as string[], airports: [] as string[], railways: [] as string[], waterways: [] as string[], governmentOffices: [] as string[], imageAlt: null, places: [] as Place[] };
+    return { ...s, lgas: [], faqs: [], references: [], resources: s.resources.map((r) => ({ ...r, imageLicense: null, imageSourceUrl: null, imageAlt: null })), imageUrl: null, imageCredit: null, imageLicense: null, imageSourceUrl: null, imageStatus: "NONE" as const, governorPhotoLicense: null, governorPhotoSourceUrl: null, governorPhotoStatus: "NONE" as const, governorPhotoFor: null, governorParty: null, governorAssumedOffice: null, governorTitle: null, deputyGovernorName: null, slogan: null, lgaCount: null, senatorialDistricts: null, officialWebsite: null, industries: [] as string[], majorRoads: [] as string[], airports: [] as string[], railways: [] as string[], waterways: [] as string[], governmentOffices: [] as string[], imageAlt: null, places: [] as Place[] };
   }
 }
 
