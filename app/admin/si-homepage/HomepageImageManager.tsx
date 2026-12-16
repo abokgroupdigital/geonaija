@@ -47,8 +47,10 @@ function CardEditor({ c, storageReady }: { c: ManagerCard; storageReady: boolean
     if (file) fd.set("file", file);
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/admin/si-homepage");
+    xhr.timeout = 45_000;
     xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) setProgress(Math.round((ev.loaded / ev.total) * 100)); };
     xhr.onerror = () => { setBusy(false); setProgress(null); setMsg({ ok: false, text: "The connection dropped before the upload finished. Nothing was changed: try again." }); };
+    xhr.ontimeout = () => { setBusy(false); setProgress(null); setMsg({ ok: false, text: "The upload timed out before finishing. Nothing was changed: try again." }); };
     xhr.onload = () => {
       setBusy(false); setProgress(null);
       let body: { error?: string; message?: string } = {};

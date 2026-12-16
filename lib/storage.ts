@@ -49,14 +49,16 @@ const authHeaders = (c: StorageConfig): Record<string, string> => ({ apikey: c.k
 
 type FetchLike = typeof fetch;
 
+const REQUEST_TIMEOUT_MS = 25_000;
+
 async function createBucket(c: StorageConfig, f: FetchLike) {
-  const r = await f(`${c.url}/storage/v1/bucket`, { method: "POST", headers: { ...authHeaders(c), "Content-Type": "application/json" }, body: JSON.stringify({ id: c.bucket, name: c.bucket, public: true, file_size_limit: MAX_IMAGE_BYTES, allowed_mime_types: ["image/jpeg", "image/png", "image/webp"] }) });
+  const r = await f(`${c.url}/storage/v1/bucket`, { method: "POST", headers: { ...authHeaders(c), "Content-Type": "application/json" }, body: JSON.stringify({ id: c.bucket, name: c.bucket, public: true, file_size_limit: MAX_IMAGE_BYTES, allowed_mime_types: ["image/jpeg", "image/png", "image/webp"] }), signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   if (!r.ok && r.status !== 409) throw new Error(`Could not create the storage bucket "${c.bucket}" (${r.status}). Create it in Supabase → Storage and make it public.`);
 }
 
 /** Uploads and returns the public URL. Creates the public bucket on first use if it does not exist. */
 export async function uploadImage(c: StorageConfig, path: string, bytes: Uint8Array, contentType: string, f: FetchLike = fetch): Promise<string> {
-  const put = () => f(`${c.url}/storage/v1/object/${c.bucket}/${path}`, { method: "POST", headers: { ...authHeaders(c), "Content-Type": contentType, "x-upsert": "false" }, body: bytes as BodyInit });
+  const put = () => f(`${c.url}/storage/v1/object/${c.bucket}/${path}`, { method: "POST", headers: { ...authHeaders(c), "Content-Type": contentType, "x-upsert": "false" }, body: bytes as BodyInit, signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   let r = await put();
   if (r.status === 404 || r.status === 400) {
     const text = await r.clone().text().catch(() => "");
