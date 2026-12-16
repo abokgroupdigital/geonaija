@@ -23,7 +23,7 @@ export default function HeroSection({ resourceCount = null }: { resourceCount?: 
   const stats: { value: number | string; label: string; suffix?: string }[] = [
     { value: 37, label: "States + FCT" },
     { value: 774, label: "Local Governments" },
-    { value: 200, label: "Population", suffix: "M+" },
+    { value: 230, label: "Population", suffix: "M+" },
     { value: resourceCount ?? "…", label: "Resources Catalogued" },
   ];
 
