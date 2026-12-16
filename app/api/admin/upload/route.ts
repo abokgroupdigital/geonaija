@@ -4,6 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 const TYPES: Record<string, string> = {
   "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif",
@@ -34,6 +35,7 @@ export async function POST(request: Request) {
       method: "POST",
       headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": file.type, "x-upsert": "false" },
       body: bytes,
+      signal: AbortSignal.timeout(25_000),
     });
     if (!response.ok) {
       const detail = await response.text();
