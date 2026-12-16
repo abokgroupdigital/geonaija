@@ -1,54 +1,52 @@
 import { NextResponse } from "next/server";
-import { randomUUID } from "node:crypto";
-import { requireAdmin } from "@/lib/auth";
+import { apiUser } from "@/lib/auth";
 import prisma from "@/lib/prisma";
+import { MAX_IMAGE_BYTES, objectPath, storageConfig, uploadImage, validateImage } from "@/lib/storage";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
+export const dynamic = "force-dynamic";
 
-const TYPES: Record<string, string> = {
-  "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif",
-};
+const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
 export async function POST(request: Request) {
   try {
-    await requireAdmin();
-    const form = await request.formData();
+    const user = await apiUser();
+    if (!user) return json({ error: "Sign in as an administrator." }, 401);
+    if (user.role !== "ADMIN") return json({ error: "Only administrators can upload images." }, 403);
+
+    const declared = Number(request.headers.get("content-length") ?? 0);
+    if (declared > MAX_IMAGE_BYTES + 200_000) return json({ error: `The image is larger than ${MAX_IMAGE_BYTES / 1024 / 1024} MB. Resize it first.` }, 413);
+
+    let form: FormData;
+    try { form = await request.formData(); } catch { return json({ error: "The upload could not be read. Try again." }, 400); }
+
     const file = form.get("file");
     const category = String(form.get("category") || "other").slice(0, 60);
     const altText = String(form.get("altText") || "").slice(0, 250);
-    if (!(file instanceof File)) return NextResponse.json({ error: "Choose an image." }, { status: 400 });
-    const ext = TYPES[file.type];
-    if (!ext) return NextResponse.json({ error: "Use JPG, PNG, WebP or AVIF." }, { status: 400 });
-    if (file.size < 1 || file.size > 8 * 1024 * 1024) return NextResponse.json({ error: "Images must be under 8 MB." }, { status: 400 });
+    if (!(file instanceof File)) return json({ error: "Choose an image." }, 400);
 
-    const supabaseUrl = process.env.SUPABASE_URL;
-    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    const bucket = process.env.SUPABASE_STORAGE_BUCKET || "geonaija-media";
-    if (!supabaseUrl || !serviceKey) return NextResponse.json({ error: "Configure SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY on the server." }, { status: 503 });
+    const bytes = new Uint8Array(await file.arrayBuffer());
+    const check = validateImage(file.name, bytes);
+    if (!check.ok) return json({ error: check.error }, 400);
 
-    const bytes = Buffer.from(await file.arrayBuffer());
-    const key = `${category.toLowerCase().replace(/[^a-z0-9-]/g, "-")}/${Date.now()}-${randomUUID()}.${ext}`;
-    const baseUrl = supabaseUrl.trim().replace(/\/+$/, ""); // drop any trailing slash(es) so the paths below join cleanly
-    const endpoint = `${baseUrl}/storage/v1/object/${bucket}/${key}`;
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { apikey: serviceKey, Authorization: `Bearer ${serviceKey}`, "Content-Type": file.type, "x-upsert": "false" },
-      body: bytes,
-      signal: AbortSignal.timeout(25_000),
-    });
-    if (!response.ok) {
-      const detail = await response.text();
-      console.error("Supabase Storage upload failed:", response.status, detail);
-      return NextResponse.json({ error: "Storage upload failed. Check that the bucket exists and server credentials are valid." }, { status: 502 });
+    const config = storageConfig();
+    if (!config) return json({ error: "Image storage is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY on the server." }, 503);
+
+    let url: string;
+    try {
+      url = await uploadImage(config, objectPath(category, file.name, check.ext), bytes, check.contentType);
+    } catch (e) {
+      console.error("Admin image upload to storage failed:", e);
+      return json({ error: e instanceof Error ? e.message : "Storage upload failed." }, 502);
     }
-    const url = `${baseUrl}/storage/v1/object/public/${bucket}/${key}`;
+
     const media = await prisma.mediaItem.create({
-      data: { filename: file.name.slice(0, 255), url, category, description: altText || null, fileSize: file.size }, // MediaItem keeps alt text in `description` (same as resolvePhoto in app/admin/actions.ts)
+      data: { filename: file.name.slice(0, 255), url, category, description: altText || null, fileSize: file.size },
     });
-    return NextResponse.json({ success: true, url, mediaId: media.id });
+    return json({ success: true, url, mediaId: media.id });
   } catch (error) {
     console.error("Admin image upload failed:", error);
-    return NextResponse.json({ error: "Upload failed or access denied." }, { status: 500 });
+    return json({ error: "The upload failed on the server. Try again." }, 500);
   }
 }

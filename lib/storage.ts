@@ -64,7 +64,11 @@ export async function uploadImage(c: StorageConfig, path: string, bytes: Uint8Ar
     const text = await r.clone().text().catch(() => "");
     if (/bucket not found/i.test(text)) { await createBucket(c, f); r = await put(); }
   }
-  if (!r.ok) throw new Error(`Upload failed (${r.status}). Check SUPABASE_URL and the service key.`);
+  if (!r.ok) {
+    const detail = await r.text().catch(() => "");
+    console.error("Supabase Storage upload failed:", r.status, detail.slice(0, 300));
+    throw new Error(`Upload failed (${r.status}). Check SUPABASE_URL and the service key.`);
+  }
   return publicUrl(c, path);
 }
 
