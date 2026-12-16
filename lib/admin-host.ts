@@ -7,7 +7,7 @@
  */
 
 /** Paths the admin address serves. Everything else is sent to the public site. */
-export const ADMIN_HOST_PATHS = ["/admin", "/sign-in", "/api/cron", "/icon", "/apple-icon", "/robots.txt"] as const;
+export const ADMIN_HOST_PATHS = ["/admin", "/api/admin", "/sign-in", "/api/cron", "/icon", "/apple-icon", "/robots.txt"] as const;
 
 /** Lower-cased host without a port: "Admin.GeoNaija.com:443" → "admin.geonaija.com". */
 export const hostOnly = (h: string) => h.trim().toLowerCase().replace(/:\d+$/, "");

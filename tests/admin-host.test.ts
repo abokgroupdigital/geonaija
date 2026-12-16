@@ -27,7 +27,7 @@ test("public address: /admin moves to the admin address, everything else untouch
 
 test("admin address: only admin, sign-in, cron and icons; the rest goes to the public site", () => {
   assert.deepEqual(go("admin.geonaija.com", "/"), { kind: "redirect", url: "https://admin.geonaija.com/admin" });
-  for (const p of ["/admin", "/admin/users", "/sign-in", "/sign-in/sso-callback", "/api/cron/update", "/icon", "/robots.txt"]) assert.deepEqual(go("admin.geonaija.com", p), { kind: "next" }, p);
+  for (const p of ["/admin", "/admin/users", "/api/admin/si-homepage", "/api/admin/upload", "/sign-in", "/sign-in/sso-callback", "/api/cron/update", "/icon", "/robots.txt"]) assert.deepEqual(go("admin.geonaija.com", p), { kind: "next" }, p);
   assert.deepEqual(go("admin.geonaija.com", "/states/Kano", "?x=1"), { kind: "redirect", url: "https://geonaija.com/states/Kano?x=1" });
   assert.deepEqual(go("admin.geonaija.com", "/sign-up"), { kind: "redirect", url: "https://geonaija.com/sign-up" });
   assert.deepEqual(go("admin.geonaija.com", "/api/si/chat"), { kind: "redirect", url: "https://geonaija.com/api/si/chat" });
