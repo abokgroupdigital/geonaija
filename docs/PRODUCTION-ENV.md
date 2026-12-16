@@ -44,3 +44,37 @@ None of these may start with `NEXT_PUBLIC_`: that prefix sends the value to ever
 4. **Ask SI a question** on the live site. "temporarily unavailable" with a working config means the provider rejected the key, the model name, or your quota: the ping above says which.
 5. **Analytics.** Open your site, DevTools → Network, filter `collect` or `gtag`: you should see `gtag/js?id=G-…` and `g/collect` requests with status 200/204.
    Then GA → **Reports → Realtime** (choose the property that owns that ID, and turn off ad blockers). GA → **Admin → Data streams** shows the stream's ID: it must match.
+
+## Database updates (when an admin page says "Something went wrong")
+
+Vercel deploys the **code** but never runs **migrations**. If a release adds columns or tables and you deploy without updating the
+database, every page that reads those columns fails (for the admin: States & governors, State data, Content, Verification, Photos).
+Since release 2.1.5 the admin shows an amber "The database needs an update" notice naming what is missing.
+
+Fix it from your computer, with the **production** `DATABASE_URL` (Supabase *session* pooler, port 5432) in `.env`:
+
+```
+npm run db:migrate -- --dry     # lists what is pending, changes nothing
+npm run db:migrate              # applies it (each migration is one transaction; nothing is dropped; safe to re-run)
+npm run db:enrich               # fills in the new data (LGAs, neighbours, population labels); safe to re-run, never overwrites edits
+```
+
+If `db:migrate` stops with `column "trackProgress" of relation "learning_profiles" already exists`, that column is already there and only the
+history record is missing. Record it (Supabase → SQL editor), then run `npm run db:migrate` again:
+
+```sql
+INSERT INTO "_prisma_migrations" (id, checksum, finished_at, migration_name, started_at, applied_steps_count)
+VALUES (gen_random_uuid()::text, 'manual', now(), '20261203000000_learning_tracking', now(), 1);
+```
+
+## Running locally after a database update: keep production values out of your local `.env`
+
+Clerk **production** keys (`pk_live_…` / `sk_live_…`) only work on `geonaija.com`. On `localhost` they fail with
+*"Clerk: Production Keys are only allowed for domain geonaija.com"*. Local development needs one of:
+
+- your Clerk **Development** keys (`pk_test_…` / `sk_test_…`), from the Clerk dashboard's *Development* instance, in `.env.local`; or
+- both Clerk keys left **empty**: the site runs without sign-in (the admin stays locked).
+
+After running `npm run db:migrate` / `db:enrich` against production, **put your local values back**: a `DATABASE_URL` that points at production makes
+`npm run dev` read and write live data (admin saves, imports, SI conversations). Also leave `ADMIN_HOST` empty locally, otherwise `/admin` redirects
+to `admin.geonaija.com`. Live values belong only in Vercel → Environment Variables (Production). `npm run dev` now prints a warning for each of these.

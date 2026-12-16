@@ -17,6 +17,8 @@ export async function register() {
     }
     const ga = resolveGaId(process.env.NEXT_PUBLIC_GA_ID);
     if (ga.warning) console.warn(`[GeoNaija] ⚠ ${ga.warning}`);
+    const { devEnvWarnings } = await import("./lib/dev-env-check");
+    for (const w of devEnvWarnings()) console.warn(`[GeoNaija] ⚠ ${w}`);
   } catch { /* diagnostics must never stop the server from starting */ }
   const { classifyDbError, DB_ADVICE } = await import("./lib/db-health");
   try {

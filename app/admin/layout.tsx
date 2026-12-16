@@ -1,6 +1,7 @@
 import BrandMark from "@/app/components/geonaija/BrandMark";
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
+import { pendingSchemaUpdates } from "@/lib/db-schema-check";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "GeoNaija Admin", robots: { index: false, follow: false } };
@@ -30,6 +31,7 @@ const LINKS = [
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
+  const pending = await pendingSchemaUpdates();
   return (
     <div className="min-h-screen bg-page">
       <header className="border-b border-border bg-white">
@@ -43,7 +45,22 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-6xl p-4 sm:p-6">{children}</main>
+      <main className="mx-auto max-w-6xl p-4 sm:p-6">
+        {pending.length > 0 && (
+          <div role="alert" className="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+            <p className="font-display font-bold">The database needs an update before some pages can work</p>
+            <p className="mt-1">This version of the site is newer than its database. Missing: {pending.map((p) => p.label).join("; ")}. Until it is updated, pages that read states (States &amp; governors, State data, Content, Verification, Photos) will show &ldquo;Something went wrong&rdquo;.</p>
+            <p className="mt-2 font-semibold">To fix it (nothing is deleted or overwritten):</p>
+            <ol className="mt-1 list-decimal space-y-0.5 pl-5">
+              <li>On your computer, open the project and put your production <code>DATABASE_URL</code> (Supabase <em>session</em> pooler, port 5432) in <code>.env</code>.</li>
+              <li>Run <code className="rounded bg-white px-1">npm run db:migrate -- --dry</code> to see what is pending, then <code className="rounded bg-white px-1">npm run db:migrate</code>.</li>
+              <li>Run <code className="rounded bg-white px-1">npm run db:enrich</code> to fill in the new state data.</li>
+              <li>Reload this page. This notice disappears by itself.</li>
+            </ol>
+          </div>
+        )}
+        {children}
+      </main>
     </div>
   );
 }
