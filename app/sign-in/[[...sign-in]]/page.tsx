@@ -15,7 +15,13 @@ export default async function SignInPage() {
         <div className="flex flex-col items-center gap-4">
           {admin && <p className="text-sm font-semibold text-ink">GeoNaija admin sign-in</p>}
           {/* Admin accounts are not self-service, so the admin address hides "Sign up". */}
-          <SignIn appearance={admin ? { elements: { footerAction: { display: "none" } } } : undefined} />
+          <SignIn
+            routing="path"
+            path="/sign-in"
+            signUpUrl="/sign-up"
+            fallbackRedirectUrl="/"
+            appearance={admin ? { elements: { footerAction: { display: "none" } } } : undefined}
+          />
         </div>
       ) : (
         <div className="max-w-sm rounded-xl border border-border bg-white p-6 text-center">
