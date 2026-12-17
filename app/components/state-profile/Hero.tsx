@@ -4,6 +4,7 @@ import type { ProfileModel } from "@/lib/state-profile";
 import { PhotoCredit } from "./Photo";
 import GovernorCard from "./GovernorCard";
 import { MapPin } from "./Section";
+import BookmarkButton from "../BookmarkButton";
 
 export default function Hero({ p }: { p: ProfileModel }) {
   const h = p.hero;
@@ -21,6 +22,7 @@ export default function Hero({ p }: { p: ProfileModel }) {
           <p className="text-xs font-semibold uppercase tracking-widest text-white/70">{p.zone} · Nigeria</p>
           <h1 className="mt-2 font-display text-4xl font-extrabold uppercase leading-tight tracking-tight sm:text-6xl">{p.displayName}</h1>
           {p.slogan && <p className="mt-2 font-display text-lg font-semibold text-[#7fd6a0] sm:text-2xl">{p.slogan}</p>}
+          <BookmarkButton title={p.displayName} className="mt-4" />
           <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/20 pt-5 text-sm">
             <Fact label="Capital" value={p.capital} icon />
             <Fact label="Established" value={p.created} />

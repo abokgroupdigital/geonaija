@@ -214,3 +214,18 @@ export type StateFaq = Prisma.StateFaqModel
  * A source cited at the foot of a state profile.
  */
 export type StateReference = Prisma.StateReferenceModel
+/**
+ * Model Bookmark
+ * 
+ */
+export type Bookmark = Prisma.BookmarkModel
+/**
+ * Model ReferralCode
+ * 
+ */
+export type ReferralCode = Prisma.ReferralCodeModel
+/**
+ * Model ReferralSignup
+ * 
+ */
+export type ReferralSignup = Prisma.ReferralSignupModel

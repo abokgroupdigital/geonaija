@@ -212,6 +212,10 @@ export type ProfileWhereInput = {
   documents?: Prisma.KnowledgeDocumentListRelationFilter
   projects?: Prisma.ProjectListRelationFilter
   aiRequests?: Prisma.AiRequestListRelationFilter
+  bookmarks?: Prisma.BookmarkListRelationFilter
+  referralCode?: Prisma.XOR<Prisma.ReferralCodeNullableScalarRelationFilter, Prisma.ReferralCodeWhereInput> | null
+  referralsMade?: Prisma.ReferralSignupListRelationFilter
+  referredBy?: Prisma.XOR<Prisma.ReferralSignupNullableScalarRelationFilter, Prisma.ReferralSignupWhereInput> | null
 }
 
 export type ProfileOrderByWithRelationInput = {
@@ -229,6 +233,10 @@ export type ProfileOrderByWithRelationInput = {
   documents?: Prisma.KnowledgeDocumentOrderByRelationAggregateInput
   projects?: Prisma.ProjectOrderByRelationAggregateInput
   aiRequests?: Prisma.AiRequestOrderByRelationAggregateInput
+  bookmarks?: Prisma.BookmarkOrderByRelationAggregateInput
+  referralCode?: Prisma.ReferralCodeOrderByWithRelationInput
+  referralsMade?: Prisma.ReferralSignupOrderByRelationAggregateInput
+  referredBy?: Prisma.ReferralSignupOrderByWithRelationInput
 }
 
 export type ProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -249,6 +257,10 @@ export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   documents?: Prisma.KnowledgeDocumentListRelationFilter
   projects?: Prisma.ProjectListRelationFilter
   aiRequests?: Prisma.AiRequestListRelationFilter
+  bookmarks?: Prisma.BookmarkListRelationFilter
+  referralCode?: Prisma.XOR<Prisma.ReferralCodeNullableScalarRelationFilter, Prisma.ReferralCodeWhereInput> | null
+  referralsMade?: Prisma.ReferralSignupListRelationFilter
+  referredBy?: Prisma.XOR<Prisma.ReferralSignupNullableScalarRelationFilter, Prisma.ReferralSignupWhereInput> | null
 }, "id" | "clerkId" | "email">
 
 export type ProfileOrderByWithAggregationInput = {
@@ -294,6 +306,10 @@ export type ProfileCreateInput = {
   documents?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOwnerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
   aiRequests?: Prisma.AiRequestCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileUncheckedCreateInput = {
@@ -311,6 +327,10 @@ export type ProfileUncheckedCreateInput = {
   documents?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOwnerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
   aiRequests?: Prisma.AiRequestUncheckedCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeUncheckedCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupUncheckedCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupUncheckedCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileUpdateInput = {
@@ -328,6 +348,10 @@ export type ProfileUpdateInput = {
   documents?: Prisma.KnowledgeDocumentUpdateManyWithoutOwnerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
   aiRequests?: Prisma.AiRequestUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileUncheckedUpdateInput = {
@@ -345,6 +369,10 @@ export type ProfileUncheckedUpdateInput = {
   documents?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOwnerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
   aiRequests?: Prisma.AiRequestUncheckedUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUncheckedUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUncheckedUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUncheckedUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileCreateManyInput = {
@@ -515,6 +543,62 @@ export type ProfileUpdateOneRequiredWithoutProjectsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutProjectsInput, Prisma.ProfileUpdateWithoutProjectsInput>, Prisma.ProfileUncheckedUpdateWithoutProjectsInput>
 }
 
+export type ProfileCreateNestedOneWithoutBookmarksInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutBookmarksInput, Prisma.ProfileUncheckedCreateWithoutBookmarksInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutBookmarksInput
+  connect?: Prisma.ProfileWhereUniqueInput
+}
+
+export type ProfileUpdateOneRequiredWithoutBookmarksNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutBookmarksInput, Prisma.ProfileUncheckedCreateWithoutBookmarksInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutBookmarksInput
+  upsert?: Prisma.ProfileUpsertWithoutBookmarksInput
+  connect?: Prisma.ProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutBookmarksInput, Prisma.ProfileUpdateWithoutBookmarksInput>, Prisma.ProfileUncheckedUpdateWithoutBookmarksInput>
+}
+
+export type ProfileCreateNestedOneWithoutReferralCodeInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutReferralCodeInput, Prisma.ProfileUncheckedCreateWithoutReferralCodeInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutReferralCodeInput
+  connect?: Prisma.ProfileWhereUniqueInput
+}
+
+export type ProfileUpdateOneRequiredWithoutReferralCodeNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutReferralCodeInput, Prisma.ProfileUncheckedCreateWithoutReferralCodeInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutReferralCodeInput
+  upsert?: Prisma.ProfileUpsertWithoutReferralCodeInput
+  connect?: Prisma.ProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutReferralCodeInput, Prisma.ProfileUpdateWithoutReferralCodeInput>, Prisma.ProfileUncheckedUpdateWithoutReferralCodeInput>
+}
+
+export type ProfileCreateNestedOneWithoutReferralsMadeInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutReferralsMadeInput, Prisma.ProfileUncheckedCreateWithoutReferralsMadeInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutReferralsMadeInput
+  connect?: Prisma.ProfileWhereUniqueInput
+}
+
+export type ProfileCreateNestedOneWithoutReferredByInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutReferredByInput, Prisma.ProfileUncheckedCreateWithoutReferredByInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutReferredByInput
+  connect?: Prisma.ProfileWhereUniqueInput
+}
+
+export type ProfileUpdateOneRequiredWithoutReferralsMadeNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutReferralsMadeInput, Prisma.ProfileUncheckedCreateWithoutReferralsMadeInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutReferralsMadeInput
+  upsert?: Prisma.ProfileUpsertWithoutReferralsMadeInput
+  connect?: Prisma.ProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutReferralsMadeInput, Prisma.ProfileUpdateWithoutReferralsMadeInput>, Prisma.ProfileUncheckedUpdateWithoutReferralsMadeInput>
+}
+
+export type ProfileUpdateOneRequiredWithoutReferredByNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutReferredByInput, Prisma.ProfileUncheckedCreateWithoutReferredByInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutReferredByInput
+  upsert?: Prisma.ProfileUpsertWithoutReferredByInput
+  connect?: Prisma.ProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutReferredByInput, Prisma.ProfileUpdateWithoutReferredByInput>, Prisma.ProfileUncheckedUpdateWithoutReferredByInput>
+}
+
 export type ProfileCreateWithoutAiRequestsInput = {
   id?: string
   clerkId: string
@@ -529,6 +613,10 @@ export type ProfileCreateWithoutAiRequestsInput = {
   studyPlans?: Prisma.StudyPlanCreateNestedManyWithoutUserInput
   documents?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOwnerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileUncheckedCreateWithoutAiRequestsInput = {
@@ -545,6 +633,10 @@ export type ProfileUncheckedCreateWithoutAiRequestsInput = {
   studyPlans?: Prisma.StudyPlanUncheckedCreateNestedManyWithoutUserInput
   documents?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOwnerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeUncheckedCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupUncheckedCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupUncheckedCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileCreateOrConnectWithoutAiRequestsInput = {
@@ -577,6 +669,10 @@ export type ProfileUpdateWithoutAiRequestsInput = {
   studyPlans?: Prisma.StudyPlanUpdateManyWithoutUserNestedInput
   documents?: Prisma.KnowledgeDocumentUpdateManyWithoutOwnerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutAiRequestsInput = {
@@ -593,6 +689,10 @@ export type ProfileUncheckedUpdateWithoutAiRequestsInput = {
   studyPlans?: Prisma.StudyPlanUncheckedUpdateManyWithoutUserNestedInput
   documents?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOwnerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUncheckedUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUncheckedUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUncheckedUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileCreateWithoutLearningProfileInput = {
@@ -609,6 +709,10 @@ export type ProfileCreateWithoutLearningProfileInput = {
   documents?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOwnerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
   aiRequests?: Prisma.AiRequestCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileUncheckedCreateWithoutLearningProfileInput = {
@@ -625,6 +729,10 @@ export type ProfileUncheckedCreateWithoutLearningProfileInput = {
   documents?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOwnerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
   aiRequests?: Prisma.AiRequestUncheckedCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeUncheckedCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupUncheckedCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupUncheckedCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileCreateOrConnectWithoutLearningProfileInput = {
@@ -657,6 +765,10 @@ export type ProfileUpdateWithoutLearningProfileInput = {
   documents?: Prisma.KnowledgeDocumentUpdateManyWithoutOwnerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
   aiRequests?: Prisma.AiRequestUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutLearningProfileInput = {
@@ -673,6 +785,10 @@ export type ProfileUncheckedUpdateWithoutLearningProfileInput = {
   documents?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOwnerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
   aiRequests?: Prisma.AiRequestUncheckedUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUncheckedUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUncheckedUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUncheckedUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileCreateWithoutMasteryRecordsInput = {
@@ -689,6 +805,10 @@ export type ProfileCreateWithoutMasteryRecordsInput = {
   documents?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOwnerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
   aiRequests?: Prisma.AiRequestCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileUncheckedCreateWithoutMasteryRecordsInput = {
@@ -705,6 +825,10 @@ export type ProfileUncheckedCreateWithoutMasteryRecordsInput = {
   documents?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOwnerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
   aiRequests?: Prisma.AiRequestUncheckedCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeUncheckedCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupUncheckedCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupUncheckedCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileCreateOrConnectWithoutMasteryRecordsInput = {
@@ -737,6 +861,10 @@ export type ProfileUpdateWithoutMasteryRecordsInput = {
   documents?: Prisma.KnowledgeDocumentUpdateManyWithoutOwnerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
   aiRequests?: Prisma.AiRequestUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutMasteryRecordsInput = {
@@ -753,6 +881,10 @@ export type ProfileUncheckedUpdateWithoutMasteryRecordsInput = {
   documents?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOwnerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
   aiRequests?: Prisma.AiRequestUncheckedUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUncheckedUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUncheckedUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUncheckedUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileCreateWithoutStudyPlansInput = {
@@ -769,6 +901,10 @@ export type ProfileCreateWithoutStudyPlansInput = {
   documents?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOwnerInput
   projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
   aiRequests?: Prisma.AiRequestCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileUncheckedCreateWithoutStudyPlansInput = {
@@ -785,6 +921,10 @@ export type ProfileUncheckedCreateWithoutStudyPlansInput = {
   documents?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOwnerInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
   aiRequests?: Prisma.AiRequestUncheckedCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeUncheckedCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupUncheckedCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupUncheckedCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileCreateOrConnectWithoutStudyPlansInput = {
@@ -817,6 +957,10 @@ export type ProfileUpdateWithoutStudyPlansInput = {
   documents?: Prisma.KnowledgeDocumentUpdateManyWithoutOwnerNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
   aiRequests?: Prisma.AiRequestUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutStudyPlansInput = {
@@ -833,6 +977,10 @@ export type ProfileUncheckedUpdateWithoutStudyPlansInput = {
   documents?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOwnerNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
   aiRequests?: Prisma.AiRequestUncheckedUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUncheckedUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUncheckedUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUncheckedUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileCreateWithoutDocumentsInput = {
@@ -849,6 +997,10 @@ export type ProfileCreateWithoutDocumentsInput = {
   studyPlans?: Prisma.StudyPlanCreateNestedManyWithoutUserInput
   projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
   aiRequests?: Prisma.AiRequestCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileUncheckedCreateWithoutDocumentsInput = {
@@ -865,6 +1017,10 @@ export type ProfileUncheckedCreateWithoutDocumentsInput = {
   studyPlans?: Prisma.StudyPlanUncheckedCreateNestedManyWithoutUserInput
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
   aiRequests?: Prisma.AiRequestUncheckedCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeUncheckedCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupUncheckedCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupUncheckedCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileCreateOrConnectWithoutDocumentsInput = {
@@ -897,6 +1053,10 @@ export type ProfileUpdateWithoutDocumentsInput = {
   studyPlans?: Prisma.StudyPlanUpdateManyWithoutUserNestedInput
   projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
   aiRequests?: Prisma.AiRequestUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutDocumentsInput = {
@@ -913,6 +1073,10 @@ export type ProfileUncheckedUpdateWithoutDocumentsInput = {
   studyPlans?: Prisma.StudyPlanUncheckedUpdateManyWithoutUserNestedInput
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
   aiRequests?: Prisma.AiRequestUncheckedUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUncheckedUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUncheckedUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUncheckedUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileCreateWithoutProjectsInput = {
@@ -929,6 +1093,10 @@ export type ProfileCreateWithoutProjectsInput = {
   studyPlans?: Prisma.StudyPlanCreateNestedManyWithoutUserInput
   documents?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOwnerInput
   aiRequests?: Prisma.AiRequestCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileUncheckedCreateWithoutProjectsInput = {
@@ -945,6 +1113,10 @@ export type ProfileUncheckedCreateWithoutProjectsInput = {
   studyPlans?: Prisma.StudyPlanUncheckedCreateNestedManyWithoutUserInput
   documents?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOwnerInput
   aiRequests?: Prisma.AiRequestUncheckedCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeUncheckedCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupUncheckedCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupUncheckedCreateNestedOneWithoutReferredInput
 }
 
 export type ProfileCreateOrConnectWithoutProjectsInput = {
@@ -977,6 +1149,10 @@ export type ProfileUpdateWithoutProjectsInput = {
   studyPlans?: Prisma.StudyPlanUpdateManyWithoutUserNestedInput
   documents?: Prisma.KnowledgeDocumentUpdateManyWithoutOwnerNestedInput
   aiRequests?: Prisma.AiRequestUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUpdateOneWithoutReferredNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutProjectsInput = {
@@ -993,6 +1169,394 @@ export type ProfileUncheckedUpdateWithoutProjectsInput = {
   studyPlans?: Prisma.StudyPlanUncheckedUpdateManyWithoutUserNestedInput
   documents?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOwnerNestedInput
   aiRequests?: Prisma.AiRequestUncheckedUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUncheckedUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUncheckedUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUncheckedUpdateOneWithoutReferredNestedInput
+}
+
+export type ProfileCreateWithoutBookmarksInput = {
+  id?: string
+  clerkId: string
+  email: string
+  fullName?: string | null
+  avatarUrl?: string | null
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningProfile?: Prisma.LearningProfileCreateNestedOneWithoutUserInput
+  masteryRecords?: Prisma.MasteryRecordCreateNestedManyWithoutUserInput
+  studyPlans?: Prisma.StudyPlanCreateNestedManyWithoutUserInput
+  documents?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOwnerInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
+  aiRequests?: Prisma.AiRequestCreateNestedManyWithoutUserInput
+  referralCode?: Prisma.ReferralCodeCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupCreateNestedOneWithoutReferredInput
+}
+
+export type ProfileUncheckedCreateWithoutBookmarksInput = {
+  id?: string
+  clerkId: string
+  email: string
+  fullName?: string | null
+  avatarUrl?: string | null
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningProfile?: Prisma.LearningProfileUncheckedCreateNestedOneWithoutUserInput
+  masteryRecords?: Prisma.MasteryRecordUncheckedCreateNestedManyWithoutUserInput
+  studyPlans?: Prisma.StudyPlanUncheckedCreateNestedManyWithoutUserInput
+  documents?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOwnerInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
+  aiRequests?: Prisma.AiRequestUncheckedCreateNestedManyWithoutUserInput
+  referralCode?: Prisma.ReferralCodeUncheckedCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupUncheckedCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupUncheckedCreateNestedOneWithoutReferredInput
+}
+
+export type ProfileCreateOrConnectWithoutBookmarksInput = {
+  where: Prisma.ProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutBookmarksInput, Prisma.ProfileUncheckedCreateWithoutBookmarksInput>
+}
+
+export type ProfileUpsertWithoutBookmarksInput = {
+  update: Prisma.XOR<Prisma.ProfileUpdateWithoutBookmarksInput, Prisma.ProfileUncheckedUpdateWithoutBookmarksInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutBookmarksInput, Prisma.ProfileUncheckedCreateWithoutBookmarksInput>
+  where?: Prisma.ProfileWhereInput
+}
+
+export type ProfileUpdateToOneWithWhereWithoutBookmarksInput = {
+  where?: Prisma.ProfileWhereInput
+  data: Prisma.XOR<Prisma.ProfileUpdateWithoutBookmarksInput, Prisma.ProfileUncheckedUpdateWithoutBookmarksInput>
+}
+
+export type ProfileUpdateWithoutBookmarksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningProfile?: Prisma.LearningProfileUpdateOneWithoutUserNestedInput
+  masteryRecords?: Prisma.MasteryRecordUpdateManyWithoutUserNestedInput
+  studyPlans?: Prisma.StudyPlanUpdateManyWithoutUserNestedInput
+  documents?: Prisma.KnowledgeDocumentUpdateManyWithoutOwnerNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
+  aiRequests?: Prisma.AiRequestUpdateManyWithoutUserNestedInput
+  referralCode?: Prisma.ReferralCodeUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUpdateOneWithoutReferredNestedInput
+}
+
+export type ProfileUncheckedUpdateWithoutBookmarksInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningProfile?: Prisma.LearningProfileUncheckedUpdateOneWithoutUserNestedInput
+  masteryRecords?: Prisma.MasteryRecordUncheckedUpdateManyWithoutUserNestedInput
+  studyPlans?: Prisma.StudyPlanUncheckedUpdateManyWithoutUserNestedInput
+  documents?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOwnerNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+  aiRequests?: Prisma.AiRequestUncheckedUpdateManyWithoutUserNestedInput
+  referralCode?: Prisma.ReferralCodeUncheckedUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUncheckedUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUncheckedUpdateOneWithoutReferredNestedInput
+}
+
+export type ProfileCreateWithoutReferralCodeInput = {
+  id?: string
+  clerkId: string
+  email: string
+  fullName?: string | null
+  avatarUrl?: string | null
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningProfile?: Prisma.LearningProfileCreateNestedOneWithoutUserInput
+  masteryRecords?: Prisma.MasteryRecordCreateNestedManyWithoutUserInput
+  studyPlans?: Prisma.StudyPlanCreateNestedManyWithoutUserInput
+  documents?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOwnerInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
+  aiRequests?: Prisma.AiRequestCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupCreateNestedOneWithoutReferredInput
+}
+
+export type ProfileUncheckedCreateWithoutReferralCodeInput = {
+  id?: string
+  clerkId: string
+  email: string
+  fullName?: string | null
+  avatarUrl?: string | null
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningProfile?: Prisma.LearningProfileUncheckedCreateNestedOneWithoutUserInput
+  masteryRecords?: Prisma.MasteryRecordUncheckedCreateNestedManyWithoutUserInput
+  studyPlans?: Prisma.StudyPlanUncheckedCreateNestedManyWithoutUserInput
+  documents?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOwnerInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
+  aiRequests?: Prisma.AiRequestUncheckedCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupUncheckedCreateNestedManyWithoutReferrerInput
+  referredBy?: Prisma.ReferralSignupUncheckedCreateNestedOneWithoutReferredInput
+}
+
+export type ProfileCreateOrConnectWithoutReferralCodeInput = {
+  where: Prisma.ProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutReferralCodeInput, Prisma.ProfileUncheckedCreateWithoutReferralCodeInput>
+}
+
+export type ProfileUpsertWithoutReferralCodeInput = {
+  update: Prisma.XOR<Prisma.ProfileUpdateWithoutReferralCodeInput, Prisma.ProfileUncheckedUpdateWithoutReferralCodeInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutReferralCodeInput, Prisma.ProfileUncheckedCreateWithoutReferralCodeInput>
+  where?: Prisma.ProfileWhereInput
+}
+
+export type ProfileUpdateToOneWithWhereWithoutReferralCodeInput = {
+  where?: Prisma.ProfileWhereInput
+  data: Prisma.XOR<Prisma.ProfileUpdateWithoutReferralCodeInput, Prisma.ProfileUncheckedUpdateWithoutReferralCodeInput>
+}
+
+export type ProfileUpdateWithoutReferralCodeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningProfile?: Prisma.LearningProfileUpdateOneWithoutUserNestedInput
+  masteryRecords?: Prisma.MasteryRecordUpdateManyWithoutUserNestedInput
+  studyPlans?: Prisma.StudyPlanUpdateManyWithoutUserNestedInput
+  documents?: Prisma.KnowledgeDocumentUpdateManyWithoutOwnerNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
+  aiRequests?: Prisma.AiRequestUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUpdateOneWithoutReferredNestedInput
+}
+
+export type ProfileUncheckedUpdateWithoutReferralCodeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningProfile?: Prisma.LearningProfileUncheckedUpdateOneWithoutUserNestedInput
+  masteryRecords?: Prisma.MasteryRecordUncheckedUpdateManyWithoutUserNestedInput
+  studyPlans?: Prisma.StudyPlanUncheckedUpdateManyWithoutUserNestedInput
+  documents?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOwnerNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+  aiRequests?: Prisma.AiRequestUncheckedUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUncheckedUpdateManyWithoutReferrerNestedInput
+  referredBy?: Prisma.ReferralSignupUncheckedUpdateOneWithoutReferredNestedInput
+}
+
+export type ProfileCreateWithoutReferralsMadeInput = {
+  id?: string
+  clerkId: string
+  email: string
+  fullName?: string | null
+  avatarUrl?: string | null
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningProfile?: Prisma.LearningProfileCreateNestedOneWithoutUserInput
+  masteryRecords?: Prisma.MasteryRecordCreateNestedManyWithoutUserInput
+  studyPlans?: Prisma.StudyPlanCreateNestedManyWithoutUserInput
+  documents?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOwnerInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
+  aiRequests?: Prisma.AiRequestCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeCreateNestedOneWithoutProfileInput
+  referredBy?: Prisma.ReferralSignupCreateNestedOneWithoutReferredInput
+}
+
+export type ProfileUncheckedCreateWithoutReferralsMadeInput = {
+  id?: string
+  clerkId: string
+  email: string
+  fullName?: string | null
+  avatarUrl?: string | null
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningProfile?: Prisma.LearningProfileUncheckedCreateNestedOneWithoutUserInput
+  masteryRecords?: Prisma.MasteryRecordUncheckedCreateNestedManyWithoutUserInput
+  studyPlans?: Prisma.StudyPlanUncheckedCreateNestedManyWithoutUserInput
+  documents?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOwnerInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
+  aiRequests?: Prisma.AiRequestUncheckedCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeUncheckedCreateNestedOneWithoutProfileInput
+  referredBy?: Prisma.ReferralSignupUncheckedCreateNestedOneWithoutReferredInput
+}
+
+export type ProfileCreateOrConnectWithoutReferralsMadeInput = {
+  where: Prisma.ProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutReferralsMadeInput, Prisma.ProfileUncheckedCreateWithoutReferralsMadeInput>
+}
+
+export type ProfileCreateWithoutReferredByInput = {
+  id?: string
+  clerkId: string
+  email: string
+  fullName?: string | null
+  avatarUrl?: string | null
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningProfile?: Prisma.LearningProfileCreateNestedOneWithoutUserInput
+  masteryRecords?: Prisma.MasteryRecordCreateNestedManyWithoutUserInput
+  studyPlans?: Prisma.StudyPlanCreateNestedManyWithoutUserInput
+  documents?: Prisma.KnowledgeDocumentCreateNestedManyWithoutOwnerInput
+  projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
+  aiRequests?: Prisma.AiRequestCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupCreateNestedManyWithoutReferrerInput
+}
+
+export type ProfileUncheckedCreateWithoutReferredByInput = {
+  id?: string
+  clerkId: string
+  email: string
+  fullName?: string | null
+  avatarUrl?: string | null
+  role?: $Enums.UserRole
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  learningProfile?: Prisma.LearningProfileUncheckedCreateNestedOneWithoutUserInput
+  masteryRecords?: Prisma.MasteryRecordUncheckedCreateNestedManyWithoutUserInput
+  studyPlans?: Prisma.StudyPlanUncheckedCreateNestedManyWithoutUserInput
+  documents?: Prisma.KnowledgeDocumentUncheckedCreateNestedManyWithoutOwnerInput
+  projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
+  aiRequests?: Prisma.AiRequestUncheckedCreateNestedManyWithoutUserInput
+  bookmarks?: Prisma.BookmarkUncheckedCreateNestedManyWithoutProfileInput
+  referralCode?: Prisma.ReferralCodeUncheckedCreateNestedOneWithoutProfileInput
+  referralsMade?: Prisma.ReferralSignupUncheckedCreateNestedManyWithoutReferrerInput
+}
+
+export type ProfileCreateOrConnectWithoutReferredByInput = {
+  where: Prisma.ProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutReferredByInput, Prisma.ProfileUncheckedCreateWithoutReferredByInput>
+}
+
+export type ProfileUpsertWithoutReferralsMadeInput = {
+  update: Prisma.XOR<Prisma.ProfileUpdateWithoutReferralsMadeInput, Prisma.ProfileUncheckedUpdateWithoutReferralsMadeInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutReferralsMadeInput, Prisma.ProfileUncheckedCreateWithoutReferralsMadeInput>
+  where?: Prisma.ProfileWhereInput
+}
+
+export type ProfileUpdateToOneWithWhereWithoutReferralsMadeInput = {
+  where?: Prisma.ProfileWhereInput
+  data: Prisma.XOR<Prisma.ProfileUpdateWithoutReferralsMadeInput, Prisma.ProfileUncheckedUpdateWithoutReferralsMadeInput>
+}
+
+export type ProfileUpdateWithoutReferralsMadeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningProfile?: Prisma.LearningProfileUpdateOneWithoutUserNestedInput
+  masteryRecords?: Prisma.MasteryRecordUpdateManyWithoutUserNestedInput
+  studyPlans?: Prisma.StudyPlanUpdateManyWithoutUserNestedInput
+  documents?: Prisma.KnowledgeDocumentUpdateManyWithoutOwnerNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
+  aiRequests?: Prisma.AiRequestUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUpdateOneWithoutProfileNestedInput
+  referredBy?: Prisma.ReferralSignupUpdateOneWithoutReferredNestedInput
+}
+
+export type ProfileUncheckedUpdateWithoutReferralsMadeInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningProfile?: Prisma.LearningProfileUncheckedUpdateOneWithoutUserNestedInput
+  masteryRecords?: Prisma.MasteryRecordUncheckedUpdateManyWithoutUserNestedInput
+  studyPlans?: Prisma.StudyPlanUncheckedUpdateManyWithoutUserNestedInput
+  documents?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOwnerNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+  aiRequests?: Prisma.AiRequestUncheckedUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUncheckedUpdateOneWithoutProfileNestedInput
+  referredBy?: Prisma.ReferralSignupUncheckedUpdateOneWithoutReferredNestedInput
+}
+
+export type ProfileUpsertWithoutReferredByInput = {
+  update: Prisma.XOR<Prisma.ProfileUpdateWithoutReferredByInput, Prisma.ProfileUncheckedUpdateWithoutReferredByInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutReferredByInput, Prisma.ProfileUncheckedCreateWithoutReferredByInput>
+  where?: Prisma.ProfileWhereInput
+}
+
+export type ProfileUpdateToOneWithWhereWithoutReferredByInput = {
+  where?: Prisma.ProfileWhereInput
+  data: Prisma.XOR<Prisma.ProfileUpdateWithoutReferredByInput, Prisma.ProfileUncheckedUpdateWithoutReferredByInput>
+}
+
+export type ProfileUpdateWithoutReferredByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningProfile?: Prisma.LearningProfileUpdateOneWithoutUserNestedInput
+  masteryRecords?: Prisma.MasteryRecordUpdateManyWithoutUserNestedInput
+  studyPlans?: Prisma.StudyPlanUpdateManyWithoutUserNestedInput
+  documents?: Prisma.KnowledgeDocumentUpdateManyWithoutOwnerNestedInput
+  projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
+  aiRequests?: Prisma.AiRequestUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUpdateManyWithoutReferrerNestedInput
+}
+
+export type ProfileUncheckedUpdateWithoutReferredByInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  clerkId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  learningProfile?: Prisma.LearningProfileUncheckedUpdateOneWithoutUserNestedInput
+  masteryRecords?: Prisma.MasteryRecordUncheckedUpdateManyWithoutUserNestedInput
+  studyPlans?: Prisma.StudyPlanUncheckedUpdateManyWithoutUserNestedInput
+  documents?: Prisma.KnowledgeDocumentUncheckedUpdateManyWithoutOwnerNestedInput
+  projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
+  aiRequests?: Prisma.AiRequestUncheckedUpdateManyWithoutUserNestedInput
+  bookmarks?: Prisma.BookmarkUncheckedUpdateManyWithoutProfileNestedInput
+  referralCode?: Prisma.ReferralCodeUncheckedUpdateOneWithoutProfileNestedInput
+  referralsMade?: Prisma.ReferralSignupUncheckedUpdateManyWithoutReferrerNestedInput
 }
 
 
@@ -1006,6 +1570,8 @@ export type ProfileCountOutputType = {
   documents: number
   projects: number
   aiRequests: number
+  bookmarks: number
+  referralsMade: number
 }
 
 export type ProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1014,6 +1580,8 @@ export type ProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   documents?: boolean | ProfileCountOutputTypeCountDocumentsArgs
   projects?: boolean | ProfileCountOutputTypeCountProjectsArgs
   aiRequests?: boolean | ProfileCountOutputTypeCountAiRequestsArgs
+  bookmarks?: boolean | ProfileCountOutputTypeCountBookmarksArgs
+  referralsMade?: boolean | ProfileCountOutputTypeCountReferralsMadeArgs
 }
 
 /**
@@ -1061,6 +1629,20 @@ export type ProfileCountOutputTypeCountAiRequestsArgs<ExtArgs extends runtime.Ty
   where?: Prisma.AiRequestWhereInput
 }
 
+/**
+ * ProfileCountOutputType without action
+ */
+export type ProfileCountOutputTypeCountBookmarksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BookmarkWhereInput
+}
+
+/**
+ * ProfileCountOutputType without action
+ */
+export type ProfileCountOutputTypeCountReferralsMadeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReferralSignupWhereInput
+}
+
 
 export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1077,6 +1659,10 @@ export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   documents?: boolean | Prisma.Profile$documentsArgs<ExtArgs>
   projects?: boolean | Prisma.Profile$projectsArgs<ExtArgs>
   aiRequests?: boolean | Prisma.Profile$aiRequestsArgs<ExtArgs>
+  bookmarks?: boolean | Prisma.Profile$bookmarksArgs<ExtArgs>
+  referralCode?: boolean | Prisma.Profile$referralCodeArgs<ExtArgs>
+  referralsMade?: boolean | Prisma.Profile$referralsMadeArgs<ExtArgs>
+  referredBy?: boolean | Prisma.Profile$referredByArgs<ExtArgs>
   _count?: boolean | Prisma.ProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["profile"]>
 
@@ -1121,6 +1707,10 @@ export type ProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   documents?: boolean | Prisma.Profile$documentsArgs<ExtArgs>
   projects?: boolean | Prisma.Profile$projectsArgs<ExtArgs>
   aiRequests?: boolean | Prisma.Profile$aiRequestsArgs<ExtArgs>
+  bookmarks?: boolean | Prisma.Profile$bookmarksArgs<ExtArgs>
+  referralCode?: boolean | Prisma.Profile$referralCodeArgs<ExtArgs>
+  referralsMade?: boolean | Prisma.Profile$referralsMadeArgs<ExtArgs>
+  referredBy?: boolean | Prisma.Profile$referredByArgs<ExtArgs>
   _count?: boolean | Prisma.ProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1135,6 +1725,10 @@ export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     documents: Prisma.$KnowledgeDocumentPayload<ExtArgs>[]
     projects: Prisma.$ProjectPayload<ExtArgs>[]
     aiRequests: Prisma.$AiRequestPayload<ExtArgs>[]
+    bookmarks: Prisma.$BookmarkPayload<ExtArgs>[]
+    referralCode: Prisma.$ReferralCodePayload<ExtArgs> | null
+    referralsMade: Prisma.$ReferralSignupPayload<ExtArgs>[]
+    referredBy: Prisma.$ReferralSignupPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1545,6 +2139,10 @@ export interface Prisma__ProfileClient<T, Null = never, ExtArgs extends runtime.
   documents<T extends Prisma.Profile$documentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$documentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$KnowledgeDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   projects<T extends Prisma.Profile$projectsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   aiRequests<T extends Prisma.Profile$aiRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$aiRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AiRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  bookmarks<T extends Prisma.Profile$bookmarksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$bookmarksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookmarkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  referralCode<T extends Prisma.Profile$referralCodeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$referralCodeArgs<ExtArgs>>): Prisma.Prisma__ReferralCodeClient<runtime.Types.Result.GetResult<Prisma.$ReferralCodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  referralsMade<T extends Prisma.Profile$referralsMadeArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$referralsMadeArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReferralSignupPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  referredBy<T extends Prisma.Profile$referredByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$referredByArgs<ExtArgs>>): Prisma.Prisma__ReferralSignupClient<runtime.Types.Result.GetResult<Prisma.$ReferralSignupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2111,6 +2709,92 @@ export type Profile$aiRequestsArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.AiRequestScalarFieldEnum | Prisma.AiRequestScalarFieldEnum[]
+}
+
+/**
+ * Profile.bookmarks
+ */
+export type Profile$bookmarksArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Bookmark
+   */
+  select?: Prisma.BookmarkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Bookmark
+   */
+  omit?: Prisma.BookmarkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BookmarkInclude<ExtArgs> | null
+  where?: Prisma.BookmarkWhereInput
+  orderBy?: Prisma.BookmarkOrderByWithRelationInput | Prisma.BookmarkOrderByWithRelationInput[]
+  cursor?: Prisma.BookmarkWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BookmarkScalarFieldEnum | Prisma.BookmarkScalarFieldEnum[]
+}
+
+/**
+ * Profile.referralCode
+ */
+export type Profile$referralCodeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReferralCode
+   */
+  select?: Prisma.ReferralCodeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReferralCode
+   */
+  omit?: Prisma.ReferralCodeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReferralCodeInclude<ExtArgs> | null
+  where?: Prisma.ReferralCodeWhereInput
+}
+
+/**
+ * Profile.referralsMade
+ */
+export type Profile$referralsMadeArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReferralSignup
+   */
+  select?: Prisma.ReferralSignupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReferralSignup
+   */
+  omit?: Prisma.ReferralSignupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReferralSignupInclude<ExtArgs> | null
+  where?: Prisma.ReferralSignupWhereInput
+  orderBy?: Prisma.ReferralSignupOrderByWithRelationInput | Prisma.ReferralSignupOrderByWithRelationInput[]
+  cursor?: Prisma.ReferralSignupWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReferralSignupScalarFieldEnum | Prisma.ReferralSignupScalarFieldEnum[]
+}
+
+/**
+ * Profile.referredBy
+ */
+export type Profile$referredByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ReferralSignup
+   */
+  select?: Prisma.ReferralSignupSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ReferralSignup
+   */
+  omit?: Prisma.ReferralSignupOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReferralSignupInclude<ExtArgs> | null
+  where?: Prisma.ReferralSignupWhereInput
 }
 
 /**

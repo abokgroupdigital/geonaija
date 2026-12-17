@@ -84,7 +84,10 @@ export const ModelName = {
   HomepageAsset: 'HomepageAsset',
   LocalGovernmentArea: 'LocalGovernmentArea',
   StateFaq: 'StateFaq',
-  StateReference: 'StateReference'
+  StateReference: 'StateReference',
+  Bookmark: 'Bookmark',
+  ReferralCode: 'ReferralCode',
+  ReferralSignup: 'ReferralSignup'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -699,6 +702,37 @@ export const StateReferenceScalarFieldEnum = {
 } as const
 
 export type StateReferenceScalarFieldEnum = (typeof StateReferenceScalarFieldEnum)[keyof typeof StateReferenceScalarFieldEnum]
+
+
+export const BookmarkScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  path: 'path',
+  title: 'title',
+  createdAt: 'createdAt'
+} as const
+
+export type BookmarkScalarFieldEnum = (typeof BookmarkScalarFieldEnum)[keyof typeof BookmarkScalarFieldEnum]
+
+
+export const ReferralCodeScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  code: 'code',
+  createdAt: 'createdAt'
+} as const
+
+export type ReferralCodeScalarFieldEnum = (typeof ReferralCodeScalarFieldEnum)[keyof typeof ReferralCodeScalarFieldEnum]
+
+
+export const ReferralSignupScalarFieldEnum = {
+  id: 'id',
+  referrerId: 'referrerId',
+  referredId: 'referredId',
+  createdAt: 'createdAt'
+} as const
+
+export type ReferralSignupScalarFieldEnum = (typeof ReferralSignupScalarFieldEnum)[keyof typeof ReferralSignupScalarFieldEnum]
 
 
 export const SortOrder = {

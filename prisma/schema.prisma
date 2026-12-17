@@ -253,6 +253,10 @@ model Profile {
   documents       KnowledgeDocument[]
   projects        Project[]
   aiRequests      AiRequest[]
+  bookmarks       Bookmark[]
+  referralCode    ReferralCode?
+  referralsMade   ReferralSignup[] @relation("ReferralsMade")
+  referredBy      ReferralSignup?  @relation("ReferredBy")
 
   @@map("profiles")
 }
@@ -849,4 +853,42 @@ model StateReference {
 
   @@unique([stateId, label])
   @@map("state_references")
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  profileId String
+  path      String
+  title     String
+  createdAt DateTime @default(now())
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@unique([profileId, path])
+  @@index([profileId, createdAt])
+  @@map("bookmarks")
+}
+
+model ReferralCode {
+  id        String   @id @default(cuid())
+  profileId String   @unique
+  code      String   @unique
+  createdAt DateTime @default(now())
+
+  profile Profile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@map("referral_codes")
+}
+
+model ReferralSignup {
+  id         String   @id @default(cuid())
+  referrerId String
+  referredId String   @unique
+  createdAt  DateTime @default(now())
+
+  referrer Profile @relation("ReferralsMade", fields: [referrerId], references: [id], onDelete: Cascade)
+  referred Profile @relation("ReferredBy", fields: [referredId], references: [id], onDelete: Cascade)
+
+  @@index([referrerId])
+  @@map("referral_signups")
 }

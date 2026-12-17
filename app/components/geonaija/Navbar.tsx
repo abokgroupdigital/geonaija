@@ -103,7 +103,11 @@ export default function Navbar() {
                 <Link href="/sign-in" className="text-sm font-semibold text-white/90 hover:text-white">Sign in</Link>
                 <Link href="/sign-up" className="rounded-full bg-[#16A34A] px-5 py-2 text-sm font-semibold text-white shadow-md hover:bg-[#15803D]">Sign up</Link>
               </Show>
-              <Show when="signed-in"><UserButton /></Show>
+              <Show when="signed-in">
+                <Link href="/bookmarks" className="text-sm font-semibold text-white/90 hover:text-white">Bookmarks</Link>
+                <Link href="/profile" className="text-sm font-semibold text-white/90 hover:text-white">Profile</Link>
+                <UserButton />
+              </Show>
             </>
           ) : (
             <span title="Accounts are not enabled yet" className="flex cursor-not-allowed items-center gap-1.5 rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-white/50">
@@ -169,7 +173,13 @@ export default function Navbar() {
                         <Link href="/sign-up" onClick={() => setMobileOpen(false)} className="flex-1 rounded-full bg-[#16A34A] px-5 py-2 text-center text-sm font-semibold text-white">Sign up</Link>
                       </div>
                     </Show>
-                    <Show when="signed-in"><div className="flex justify-center py-1"><UserButton /></div></Show>
+                    <Show when="signed-in">
+                      <div className="flex items-center justify-center gap-4 py-1">
+                        <Link href="/bookmarks" onClick={() => setMobileOpen(false)} className="text-sm font-semibold text-white/90">Bookmarks</Link>
+                        <Link href="/profile" onClick={() => setMobileOpen(false)} className="text-sm font-semibold text-white/90">Profile</Link>
+                        <UserButton />
+                      </div>
+                    </Show>
                   </>
                 ) : (
                   <span title="Accounts are not enabled yet" className="flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-full bg-white/10 px-5 py-2 text-sm font-semibold text-white/50">

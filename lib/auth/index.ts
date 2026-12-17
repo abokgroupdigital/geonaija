@@ -35,6 +35,15 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     update: {},
     create: { clerkId: userId, email, fullName: [cu.firstName, cu.lastName].filter(Boolean).join(" ") || null, avatarUrl: cu.imageUrl, role: isAdmin ? "ADMIN" : "STUDENT" },
   });
+  // A brand-new member who arrived through a friend's ?ref= link is credited to that friend. Never blocks sign-in.
+  try {
+    const { cookies } = await import("next/headers");
+    const ref = (await cookies()).get("geonaija_ref")?.value;
+    if (ref) {
+      const { recordReferralSignup } = await import("@/lib/referrals");
+      await recordReferralSignup(created.id, ref);
+    }
+  } catch { /* attribution is best-effort */ }
   return { id: created.id, clerkId: userId, email: created.email, role: created.role };
 }
 
