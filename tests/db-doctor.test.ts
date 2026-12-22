@@ -6,8 +6,8 @@ import { classifyDbError } from "@/lib/db-health";
 
 const real = parseSchema(fs.readFileSync("prisma/schema.prisma", "utf8"));
 
-test("parseSchema reads the real schema: 34 models, enums, keys, uniques, foreign keys", () => {
-  assert.equal(real.models.length, 34);
+test("parseSchema reads the real schema: 37 models, enums, keys, uniques, foreign keys", () => {
+  assert.equal(real.models.length, 37);
   assert.deepEqual(real.models.find((m) => m.name === "State")!.pk, ["id"]);
   assert.equal(real.models.find((m) => m.name === "State")!.table, "states");
   assert.ok(real.models.find((m) => m.name === "ContactMessage")!.table === "ContactMessage"); // unmapped model keeps its name

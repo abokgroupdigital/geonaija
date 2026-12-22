@@ -1,0 +1,106 @@
+/* GeoNaija sign-in / sign-up. Everything is scoped under .geonaija-auth so nothing leaks into the rest of the site. */
+
+.geonaija-auth {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #f8f7f1;
+  color: #173d2d;
+  font-family: inherit;
+}
+
+.auth-hero {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  background: radial-gradient(circle at 50% 40%, #28774e 0%, #17432f 55%, #102c20 100%);
+  color: white;
+}
+
+.auth-brand { align-self: flex-start; display: flex; flex-direction: column; gap: 4px; }
+.auth-brand a { color: inherit; text-decoration: none; border-radius: 6px; }
+.auth-brand a:focus-visible { outline: 2px solid #e1bd65; outline-offset: 4px; }
+.auth-brand-name { font-family: var(--font-display, inherit); font-size: 30px; font-weight: 800; }
+.auth-brand > span { color: #e1bd65; font-size: 10px; letter-spacing: 2px; }
+
+.auth-mascot-area { width: 100%; max-width: 520px; text-align: center; }
+.auth-mascot-area h2 { font-family: var(--font-display, inherit); font-size: clamp(28px, 4vw, 48px); margin: 15px 0; font-weight: 800; }
+.auth-mascot-area p { max-width: 420px; margin: auto; line-height: 1.8; color: #e0e8df; }
+
+.mascot-stage { width: 100%; }
+.mascot-canvas { width: 100%; height: 360px; }
+.mascot-canvas canvas { display: block; touch-action: auto; }
+.mascot-loading { height: 360px; display: grid; place-items: center; color: #d4af65; }
+
+.auth-footer { font-size: 12px; color: #d4af65; }
+
+.auth-form-area { display: flex; justify-content: center; align-items: center; padding: 40px 24px; }
+.auth-form-container { width: 100%; max-width: 430px; }
+
+.auth-heading { margin-bottom: 26px; }
+.auth-heading span { color: #b38a37; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+.auth-heading h1 { font-family: var(--font-display, inherit); font-size: 34px; margin: 12px 0; color: #173d2d; font-weight: 800; line-height: 1.15; }
+.auth-heading p { color: #727970; line-height: 1.6; }
+
+/* Clerk's own card, restyled to sit directly on the page. Its header stays: it carries the instructions for every step (codes, password reset). */
+.clerk-login { width: 100%; }
+.geonaija-clerk-root, .geonaija-clerk-cardbox { width: 100% !important; max-width: none !important; }
+.geonaija-clerk-cardbox { box-shadow: none !important; background: transparent !important; border: none !important; }
+.geonaija-clerk-card { box-shadow: none !important; background: transparent !important; border: none !important; padding-left: 0 !important; padding-right: 0 !important; width: 100% !important; }
+
+.auth-security { text-align: center; font-size: 12px; color: #8a9289; margin-top: 25px; }
+
+/* ── The 2D mascot (used without WebGL, on very low-end phones, with data saving on, or if the 3D scene fails). CSS only. ── */
+.mascot-lite { width: 100%; height: 100%; display: block; overflow: visible; }
+.mascot-lite .ml-head, .mascot-lite .ml-body, .mascot-lite .ml-arm { transition: transform 0.5s cubic-bezier(0.3, 0.8, 0.3, 1); }
+.mascot-lite .ml-head { transform-origin: 120px 130px; animation: ml-bob 3.2s ease-in-out infinite; }
+.mascot-lite .ml-arm-l { transform-origin: 72px 156px; }
+.mascot-lite .ml-arm-r { transform-origin: 168px 156px; }
+.mascot-lite .ml-eyes { transform-origin: 120px 99px; animation: ml-blink 4s infinite; }
+@keyframes ml-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+@keyframes ml-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes ml-jump { 0%, 100% { translate: 0 0; } 50% { translate: 0 -26px; } }
+@keyframes ml-wave { 0%, 100% { transform: rotate(150deg); } 50% { transform: rotate(185deg); } }
+
+.mascot-lite[data-focus="email"] .ml-head { transform: rotate(7deg); }
+.mascot-lite[data-focus="email"] .ml-arm-r { transform: rotate(-38deg); }
+.mascot-lite[data-focus="password"][data-pw-visible="false"] .ml-arm-l { transform: rotate(-132deg); }
+.mascot-lite[data-focus="password"][data-pw-visible="false"] .ml-arm-r { transform: rotate(132deg); }
+.mascot-lite[data-focus="password"][data-pw-visible="true"] .ml-head { transform: rotate(-11deg) translateX(-8px); }
+.mascot-lite[data-focus="success"] { animation: ml-jump 0.6s ease-in-out infinite; }
+.mascot-lite[data-focus="success"] .ml-arm-r { animation: ml-wave 0.5s ease-in-out infinite; }
+.mascot-lite[data-focus="success"] .ml-mouth { d: path("M100 116 q20 20 40 0"); }
+
+@media (max-width: 768px) {
+  /* On a phone the sign-in form comes first: the hero is kept short so the fields are visible without scrolling. */
+  .geonaija-auth { grid-template-columns: 1fr; }
+  .auth-hero { min-height: auto; padding: 16px 20px 4px; }
+  .auth-brand { gap: 2px; }
+  .auth-brand-name { font-size: 24px; }
+  .auth-mascot-area { margin-top: 0; }
+  .mascot-canvas, .mascot-loading { height: 180px; }
+  .auth-mascot-area h2 { font-size: 22px; margin: 4px 0 6px; }
+  .auth-mascot-area p { display: none; }
+  .auth-footer { display: none; }
+  .auth-form-area { padding: 22px 20px 40px; align-items: flex-start; }
+  .auth-heading { margin-bottom: 18px; }
+  .auth-heading h1 { font-size: 26px; margin: 8px 0; }
+}
+
+@media (max-height: 520px) and (min-width: 769px) {
+  .mascot-canvas, .mascot-loading { height: 220px; }
+  .auth-hero { padding: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .geonaija-auth *, .geonaija-auth *::before, .geonaija-auth *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
